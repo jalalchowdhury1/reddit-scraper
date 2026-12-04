@@ -1,11 +1,11 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,339117,28619,743,2026-12-04T15:00:40
-2,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,90912,39478,47,2026-12-04T15:00:40
-3,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,16844,1156,222,2026-12-04T15:00:40
-4,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,20235,2910,291,2026-12-04T15:00:40
-5,Universidade-Livre/ciencia-da-computacao,https://github.com/Universidade-Livre/ciencia-da-computacao,🎓 Um caminho para a educação autodidata em Ciência da Computação!,,21233,1710,58,2026-12-04T15:00:40
-6,ravindu644/Droidspaces-OSS,https://github.com/ravindu644/Droidspaces-OSS,"A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty",Kotlin,2941,316,134,2026-12-04T15:00:40
-7,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,31157,2525,102,2026-12-04T15:00:40
-8,cursor/plugins,https://github.com/cursor/plugins,Cursor plugin specification and official plugins,TypeScript,21546,2587,279,2026-12-04T15:00:40
-9,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,60487,4862,156,2026-12-04T15:00:40
-10,TauricResearch/TradingAgents,https://github.com/TauricResearch/TradingAgents,TradingAgents: Towards Agentic Finance Research,TypeScript,124824,23856,212,2026-12-04T15:00:40
+1,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,339117,28619,743,2026-12-04T15:01:04
+2,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,90912,39478,47,2026-12-04T15:01:04
+3,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,16844,1156,222,2026-12-04T15:01:04
+4,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,20235,2910,291,2026-12-04T15:01:04
+5,Universidade-Livre/ciencia-da-computacao,https://github.com/Universidade-Livre/ciencia-da-computacao,🎓 Um caminho para a educação autodidata em Ciência da Computação!,,21233,1710,58,2026-12-04T15:01:04
+6,ravindu644/Droidspaces-OSS,https://github.com/ravindu644/Droidspaces-OSS,"A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty",Kotlin,2941,316,134,2026-12-04T15:01:04
+7,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,31158,2525,102,2026-12-04T15:01:04
+8,cursor/plugins,https://github.com/cursor/plugins,Cursor plugin specification and official plugins,TypeScript,21546,2587,279,2026-12-04T15:01:04
+9,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,60487,4862,156,2026-12-04T15:01:04
+10,TauricResearch/TradingAgents,https://github.com/TauricResearch/TradingAgents,TradingAgents: Towards Agentic Finance Research,TypeScript,124824,23856,212,2026-12-04T15:01:04
