@@ -1,15 +1,15 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,31595,2642,513,2026-12-05T12:01:06
-2,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24311,2292,75,2026-12-05T12:01:06
-3,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,80963,7588,175,2026-12-05T12:01:06
-4,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,339996,28799,1117,2026-12-05T12:01:06
-5,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91166,39585,309,2026-12-05T12:01:06
-6,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,51437,5898,787,2026-12-05T12:01:06
-7,ggml-org/llama.cpp,https://github.com/ggml-org/llama.cpp,LLM inference in C/C++,C++,137398,26572,169,2026-12-05T12:01:06
-8,cursor/plugins,https://github.com/cursor/plugins,Cursor plugin specification and official plugins,TypeScript,21774,2689,276,2026-12-05T12:01:06
-9,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,17677,1259,969,2026-12-05T12:01:06
-10,Alishahryar1/free-claude-code,https://github.com/Alishahryar1/free-claude-code,"Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",Python,76858,11977,388,2026-12-05T12:01:06
-11,figma/mcp-server-guide,https://github.com/figma/mcp-server-guide,A guide on how to use the Figma MCP server,Python,2289,233,7,2026-12-05T12:01:06
-12,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,60776,4958,346,2026-12-05T12:01:06
-13,VoltAgent/awesome-design-md,https://github.com/VoltAgent/awesome-design-md,A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.,,134001,14685,687,2026-12-05T12:01:06
-14,ArnasDon/wacrm,https://github.com/ArnasDon/wacrm,"Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",TypeScript,3067,7247,156,2026-12-05T12:01:06
+1,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,31646,2647,513,2026-12-05T13:30:40
+2,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24329,2298,75,2026-12-05T13:30:40
+3,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,80992,7602,175,2026-12-05T13:30:40
+4,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,340052,28805,1117,2026-12-05T13:30:40
+5,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91187,39587,309,2026-12-05T13:30:40
+6,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,51522,5912,787,2026-12-05T13:30:40
+7,ggml-org/llama.cpp,https://github.com/ggml-org/llama.cpp,LLM inference in C/C++,C++,137432,26581,169,2026-12-05T13:30:40
+8,cursor/plugins,https://github.com/cursor/plugins,Cursor plugin specification and official plugins,TypeScript,21783,2698,276,2026-12-05T13:30:40
+9,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,17752,1267,969,2026-12-05T13:30:40
+10,Alishahryar1/free-claude-code,https://github.com/Alishahryar1/free-claude-code,"Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",Python,76914,11985,388,2026-12-05T13:30:40
+11,figma/mcp-server-guide,https://github.com/figma/mcp-server-guide,A guide on how to use the Figma MCP server,Python,2301,239,7,2026-12-05T13:30:40
+12,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,60803,4970,346,2026-12-05T13:30:40
+13,VoltAgent/awesome-design-md,https://github.com/VoltAgent/awesome-design-md,A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.,,134107,14703,687,2026-12-05T13:30:40
+14,ArnasDon/wacrm,https://github.com/ArnasDon/wacrm,"Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",TypeScript,3091,7259,156,2026-12-05T13:30:40
