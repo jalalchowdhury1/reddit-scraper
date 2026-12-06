@@ -1,15 +1,12 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,32168,2735,499,2026-12-06T08:07:20
-2,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24566,2364,81,2026-12-06T08:07:20
-3,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,81352,7683,181,2026-12-06T08:07:20
-4,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,340747,28912,1125,2026-12-06T08:07:20
-5,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91376,39668,307,2026-12-06T08:07:20
-6,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,52361,6063,804,2026-12-06T08:07:20
-7,ggml-org/llama.cpp,https://github.com/ggml-org/llama.cpp,LLM inference in C/C++,C++,137758,26696,173,2026-12-06T08:07:20
-8,cursor/plugins,https://github.com/cursor/plugins,Cursor plugin specification and official plugins,TypeScript,21979,2767,274,2026-12-06T08:07:20
-9,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,18535,1352,964,2026-12-06T08:07:20
-10,Alishahryar1/free-claude-code,https://github.com/Alishahryar1/free-claude-code,"Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",Python,77536,12114,397,2026-12-06T08:07:20
-11,figma/mcp-server-guide,https://github.com/figma/mcp-server-guide,A guide on how to use the Figma MCP server,Python,2452,309,14,2026-12-06T08:07:20
-12,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,61104,5053,345,2026-12-06T08:07:20
-13,VoltAgent/awesome-design-md,https://github.com/VoltAgent/awesome-design-md,A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.,,135191,14852,1600,2026-12-06T08:07:20
-14,ArnasDon/wacrm,https://github.com/ArnasDon/wacrm,"Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",TypeScript,3355,7375,167,2026-12-06T08:07:20
+1,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,52615,6078,1171,2026-12-06T12:00:42
+2,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91431,39674,276,2026-12-06T12:00:42
+3,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,21053,3054,423,2026-12-06T12:00:42
+4,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24603,2368,307,2026-12-06T12:00:42
+5,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,32267,2741,702,2026-12-06T12:00:42
+6,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,61171,5058,405,2026-12-06T12:00:42
+7,debpalash/VoiceStudio,https://github.com/debpalash/VoiceStudio,"VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",Python,123804,13886,756,2026-12-06T12:00:42
+8,RinDig/icm-architect,https://github.com/RinDig/icm-architect,"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",Python,6615,567,2810,2026-12-06T12:00:42
+9,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,81425,7688,476,2026-12-06T12:00:42
+10,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,18721,1362,1055,2026-12-06T12:00:42
+11,ArnasDon/wacrm,https://github.com/ArnasDon/wacrm,"Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",TypeScript,3405,7389,357,2026-12-06T12:00:42
