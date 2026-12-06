@@ -1,12 +1,12 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,52617,6078,1171,2026-12-06T12:01:09
-2,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91431,39674,276,2026-12-06T12:01:09
-3,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,21053,3054,423,2026-12-06T12:01:09
-4,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24603,2368,307,2026-12-06T12:01:09
-5,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,32267,2741,702,2026-12-06T12:01:09
-6,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,61171,5058,405,2026-12-06T12:01:09
-7,debpalash/VoiceStudio,https://github.com/debpalash/VoiceStudio,"VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",Python,123804,13886,756,2026-12-06T12:01:09
-8,RinDig/icm-architect,https://github.com/RinDig/icm-architect,"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",Python,6617,567,2810,2026-12-06T12:01:09
-9,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,81425,7688,476,2026-12-06T12:01:09
-10,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,18722,1362,1055,2026-12-06T12:01:09
-11,ArnasDon/wacrm,https://github.com/ArnasDon/wacrm,"Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",TypeScript,3405,7389,357,2026-12-06T12:01:09
+1,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,52789,6088,1171,2026-12-06T13:30:39
+2,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91459,39677,276,2026-12-06T13:30:39
+3,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,21086,3057,423,2026-12-06T13:30:39
+4,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24619,2371,307,2026-12-06T13:30:39
+5,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,32310,2743,702,2026-12-06T13:30:39
+6,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,61188,5058,405,2026-12-06T13:30:39
+7,debpalash/VoiceStudio,https://github.com/debpalash/VoiceStudio,"VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",Python,123917,13896,756,2026-12-06T13:30:39
+8,RinDig/icm-architect,https://github.com/RinDig/icm-architect,"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",Python,6702,575,2810,2026-12-06T13:30:39
+9,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,81458,7691,476,2026-12-06T13:30:39
+10,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,18793,1367,1055,2026-12-06T13:30:39
+11,ArnasDon/wacrm,https://github.com/ArnasDon/wacrm,"Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",TypeScript,3422,7393,357,2026-12-06T13:30:39
