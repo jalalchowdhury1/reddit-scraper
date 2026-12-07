@@ -1,13 +1,13 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,53557,6177,1171,2026-12-06T20:54:25
-2,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91626,39709,276,2026-12-06T20:54:25
-3,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,21293,3115,498,2026-12-06T20:54:25
-4,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24713,2419,307,2026-12-06T20:54:25
-5,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,32500,2780,702,2026-12-06T20:54:25
-6,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,61297,5089,405,2026-12-06T20:54:25
-7,debpalash/VoiceStudio,https://github.com/debpalash/VoiceStudio,"VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",Python,124365,13964,736,2026-12-06T20:54:25
-8,RinDig/icm-architect,https://github.com/RinDig/icm-architect,"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",Python,7134,626,2810,2026-12-06T20:54:25
-9,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,81610,7723,476,2026-12-06T20:54:25
-10,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,19134,1408,1055,2026-12-06T20:54:25
-11,ArnasDon/wacrm,https://github.com/ArnasDon/wacrm,"Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",TypeScript,3542,7446,357,2026-12-06T20:54:25
-12,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,7698,1553,73,2026-12-06T20:54:25
+1,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,55057,6355,1170,2026-12-07T08:54:14
+2,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91898,39779,276,2026-12-07T08:54:14
+3,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,21681,3197,427,2026-12-07T08:54:14
+4,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24861,2470,306,2026-12-07T08:54:14
+5,jesdga95/basalt,https://github.com/jesdga95/basalt,Local inference engine optimized for NVIDIA Blackwell,C++,3665,691,304,2026-12-07T08:54:14
+6,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,32776,2844,702,2026-12-07T08:54:14
+7,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,61527,5149,405,2026-12-07T08:54:14
+8,RinDig/icm-architect,https://github.com/RinDig/icm-architect,"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",Python,7733,702,2723,2026-12-07T08:54:14
+9,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,81839,7789,476,2026-12-07T08:54:14
+10,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,19812,1503,1056,2026-12-07T08:54:14
+11,ArnasDon/wacrm,https://github.com/ArnasDon/wacrm,"Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",TypeScript,3734,7547,357,2026-12-07T08:54:14
+12,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,8100,1633,73,2026-12-07T08:54:14
