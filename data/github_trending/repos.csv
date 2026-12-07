@@ -1,13 +1,17 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,55057,6355,1170,2026-12-07T08:54:14
-2,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91898,39779,276,2026-12-07T08:54:14
-3,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,21681,3197,427,2026-12-07T08:54:14
-4,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24861,2470,306,2026-12-07T08:54:14
-5,jesdga95/basalt,https://github.com/jesdga95/basalt,Local inference engine optimized for NVIDIA Blackwell,C++,3665,691,304,2026-12-07T08:54:14
-6,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,32776,2844,702,2026-12-07T08:54:14
-7,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,61527,5149,405,2026-12-07T08:54:14
-8,RinDig/icm-architect,https://github.com/RinDig/icm-architect,"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",Python,7733,702,2723,2026-12-07T08:54:14
-9,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,81839,7789,476,2026-12-07T08:54:14
-10,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,19812,1503,1056,2026-12-07T08:54:14
-11,ArnasDon/wacrm,https://github.com/ArnasDon/wacrm,"Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",TypeScript,3734,7547,357,2026-12-07T08:54:14
-12,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,8100,1633,73,2026-12-07T08:54:14
+1,RinDig/icm-architect,https://github.com/RinDig/icm-architect,"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",Python,7899,726,1292,2026-12-07T12:00:44
+2,Niko1221/Strata,https://github.com/Niko1221/Strata,"Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",C++,55419,6400,2847,2026-12-07T12:00:44
+3,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,Bitcoin Core integration/staging tree,C++,91961,39795,573,2026-12-07T12:00:44
+4,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,20004,1531,1306,2026-12-07T12:00:44
+5,Infisical/infisical,https://github.com/Infisical/infisical,"Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",TypeScript,32841,2860,582,2026-12-07T12:00:44
+6,jesdga95/basalt,https://github.com/jesdga95/basalt,Local inference engine optimized for NVIDIA Blackwell,C++,3764,709,304,2026-12-07T12:00:44
+7,magnitudedev/magnitude,https://github.com/magnitudedev/magnitude,"Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",Rust,10975,825,1026,2026-12-07T12:00:44
+8,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,81895,7802,483,2026-12-07T12:00:44
+9,jundot/omlx,https://github.com/jundot/omlx,LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar,Python,24910,2483,305,2026-12-07T12:00:44
+10,lukasz-madon/awesome-remote-job,https://github.com/lukasz-madon/awesome-remote-job,A curated list of awesome remote jobs and resources. Inspired by https://github.com/vinta/awesome-python,,53438,5169,1076,2026-12-07T12:00:44
+11,flectar/mail,https://github.com/flectar/mail,"Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",Rust,2537,187,268,2026-12-07T12:00:44
+12,jackwener/OpenCLI,https://github.com/jackwener/OpenCLI,Make Any Website into CLI & Use your logged-in browser by AI agent.,JavaScript,31953,3147,138,2026-12-07T12:00:44
+13,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,61594,5160,432,2026-12-07T12:00:44
+14,avelino/awesome-go,https://github.com/avelino/awesome-go,"A curated list of awesome Go frameworks, libraries and software",Go,198013,13835,210,2026-12-07T12:00:44
+15,tt-a1i/archify,https://github.com/tt-a1i/archify,"Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",JavaScript,104856,7190,713,2026-12-07T12:00:44
+16,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,8202,1648,73,2026-12-07T12:00:44
