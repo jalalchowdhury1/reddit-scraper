@@ -1,22 +1,22 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,62066,5267,400,2026-12-08T15:00:49
-2,helm/helm,https://github.com/helm/helm,The Kubernetes Package Manager,Go,30668,7987,17,2026-12-08T15:00:49
-3,RinDig/icm-architect,https://github.com/RinDig/icm-architect,"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",Python,9722,945,1704,2026-12-08T15:00:49
-4,ruvnet/ruflo,https://github.com/ruvnet/ruflo,"🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",TypeScript,83246,9845,135,2026-12-08T15:00:49
-5,prettier/prettier,https://github.com/prettier/prettier,Prettier is an opinionated code formatter.,JavaScript,52565,5105,17,2026-12-08T15:00:49
-6,fluxcd/flux2,https://github.com/fluxcd/flux2,Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.,Go,8621,859,5,2026-12-08T15:00:49
-7,rohitg00/ai-engineering-from-scratch,https://github.com/rohitg00/ai-engineering-from-scratch,Learn AI Engineering! Learn it. Build it. Ship it for others.,Python,82224,14871,219,2026-12-08T15:00:49
-8,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,21257,1690,1182,2026-12-08T15:00:49
-9,elastic/elasticsearch,https://github.com/elastic/elasticsearch,"Free and Open Source, Distributed, RESTful Search Engine",Java,79029,26163,40,2026-12-08T15:00:49
-10,nodejs/node,https://github.com/nodejs/node,Node.js JavaScript runtime ✨🐢🚀✨,JavaScript,123687,37982,79,2026-12-08T15:00:49
-11,magnitudedev/magnitude,https://github.com/magnitudedev/magnitude,"Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",Rust,12623,1070,1416,2026-12-08T15:00:49
-12,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,8985,1820,713,2026-12-08T15:00:49
-13,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,82398,7946,464,2026-12-08T15:00:49
-14,rancher/rancher,https://github.com/rancher/rancher,Complete container management platform,Go,26157,3273,2,2026-12-08T15:00:49
-15,goharbor/harbor,https://github.com/goharbor/harbor,"Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.",Go,29929,5488,22,2026-12-08T15:00:49
-16,zeux/meshoptimizer,https://github.com/zeux/meshoptimizer,Mesh optimization library that makes meshes smaller and faster to render,C++,9244,819,60,2026-12-08T15:00:49
-17,jesdga95/basalt,https://github.com/jesdga95/basalt,Local inference engine optimized for NVIDIA Blackwell,C++,4438,888,616,2026-12-08T15:00:49
-18,prometheus/prometheus,https://github.com/prometheus/prometheus,The Prometheus monitoring system and time series database.,Go,68334,11146,42,2026-12-08T15:00:49
-19,grafana/loki,https://github.com/grafana/loki,"Like Prometheus, but for logs.",Go,29442,4260,28,2026-12-08T15:00:49
-20,jackwener/OpenCLI,https://github.com/jackwener/OpenCLI,"Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",JavaScript,32608,3284,576,2026-12-08T15:00:49
-21,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,22057,3295,241,2026-12-08T15:00:49
+1,ChromeDevTools/chrome-devtools-mcp,https://github.com/ChromeDevTools/chrome-devtools-mcp,Chrome DevTools for coding agents,TypeScript,62066,5267,400,2026-12-08T15:01:17
+2,helm/helm,https://github.com/helm/helm,The Kubernetes Package Manager,Go,30668,7987,17,2026-12-08T15:01:17
+3,RinDig/icm-architect,https://github.com/RinDig/icm-architect,"Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",Python,9723,945,1704,2026-12-08T15:01:17
+4,ruvnet/ruflo,https://github.com/ruvnet/ruflo,"🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",TypeScript,83246,9845,135,2026-12-08T15:01:17
+5,prettier/prettier,https://github.com/prettier/prettier,Prettier is an opinionated code formatter.,JavaScript,52565,5106,17,2026-12-08T15:01:17
+6,fluxcd/flux2,https://github.com/fluxcd/flux2,Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.,Go,8621,859,5,2026-12-08T15:01:17
+7,rohitg00/ai-engineering-from-scratch,https://github.com/rohitg00/ai-engineering-from-scratch,Learn AI Engineering! Learn it. Build it. Ship it for others.,Python,82224,14871,219,2026-12-08T15:01:17
+8,thesysdev/openui,https://github.com/thesysdev/openui,The Open Standard for Generative UI,TypeScript,21258,1690,1182,2026-12-08T15:01:17
+9,elastic/elasticsearch,https://github.com/elastic/elasticsearch,"Free and Open Source, Distributed, RESTful Search Engine",Java,79029,26163,40,2026-12-08T15:01:17
+10,nodejs/node,https://github.com/nodejs/node,Node.js JavaScript runtime ✨🐢🚀✨,JavaScript,123687,37983,79,2026-12-08T15:01:17
+11,magnitudedev/magnitude,https://github.com/magnitudedev/magnitude,"Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",Rust,12624,1070,1416,2026-12-08T15:01:17
+12,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,8986,1820,713,2026-12-08T15:01:17
+13,unslothai/unsloth,https://github.com/unslothai/unsloth,"Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",Python,82398,7946,464,2026-12-08T15:01:17
+14,rancher/rancher,https://github.com/rancher/rancher,Complete container management platform,Go,26157,3273,2,2026-12-08T15:01:17
+15,goharbor/harbor,https://github.com/goharbor/harbor,"Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.",Go,29929,5488,22,2026-12-08T15:01:17
+16,zeux/meshoptimizer,https://github.com/zeux/meshoptimizer,Mesh optimization library that makes meshes smaller and faster to render,C++,9244,819,60,2026-12-08T15:01:17
+17,jesdga95/basalt,https://github.com/jesdga95/basalt,Local inference engine optimized for NVIDIA Blackwell,C++,4439,888,616,2026-12-08T15:01:17
+18,prometheus/prometheus,https://github.com/prometheus/prometheus,The Prometheus monitoring system and time series database.,Go,68334,11146,42,2026-12-08T15:01:17
+19,grafana/loki,https://github.com/grafana/loki,"Like Prometheus, but for logs.",Go,29442,4260,28,2026-12-08T15:01:17
+20,jackwener/OpenCLI,https://github.com/jackwener/OpenCLI,"Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",JavaScript,32608,3284,576,2026-12-08T15:01:17
+21,andrewyng/openworker,https://github.com/andrewyng/openworker,,Python,22057,3296,241,2026-12-08T15:01:17
