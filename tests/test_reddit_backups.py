@@ -200,7 +200,8 @@ def test_layout_change_falls_back_past_json_to_rss(monkeypatch):
 
 def test_short_real_list_is_saved_via_json_without_retrying_the_page(monkeypatch):
     calls = ladder(monkeypatch, page=(fresh(3), True, False), json=(fresh(3), True, True), rss=RuntimeError("x"))
-    r, page = run_one()
+    page = FakePage()  # retry_page=False: one page load can't prove a short list (two matching loads can)
+    r = asyncio.run(rb.read_one(page, "LifeProTips", "month", rb.METHODS, retry_page=False))
     assert r["method"] == "json" and len(r["rows"]) == 3 and page.warmups == 0 and calls == ["page", "json"]
     assert not r["page_blocked"] and r["reached"]
 
@@ -235,7 +236,7 @@ def test_a_short_rss_list_alone_is_not_trusted(monkeypatch):
 
 def test_a_short_rss_list_is_trusted_once_the_page_saw_it_short(monkeypatch):
     ladder(monkeypatch, page=(fresh(3), True, False), json=RuntimeError("HTTP 403"), rss=(fresh(3, score=""), False, True))
-    r, _ = run_one(WITH_RSS)
+    r = asyncio.run(rb.read_one(FakePage(), "LifeProTips", "month", WITH_RSS, retry_page=False))
     assert r["method"] == "rss" and len(r["rows"]) == 3
 
 
@@ -513,3 +514,30 @@ def test_github_backup_busts_every_reddit_url(monkeypatch):
     scrape_top.fetch_via_rss("LifeProTips", "month")
     scrape_top.fetch_via_json("LifeProTips", "month")
     assert len(asked) == 2 and all(re.search(r"[?&]_=\d{13}$", u) for u in asked), asked
+
+
+def test_a_short_list_seen_twice_on_the_page_is_saved(monkeypatch):
+    # 10 Dec 2026 replay: r/lifehacks' month had 4 posts, json 403'd, RSS is gone. The
+    # list was kept old for 2 days ("page: too short: 4 posts; json: RuntimeError: HTTP 403").
+    four = fresh(4)
+    calls = ladder(monkeypatch, page=(four, True, False), json=RuntimeError("HTTP 403"))
+    r, page = run_one()
+    assert r["method"] == "page" and len(r["rows"]) == 4 and calls == ["page", "page"] and page.warmups == 1
+
+
+def test_two_different_short_page_loads_are_not_trusted(monkeypatch):
+    # A broken page with a few posts changes between loads: still kept old, never saved.
+    loads = iter([fresh(4), [post(i + 10, created=time.time() - DAY) for i in range(3)]])
+
+    async def page_reader(page, sub, t):
+        return {"raw": next(loads), "url": f"https://www.reddit.com/r/{sub}/top/?t={t}",
+                "upvotes": True, "complete": False}
+    monkeypatch.setattr(rb, "READERS", {"page": page_reader})
+    r, _ = run_one(("page",))
+    assert r["method"] is None and r["reached"] and r["tries"][0].startswith("page: too short")
+
+
+def test_a_short_page_list_without_its_second_load_is_not_trusted(monkeypatch):
+    ladder(monkeypatch, page=(fresh(4), True, False), json=RuntimeError("HTTP 403"))
+    r = asyncio.run(rb.read_one(FakePage(), "LifeProTips", "month", rb.METHODS, retry_page=False))
+    assert r["method"] is None and r["tries"] == ["page: too short: 4 posts", "json: RuntimeError: HTTP 403"]

@@ -121,6 +121,10 @@ sub's front page); at most 1 in 5 posts from another sub; at most 1 in 5 older t
 the method proves the list is complete (JSON `after: null`; or RSS returning fewer than the 50
 asked for, trusted only when the page or JSON also saw that list short, because a broken feed
 looks the same). That last rule is how r/lifehacks (6-8 posts in Sep 2026) now gets saved.
+Since JSON 403s and RSS is gone, the page proves it itself (10 Dec 2026): two separate page loads
+(warm-up between) showing the SAME short list of ids = complete. r/lifehacks' month had 4 posts
+and was kept old for 2 days before this. Never drop that second load or loosen `MIN_POSTS`
+instead (`test_a_short_list_seen_twice_on_the_page_is_saved`).
 
 What one run does (~5–6 min):
 - Warm-up load of reddit.com, then for each of the 11 subs × `month`/`year`: open

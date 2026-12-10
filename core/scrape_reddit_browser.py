@@ -471,6 +471,7 @@ async def read_one(page, sub: str, t: str, methods, retry_page: bool = True) -> 
     out = {"method": None, "rows": [], "tries": [], "reached": False, "page_blocked": False}
     short_seen = False  # page or JSON saw this list real but short: a short RSS list is believable
     for method in methods:
+        short_ids = None  # the page's first short list, to compare with its second load
         for attempt in ((1, 2) if method == "page" and retry_page else (1,)):
             if attempt == 2:  # challenge page, slow load or hiccup: warm up again, retry once
                 try:
@@ -478,6 +479,17 @@ async def read_one(page, sub: str, t: str, methods, retry_page: bool = True) -> 
                 except Exception:
                     pass
             got, problem = await try_method(page, method, sub, t, complete_ok=method != "rss" or short_seen)
+            if problem.startswith(SHORT) and method == "page":
+                # 10 Dec 2026: JSON 403s and RSS is gone, so nothing else can prove a short
+                # list is whole (r/lifehacks' month had 4 posts, kept old for 2 days). Two
+                # separate loads (warm-up between) showing the SAME short list = that's all.
+                ids = sorted(str(x.get("id")) for x in got["raw"])
+                if ids == short_ids:
+                    got["complete"] = True
+                    problem = list_problem(got["raw"], sub, t, got["url"], got["upvotes"], True)
+                    break
+                short_ids = ids
+                continue
             if not problem or problem.startswith(SHORT):
                 break
         real = not problem or problem.startswith(SHORT)
