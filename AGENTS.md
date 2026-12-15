@@ -30,7 +30,7 @@ lives in the browser and in Firebase.
 | GitHub `.github/workflows/reddit_backup.yml` | every 3 h (`:17`) | Reddit **only for lists the Mac hasn't saved in 36 h** (RSS, 6 per run, stalest first), `data/reddit_github.json` |
 | GitHub `.github/workflows/daily_scrape.yml` | 03:00 UTC, retry 09:00 UTC | News, AM Reads, SatPost (no Reddit since 26 Sep 2026) |
 | GitHub `.github/workflows/am_reads.yml` | AWS One Clock 07:00 / 08:30 / 10:00 ET (+ Mac kick); GH backstop 15:30 UTC only (2 Oct) | AM Reads + SatPost again (Ritholtz posts ~6:30 AM ET) |
-| GitHub `.github/workflows/github_trending.yml` | every 6 h (`:41`) | `data/github_trending/repos.csv` (github.com/trending, today) |
+| GitHub `.github/workflows/github_trending.yml` | every 6 h (`:41`, really fires 1-2×/day) + Mac kick 07:00 / 08:30 / 10:00 / 19:00 / 01:00 ET (`mac/morning-kick.sh`; no gap over 12 h, tab limit 18 h) | `data/github_trending/repos.csv` (github.com/trending, today) |
 
 ### Data flow
 

@@ -3,7 +3,7 @@
 <!-- Install: cp mac/morning-kick.sh ~/.local/bin/daily-reader-kick.sh
               cp mac/com.jalal.daily-reader-kick.plist ~/Library/LaunchAgents/
               launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jalal.daily-reader-kick.plist
-     Starts AM Reads + GitHub Trending at 07:00, 08:30, 10:00 local (ET).
+     Starts AM Reads + GitHub Trending at 07:00, 08:30, 10:00 local (ET); Trending only at 19:00 + 01:00.
      StartCalendarInterval, never StartInterval (drifts on the Mac mini). -->
 <plist version="1.0">
 <dict>
@@ -18,6 +18,8 @@
         <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>0</integer></dict>
         <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>30</integer></dict>
         <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>1</integer><key>Minute</key><integer>0</integer></dict>
     </array>
     <key>StandardOutPath</key><string>/Users/jalalchowdhury/Library/Logs/daily-reader-kick.log</string>
     <key>StandardErrorPath</key><string>/Users/jalalchowdhury/Library/Logs/daily-reader-kick.log</string>

@@ -197,3 +197,20 @@ def test_broken_github_file_leaves_other_tabs_alone(gh_site):
 def test_status_counts_the_github_tab(gh_site):
     s = TestClient(server.app).get("/api/status").json()
     assert s["counts"]["github"] == 10 and s["updated"]["github"]
+
+
+def test_mac_kicks_trending_with_no_gap_over_12h():
+    # 15 Dec 2026: GitHub's "every 6 h" cron fired 1-2 times a day and the Mac kicked only
+    # 07:00-10:00 ET, so the tab went 21 h old (limit 18 h). The Mac slots alone must cover the day.
+    import plistlib, re, subprocess
+    root = Path(__file__).resolve().parent.parent
+    slots = plistlib.loads((root / "mac/com.jalal.daily-reader-kick.plist").read_bytes())["StartCalendarInterval"]
+    mins = sorted(d["Hour"] * 60 + d.get("Minute", 0) for d in slots)
+    gaps = [b - a for a, b in zip(mins, mins[1:])] + [mins[0] + 1440 - mins[-1]]
+    assert max(gaps) <= 12 * 60, f"Trending kick gap {max(gaps) / 60:.1f} h > 12 h: {mins}"
+    script = (root / "mac/morning-kick.sh").read_text()
+    for hour in sorted({m // 60 for m in mins}):
+        wfs = subprocess.run(["bash", "-c", re.search(r"case .*?esac", script, re.S).group(0)
+                              .replace('$(date +%H)', f"{hour:02d}").replace("lockf", ": lockf") + '; echo "$WFS"'],
+                             capture_output=True, text=True).stdout
+        assert "github_trending.yml" in wfs, f"slot {hour:02d}:xx does not kick Trending"
