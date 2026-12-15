@@ -1,12 +1,12 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,15053,2723,1689,2026-12-15T15:00:39
-2,heygen-com/hyperframes,https://github.com/heygen-com/hyperframes,"Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",TypeScript,106053,10037,3188,2026-12-15T15:00:39
-3,NousResearch/hermes-agent,https://github.com/NousResearch/hermes-agent,The agent that grows with you,Python,272725,62511,671,2026-12-15T15:00:39
-4,horizon-rust/horizon,https://github.com/horizon-rust/horizon,Minecraft 26.3 rewritten in Rust.,Rust,13611,2535,1215,2026-12-15T15:00:39
-5,twobirdsfly/Hentai-Park,https://github.com/twobirdsfly/Hentai-Park,"跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",TypeScript,16913,1980,2655,2026-12-15T15:00:39
-6,obra/superpowers,https://github.com/obra/superpowers,An agentic skills framework & software development methodology that works.,Shell,338242,30198,589,2026-12-15T15:00:39
-7,mksglu/context-mode,https://github.com/mksglu/context-mode,"Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",JavaScript,40890,2702,970,2026-12-15T15:00:39
-8,shiyu-coder/Kronos,https://github.com/shiyu-coder/Kronos,Kronos: A Foundation Model for the Language of Financial Markets,Python,49334,8268,321,2026-12-15T15:00:39
-9,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,347880,29552,904,2026-12-15T15:00:39
-10,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,1567,188,616,2026-12-15T15:00:39
-11,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,8949,1176,62,2026-12-15T15:00:39
+1,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,15054,2723,1689,2026-12-15T15:01:05
+2,heygen-com/hyperframes,https://github.com/heygen-com/hyperframes,"Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",TypeScript,106056,10038,3188,2026-12-15T15:01:05
+3,NousResearch/hermes-agent,https://github.com/NousResearch/hermes-agent,The agent that grows with you,Python,272726,62511,671,2026-12-15T15:01:05
+4,horizon-rust/horizon,https://github.com/horizon-rust/horizon,Minecraft 26.3 rewritten in Rust.,Rust,13611,2535,1215,2026-12-15T15:01:05
+5,twobirdsfly/Hentai-Park,https://github.com/twobirdsfly/Hentai-Park,"跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",TypeScript,16913,1981,2655,2026-12-15T15:01:05
+6,obra/superpowers,https://github.com/obra/superpowers,An agentic skills framework & software development methodology that works.,Shell,338242,30198,589,2026-12-15T15:01:05
+7,mksglu/context-mode,https://github.com/mksglu/context-mode,"Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",JavaScript,40892,2702,970,2026-12-15T15:01:05
+8,shiyu-coder/Kronos,https://github.com/shiyu-coder/Kronos,Kronos: A Foundation Model for the Language of Financial Markets,Python,49335,8268,321,2026-12-15T15:01:05
+9,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,347882,29552,904,2026-12-15T15:01:05
+10,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,1567,188,616,2026-12-15T15:01:05
+11,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,8949,1176,62,2026-12-15T15:01:05
