@@ -1,13 +1,12 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,10425,1282,620,2026-12-17T06:32:57
-2,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,2736,296,825,2026-12-17T06:32:57
-3,heygen-com/hyperframes,https://github.com/heygen-com/hyperframes,"Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",TypeScript,108997,10159,2118,2026-12-17T06:32:57
-4,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,from vibe coding to agentic engineering - practice makes claude perfect,HTML,71625,7046,753,2026-12-17T06:32:57
-5,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,349951,29680,1313,2026-12-17T06:32:57
-6,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,18265,3139,2614,2026-12-17T06:32:57
-7,Zaneris/passenger,https://github.com/Zaneris/passenger,"An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.",C#,1968,143,523,2026-12-17T06:32:57
-8,horizon-rust/horizon,https://github.com/horizon-rust/horizon,Minecraft 26.3 rewritten in Rust.,Rust,14953,2519,1040,2026-12-17T06:32:57
-9,jamwithai/production-agentic-rag-course,https://github.com/jamwithai/production-agentic-rag-course,,Python,11030,2363,173,2026-12-17T06:32:57
-10,vllm-project/vllm-ascend,https://github.com/vllm-project/vllm-ascend,Community maintained hardware plugin for vLLM on Huawei Ascend,Python,3411,3056,6,2026-12-17T06:32:57
-11,aquasecurity/trivy,https://github.com/aquasecurity/trivy,"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",Go,40577,1072,48,2026-12-17T06:32:57
-12,gofiber/fiber,https://github.com/gofiber/fiber,⚡️ Express inspired web framework written in Go,Go,40771,2240,33,2026-12-17T06:32:57
+1,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,10707,1303,1238,2026-12-17T12:00:35
+2,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,350265,29707,1341,2026-12-17T12:00:35
+3,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,from vibe coding to agentic engineering - practice makes claude perfect,HTML,71923,7071,1270,2026-12-17T12:00:35
+4,google-gemini/gemini-skills,https://github.com/google-gemini/gemini-skills,"Skills for the Gemini API, SDK and model/agent interactions",Python,5636,625,242,2026-12-17T12:00:35
+5,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,2886,308,669,2026-12-17T12:00:35
+6,gofiber/fiber,https://github.com/gofiber/fiber,⚡️ Express inspired web framework written in Go,Go,40839,2245,388,2026-12-17T12:00:35
+7,commaai/openpilot,https://github.com/commaai/openpilot,"openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",Python,64929,11555,359,2026-12-17T12:00:35
+8,aquasecurity/trivy,https://github.com/aquasecurity/trivy,"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",Go,40666,1076,366,2026-12-17T12:00:35
+9,Zaneris/passenger,https://github.com/Zaneris/passenger,"An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.",C#,2043,146,388,2026-12-17T12:00:35
+10,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,18579,3183,1432,2026-12-17T12:00:35
+11,obra/superpowers,https://github.com/obra/superpowers,An agentic skills framework & software development methodology that works.,Shell,339453,30229,576,2026-12-17T12:00:35
