@@ -1,13 +1,13 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,10068,1249,620,2026-12-17T00:00:29
-2,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,2597,282,825,2026-12-17T00:00:29
-3,heygen-com/hyperframes,https://github.com/heygen-com/hyperframes,"Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",TypeScript,108528,10135,2118,2026-12-17T00:00:29
-4,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,from vibe coding to agentic engineering - practice makes claude perfect,HTML,71256,7020,753,2026-12-17T00:00:29
-5,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,349556,29662,1313,2026-12-17T00:00:29
-6,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,17896,3095,2614,2026-12-17T00:00:29
-7,Zaneris/passenger,https://github.com/Zaneris/passenger,"An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.",C#,1883,136,523,2026-12-17T00:00:29
-8,horizon-rust/horizon,https://github.com/horizon-rust/horizon,Minecraft 26.3 rewritten in Rust.,Rust,14805,2517,1040,2026-12-17T00:00:29
-9,jamwithai/production-agentic-rag-course,https://github.com/jamwithai/production-agentic-rag-course,,Python,10883,2352,173,2026-12-17T00:00:29
-10,vllm-project/vllm-ascend,https://github.com/vllm-project/vllm-ascend,Community maintained hardware plugin for vLLM on Huawei Ascend,Python,3357,3055,6,2026-12-17T00:00:29
-11,aquasecurity/trivy,https://github.com/aquasecurity/trivy,"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",Go,40477,1063,48,2026-12-17T00:00:29
-12,gofiber/fiber,https://github.com/gofiber/fiber,⚡️ Express inspired web framework written in Go,Go,40666,2297,33,2026-12-17T00:00:29
+1,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,10391,1277,620,2026-12-17T06:00:35
+2,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,2724,294,825,2026-12-17T06:00:35
+3,heygen-com/hyperframes,https://github.com/heygen-com/hyperframes,"Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",TypeScript,108955,10156,2118,2026-12-17T06:00:35
+4,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,from vibe coding to agentic engineering - practice makes claude perfect,HTML,71600,7044,753,2026-12-17T06:00:35
+5,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,349927,29678,1313,2026-12-17T06:00:35
+6,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,18238,3135,2614,2026-12-17T06:00:35
+7,Zaneris/passenger,https://github.com/Zaneris/passenger,"An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.",C#,1962,143,523,2026-12-17T06:00:35
+8,horizon-rust/horizon,https://github.com/horizon-rust/horizon,Minecraft 26.3 rewritten in Rust.,Rust,14942,2518,1040,2026-12-17T06:00:35
+9,jamwithai/production-agentic-rag-course,https://github.com/jamwithai/production-agentic-rag-course,,Python,11021,2363,173,2026-12-17T06:00:35
+10,vllm-project/vllm-ascend,https://github.com/vllm-project/vllm-ascend,Community maintained hardware plugin for vLLM on Huawei Ascend,Python,3410,3055,6,2026-12-17T06:00:35
+11,aquasecurity/trivy,https://github.com/aquasecurity/trivy,"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",Go,40574,1071,48,2026-12-17T06:00:35
+12,gofiber/fiber,https://github.com/gofiber/fiber,⚡️ Express inspired web framework written in Go,Go,40766,2240,33,2026-12-17T06:00:35
