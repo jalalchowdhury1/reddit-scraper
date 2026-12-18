@@ -1,14 +1,14 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,351559,29807,1242,2026-12-18T13:30:42
-2,Leonxlnx/cinetic,https://github.com/Leonxlnx/cinetic,"Cinematic launch films and motion design from code, directed by your coding agent.",TypeScript,3396,240,812,2026-12-18T13:30:42
-3,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,11811,1391,1117,2026-12-18T13:30:42
-4,php/php-src,https://github.com/php/php-src,The PHP Interpreter,C,41941,8563,17,2026-12-18T13:30:42
-5,google-gemini/gemini-skills,https://github.com/google-gemini/gemini-skills,"Skills for the Gemini API, SDK and model/agent interactions",Python,6356,661,711,2026-12-18T13:30:42
-6,commaai/openpilot,https://github.com/commaai/openpilot,"openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",Python,65650,11606,715,2026-12-18T13:30:42
-7,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,from vibe coding to agentic engineering - practice makes claude perfect,HTML,73123,7123,1179,2026-12-18T13:30:42
-8,obra/superpowers,https://github.com/obra/superpowers,An agentic skills framework & software development methodology that works.,Shell,340163,30282,715,2026-12-18T13:30:42
-9,unitycatalog/unitycatalog,https://github.com/unitycatalog/unitycatalog,"Open, Multi-modal Catalog for Data & AI",Java,3816,745,137,2026-12-18T13:30:42
-10,fastrepl/anarlog,https://github.com/fastrepl/anarlog,"Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",Rust,10290,876,16,2026-12-18T13:30:42
-11,aquasecurity/trivy,https://github.com/aquasecurity/trivy,"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",Go,40989,1085,320,2026-12-18T13:30:42
-12,vllm-project/vllm-ascend,https://github.com/vllm-project/vllm-ascend,Community maintained hardware plugin for vLLM on Huawei Ascend,Python,3472,3079,136,2026-12-18T13:30:42
-13,NVIDIA/physicsnemo,https://github.com/NVIDIA/physicsnemo,"PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",Python,3672,887,37,2026-12-18T13:30:42
+1,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,351560,29807,1242,2026-12-18T13:31:15
+2,Leonxlnx/cinetic,https://github.com/Leonxlnx/cinetic,"Cinematic launch films and motion design from code, directed by your coding agent.",TypeScript,3397,240,812,2026-12-18T13:31:15
+3,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,11811,1391,1117,2026-12-18T13:31:15
+4,php/php-src,https://github.com/php/php-src,The PHP Interpreter,C,41941,8563,17,2026-12-18T13:31:15
+5,google-gemini/gemini-skills,https://github.com/google-gemini/gemini-skills,"Skills for the Gemini API, SDK and model/agent interactions",Python,6357,661,711,2026-12-18T13:31:15
+6,commaai/openpilot,https://github.com/commaai/openpilot,"openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",Python,65651,11606,715,2026-12-18T13:31:15
+7,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,from vibe coding to agentic engineering - practice makes claude perfect,HTML,73125,7123,1179,2026-12-18T13:31:15
+8,obra/superpowers,https://github.com/obra/superpowers,An agentic skills framework & software development methodology that works.,Shell,340165,30282,715,2026-12-18T13:31:15
+9,unitycatalog/unitycatalog,https://github.com/unitycatalog/unitycatalog,"Open, Multi-modal Catalog for Data & AI",Java,3816,745,137,2026-12-18T13:31:15
+10,fastrepl/anarlog,https://github.com/fastrepl/anarlog,"Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",Rust,10291,876,16,2026-12-18T13:31:15
+11,aquasecurity/trivy,https://github.com/aquasecurity/trivy,"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",Go,40989,1085,320,2026-12-18T13:31:15
+12,vllm-project/vllm-ascend,https://github.com/vllm-project/vllm-ascend,Community maintained hardware plugin for vLLM on Huawei Ascend,Python,3472,3079,136,2026-12-18T13:31:15
+13,NVIDIA/physicsnemo,https://github.com/NVIDIA/physicsnemo,"PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",Python,3672,887,37,2026-12-18T13:31:15
