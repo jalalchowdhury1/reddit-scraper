@@ -1,12 +1,12 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,11216,1338,1248,2026-12-18T00:00:37
-2,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,350822,29743,1347,2026-12-18T00:00:37
-3,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,from vibe coding to agentic engineering - practice makes claude perfect,HTML,72484,7099,1265,2026-12-18T00:00:37
-4,google-gemini/gemini-skills,https://github.com/google-gemini/gemini-skills,"Skills for the Gemini API, SDK and model/agent interactions",Python,5937,641,265,2026-12-18T00:00:37
-5,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,3051,325,670,2026-12-18T00:00:37
-6,gofiber/fiber,https://github.com/gofiber/fiber,⚡️ Express inspired web framework written in Go,Go,40963,2250,385,2026-12-18T00:00:37
-7,commaai/openpilot,https://github.com/commaai/openpilot,"openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",Python,65303,11575,218,2026-12-18T00:00:37
-8,aquasecurity/trivy,https://github.com/aquasecurity/trivy,"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",Go,40801,1081,369,2026-12-18T00:00:37
-9,Zaneris/passenger,https://github.com/Zaneris/passenger,"A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",C#,2150,151,386,2026-12-18T00:00:37
-10,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,19155,3246,1419,2026-12-18T00:00:37
-11,obra/superpowers,https://github.com/obra/superpowers,An agentic skills framework & software development methodology that works.,Shell,339774,30257,571,2026-12-18T00:00:37
+1,openai/plugins,https://github.com/openai/plugins,OpenAI Plugins,JavaScript,11507,1354,1248,2026-12-18T05:52:31
+2,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,351131,29771,1347,2026-12-18T05:52:31
+3,shanraisshan/claude-code-best-practice,https://github.com/shanraisshan/claude-code-best-practice,from vibe coding to agentic engineering - practice makes claude perfect,HTML,72774,7112,1265,2026-12-18T05:52:31
+4,google-gemini/gemini-skills,https://github.com/google-gemini/gemini-skills,"Skills for the Gemini API, SDK and model/agent interactions",Python,6148,652,265,2026-12-18T05:52:31
+5,danieldaeschle/rusty-teams,https://github.com/danieldaeschle/rusty-teams,"A fast, native Microsoft Teams chat client.",Rust,3117,332,670,2026-12-18T05:52:31
+6,gofiber/fiber,https://github.com/gofiber/fiber,⚡️ Express inspired web framework written in Go,Go,41026,2252,385,2026-12-18T05:52:31
+7,commaai/openpilot,https://github.com/commaai/openpilot,"openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",Python,65489,11588,218,2026-12-18T05:52:31
+8,aquasecurity/trivy,https://github.com/aquasecurity/trivy,"Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",Go,40886,1083,369,2026-12-18T05:52:31
+9,Zaneris/passenger,https://github.com/Zaneris/passenger,"A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",C#,2208,155,386,2026-12-18T05:52:31
+10,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,19392,3265,1419,2026-12-18T05:52:31
+11,obra/superpowers,https://github.com/obra/superpowers,An agentic skills framework & software development methodology that works.,Shell,339932,30265,571,2026-12-18T05:52:31
