@@ -1,21 +1,21 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,NVIDIA/NOCA,https://github.com/NVIDIA/NOCA,"NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",Python,9404,809,2518,2026-12-23T06:00:36
-2,google/GNM,https://github.com/google/GNM,"An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",Python,8438,763,2312,2026-12-23T06:00:36
-3,deepseek-ai/3FS,https://github.com/deepseek-ai/3FS,A high-performance distributed file system designed to address the challenges of AI training and inference workloads.,C++,12255,1295,568,2026-12-23T06:00:36
-4,google/skills,https://github.com/google/skills,Agent Skills for Google products and technologies,Python,26826,2234,117,2026-12-23T06:00:36
-5,sickn33/agentic-awesome-skills,https://github.com/sickn33/agentic-awesome-skills,"3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",Python,54323,7783,828,2026-12-23T06:00:36
-6,HKUDS/Vibe-Trading,https://github.com/HKUDS/Vibe-Trading,"""Vibe-Trading: Your Personal Trading Agent""",Python,42622,6762,838,2026-12-23T06:00:36
-7,NVIDIA/garak,https://github.com/NVIDIA/garak,the LLM vulnerability scanner,Python,12631,1883,1025,2026-12-23T06:00:36
-8,google-research/harness2,https://github.com/google-research/harness2,,Python,32612,3218,510,2026-12-23T06:00:36
-9,alibaba/open-code-review,https://github.com/alibaba/open-code-review,"Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",Go,60104,4658,63,2026-12-23T06:00:36
-10,openhackai/OpenHack,https://github.com/openhackai/OpenHack,The #1 Open Source Pentest Harness,TypeScript,5184,801,1089,2026-12-23T06:00:36
-11,MengTo/Skills,https://github.com/MengTo/Skills,"Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",HTML,13277,1399,920,2026-12-23T06:00:36
-12,1jehuang/jcode,https://github.com/1jehuang/jcode,"High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",Rust,23801,2782,338,2026-12-23T06:00:36
-13,twbs/bootstrap,https://github.com/twbs/bootstrap,"The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",JavaScript,175473,78585,22,2026-12-23T06:00:36
-14,nextlevelbuilder/ui-ux-pro-max-skill,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill,An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.,Python,167614,17531,432,2026-12-23T06:00:36
-15,fastrepl/anarlog,https://github.com/fastrepl/anarlog,"Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",Rust,13391,1013,802,2026-12-23T06:00:36
-16,earendil-works/pi,https://github.com/earendil-works/pi,"AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",TypeScript,128642,16730,321,2026-12-23T06:00:36
-17,Jakubantalik/transitions.dev,https://github.com/Jakubantalik/transitions.dev,"UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.",HTML,7591,359,127,2026-12-23T06:00:36
-18,vitejs/vite,https://github.com/vitejs/vite,Next generation frontend tooling. It's fast!,TypeScript,84858,9339,42,2026-12-23T06:00:36
-19,Leonxlnx/cinetic,https://github.com/Leonxlnx/cinetic,"Cinematic launch films and motion design from code, directed by your coding agent.",TypeScript,10738,664,1949,2026-12-23T06:00:36
-20,hacksider/Deep-Live-Cam,https://github.com/hacksider/Deep-Live-Cam,real time face swap and one-click video deepfake with only a single image,Python,100880,14760,417,2026-12-23T06:00:36
+1,NVIDIA/NOCA,https://github.com/NVIDIA/NOCA,"NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",Python,9465,812,2518,2026-12-23T06:30:05
+2,google/GNM,https://github.com/google/GNM,"An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",Python,8470,766,2312,2026-12-23T06:30:05
+3,deepseek-ai/3FS,https://github.com/deepseek-ai/3FS,A high-performance distributed file system designed to address the challenges of AI training and inference workloads.,C++,12274,1296,568,2026-12-23T06:30:05
+4,google/skills,https://github.com/google/skills,Agent Skills for Google products and technologies,Python,26847,2234,117,2026-12-23T06:30:05
+5,sickn33/agentic-awesome-skills,https://github.com/sickn33/agentic-awesome-skills,"3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",Python,54339,7786,828,2026-12-23T06:30:05
+6,HKUDS/Vibe-Trading,https://github.com/HKUDS/Vibe-Trading,"""Vibe-Trading: Your Personal Trading Agent""",Python,42643,6763,838,2026-12-23T06:30:05
+7,NVIDIA/garak,https://github.com/NVIDIA/garak,the LLM vulnerability scanner,Python,12641,1883,1025,2026-12-23T06:30:05
+8,google-research/harness2,https://github.com/google-research/harness2,,Python,32627,3219,510,2026-12-23T06:30:05
+9,alibaba/open-code-review,https://github.com/alibaba/open-code-review,"Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",Go,60112,4658,63,2026-12-23T06:30:05
+10,openhackai/OpenHack,https://github.com/openhackai/OpenHack,The #1 Open Source Pentest Harness,TypeScript,5200,802,1089,2026-12-23T06:30:05
+11,MengTo/Skills,https://github.com/MengTo/Skills,"Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",HTML,13292,1399,920,2026-12-23T06:30:05
+12,1jehuang/jcode,https://github.com/1jehuang/jcode,"High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",Rust,23805,2782,338,2026-12-23T06:30:05
+13,twbs/bootstrap,https://github.com/twbs/bootstrap,"The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",JavaScript,175479,78585,22,2026-12-23T06:30:05
+14,nextlevelbuilder/ui-ux-pro-max-skill,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill,An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.,Python,167634,17532,432,2026-12-23T06:30:05
+15,fastrepl/anarlog,https://github.com/fastrepl/anarlog,"Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",Rust,13405,1013,802,2026-12-23T06:30:05
+16,earendil-works/pi,https://github.com/earendil-works/pi,"AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",TypeScript,128668,16731,321,2026-12-23T06:30:05
+17,Jakubantalik/transitions.dev,https://github.com/Jakubantalik/transitions.dev,"UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.",HTML,7604,359,127,2026-12-23T06:30:05
+18,vitejs/vite,https://github.com/vitejs/vite,Next generation frontend tooling. It's fast!,TypeScript,84864,9339,42,2026-12-23T06:30:05
+19,Leonxlnx/cinetic,https://github.com/Leonxlnx/cinetic,"Cinematic launch films and motion design from code, directed by your coding agent.",TypeScript,10778,666,1949,2026-12-23T06:30:05
+20,hacksider/Deep-Live-Cam,https://github.com/hacksider/Deep-Live-Cam,real time face swap and one-click video deepfake with only a single image,Python,100908,14763,417,2026-12-23T06:30:05
