@@ -1,4 +1,5 @@
 """Unit tests for AM Reads dedup / cleanup (run: python3 -m pytest tests -q)."""
+from datetime import date
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "core"))
 from scrape_ritholtz import (clean_title_text, normalize_title, normalize_url, is_junk,
@@ -40,7 +41,7 @@ def test_dedupe_same_url_or_same_title():
 
 
 def test_cross_day_repeat_dropped_but_same_post_rerun_kept():
-    seen = remember_shown([{"url": "https://a.com/x", "title": "Old story"}], {}, "post-mon", "2026-09-21")
+    seen = remember_shown([{"url": "https://a.com/x", "title": "Old story"}], {}, "post-mon", date.today().isoformat())
     tue = [{"url": "https://a.com/x?ref=2", "title": "Old story"}, {"url": "https://n.com", "title": "New"}]
     assert [a["title"] for a in filter_already_shown(tue, seen, "post-tue")] == ["New"]
     # re-running Monday's own post keeps its article

@@ -11,6 +11,7 @@ Not collected by pytest (the name doesn't start with test_). Exit 1 = a check fa
 """
 import sys, asyncio, json, os
 from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 from playwright.async_api import async_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8791"
@@ -423,7 +424,10 @@ async def qol(b):
     ctx = await new_context(service_workers="block", viewport={"width": 1440, "height": 900})
     pg = await ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
-    await patch_api(ctx, lambda d: [d["updated"].pop(k, None) for k in ("reddit_oldest", "ritholtz_checked")])
+    # The list is dated today: on a day Ritholtz skips, the real one is old and the dot's row is hidden (23 Dec 2026).
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    await patch_api(ctx, lambda d: ([d["updated"].pop(k, None) for k in ("reddit_oldest", "ritholtz_checked")],
+                                    [i.update(date=str(today), kind="AM READS") for i in d["ritholtz"]]))
     await pg.goto(BASE); await pg.wait_for_selector("#feed .item", timeout=20000)
     label = await pg.inner_text("#progress-label")
     check("Fresh dot (1440): the row reads '… · updated …'", " · updated " in label and await pg.evaluate(ONE_LINE, "#progress-label"), label)
@@ -435,6 +439,16 @@ async def qol(b):
     check("No new fields: AM Reads dot is plain, sheet opens, Esc closes it, no errors",
           grade == "" and shown and not await pg.locator("#fresh-sheet").is_visible() and not errs, f"{grade!r} {shown} {errs}")
     await ctx.close()
+    # Yesterday's list = today's is just late; older = he is on a break, and the page says since when.
+    for days, want in ((1, "Today's AM Reads aren't out yet"), (6, "No AM Reads since ")):
+        ctx = await new_context(service_workers="block", **PHONE)
+        pg = await ctx.new_page()
+        await patch_api(ctx, lambda d, n=days: [i.update(date=str(today - timedelta(days=n)), kind="AM READS") for i in d["ritholtz"]])
+        await pg.goto(BASE); await pg.wait_for_selector("#feed .item", timeout=20000)
+        await pg.click('[data-tab="ritholtz"]:visible'); await pg.wait_for_timeout(300)
+        h2 = await pg.inner_text("#feed .state h2")
+        check(f"AM Reads empty state: newest list {days} day(s) old", h2.startswith(want) and await pg.evaluate(ONE_LINE, "#feed .state h2"), h2)
+        await ctx.close()
     # AM Reads before today's list: 'Last checked ritholtz.com …', amber when the check is 26 h+ old.
     for h_ago, amber in ((2, False), (30, True)):
         ctx = await new_context(service_workers="block", **PHONE)
@@ -474,7 +488,7 @@ async def qol(b):
         if shots: await pg.screenshot(path=f"{shots}/instant-{w}{'-fail' if fail else ''}-early.png")
         check(f"Instant open ({tag}): cards within 400 ms, no skeleton, read item hidden, same count, 'Updating…' on one line, not scrolled anywhere else",
               early["items"] > 0 and not early["skel"] and not early["xShown"] and early["label"] == "Updating… · " + seed[2]
-              and await pg.evaluate(ONE_LINE, "#progress-label") and 0 <= early["y"] <= 1202, f"{early} vs {seed[2]!r}")   # Chrome's own reload restore can stop short while the page grows
+              and await pg.evaluate(ONE_LINE, "#progress-label") and 0 <= early["y"] <= 1300, f"{early} vs {seed[2]!r}")   # Chrome's own reload restore can stop short while the page grows, or sit 24-75 px past while fonts load (measured 23 Dec 2026); the final spot is checked to 2 px below
         check(f"Instant open ({tag}): the old copy stamps nothing (no New / kept / quiet tracking)", not early["yStamped"])
         await pg.wait_for_function("!document.getElementById('progress-label').innerText.startsWith('Updating')", timeout=8000)
         await pg.wait_for_timeout(300)
