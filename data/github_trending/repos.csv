@@ -1,24 +1,24 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,mlflow/mlflow,https://github.com/mlflow/mlflow,"The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",Python,29407,6796,14,2026-12-24T00:00:40
-2,pydantic/pydantic,https://github.com/pydantic/pydantic,Data validation using Python type hints,Python,30109,3400,34,2026-12-24T00:00:40
-3,apache/kafka,https://github.com/apache/kafka,Apache Kafka - A distributed event streaming platform,Java,34433,15789,17,2026-12-24T00:00:40
-4,solidjs/solid,https://github.com/solidjs/solid,"A declarative, efficient, and flexible JavaScript library for building user interfaces.",TypeScript,37174,1262,1,2026-12-24T00:00:40
-5,sveltejs/svelte,https://github.com/sveltejs/svelte,web development for the rest of us,JavaScript,90218,5479,24,2026-12-24T00:00:40
-6,golang/go,https://github.com/golang/go,The Go programming language,Go,138384,19647,45,2026-12-24T00:00:40
-7,dmlc/xgboost,https://github.com/dmlc/xgboost,"Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library, for Python, R, Java, Scala, C and more. Runs on single machine, Hadoop, Spark, Dask, Flink and DataFlow",C++,29150,9045,5,2026-12-24T00:00:40
-8,vllm-project/vllm,https://github.com/vllm-project/vllm,A high-throughput and memory-efficient inference and serving engine for LLMs,Python,99410,26711,55,2026-12-24T00:00:40
-9,n8n-io/n8n,https://github.com/n8n-io/n8n,"Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",TypeScript,215109,61963,139,2026-12-24T00:00:40
-10,electron/electron,https://github.com/electron/electron,"Build cross-platform desktop apps with JavaScript, HTML, and CSS",C++,124498,18018,17,2026-12-24T00:00:40
-11,eslint/eslint,https://github.com/eslint/eslint,Find and fix problems in your JavaScript code.,JavaScript,27770,5239,4,2026-12-24T00:00:40
-12,ruvnet/RuView,https://github.com/ruvnet/RuView,"π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",Rust,110030,14178,649,2026-12-24T00:00:40
-13,gohugoio/hugo,https://github.com/gohugoio/hugo,The world’s fastest framework for building websites.,Go,90847,8493,14,2026-12-24T00:00:40
-14,nextlevelbuilder/ui-ux-pro-max-skill,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill,An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.,Python,168500,17601,1249,2026-12-24T00:00:40
-15,mongodb/mongo,https://github.com/mongodb/mongo,The MongoDB Database,C++,28770,5879,7,2026-12-24T00:00:40
-16,keycloak/keycloak,https://github.com/keycloak/keycloak,Open Source Identity and Access Management For Modern Applications and Services,Java,38564,9415,23,2026-12-24T00:00:40
-17,kalil0321/reverse-api-engineer,https://github.com/kalil0321/reverse-api-engineer,"Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",Python,8557,852,851,2026-12-24T00:00:40
-18,NVIDIA/NOCA,https://github.com/NVIDIA/NOCA,"NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",Python,11132,922,2957,2026-12-24T00:00:40
-19,earendil-works/pi,https://github.com/earendil-works/pi,"AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",TypeScript,128955,16760,526,2026-12-24T00:00:40
-20,appwrite/appwrite,https://github.com/appwrite/appwrite,"The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",TypeScript,59204,5940,34,2026-12-24T00:00:40
-21,alibaba/open-code-review,https://github.com/alibaba/open-code-review,"Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",Go,60346,4677,414,2026-12-24T00:00:40
-22,mrdoob/three.js,https://github.com/mrdoob/three.js,JavaScript 3D Library.,JavaScript,122266,37464,150,2026-12-24T00:00:40
-23,evanw/esbuild,https://github.com/evanw/esbuild,An extremely fast bundler for the web,Go,40302,1445,4,2026-12-24T00:00:40
+1,mlflow/mlflow,https://github.com/mlflow/mlflow,"The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",Python,29713,6811,14,2026-12-24T06:00:32
+2,pydantic/pydantic,https://github.com/pydantic/pydantic,Data validation using Python type hints,Python,30278,3412,34,2026-12-24T06:00:32
+3,apache/kafka,https://github.com/apache/kafka,Apache Kafka - A distributed event streaming platform,Java,34493,15793,17,2026-12-24T06:00:32
+4,solidjs/solid,https://github.com/solidjs/solid,"A declarative, efficient, and flexible JavaScript library for building user interfaces.",TypeScript,37232,1265,1,2026-12-24T06:00:32
+5,sveltejs/svelte,https://github.com/sveltejs/svelte,web development for the rest of us,JavaScript,90274,5442,24,2026-12-24T06:00:32
+6,golang/go,https://github.com/golang/go,The Go programming language,Go,138442,19595,45,2026-12-24T06:00:32
+7,dmlc/xgboost,https://github.com/dmlc/xgboost,"Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library, for Python, R, Java, Scala, C and more. Runs on single machine, Hadoop, Spark, Dask, Flink and DataFlow",C++,29201,9049,5,2026-12-24T06:00:32
+8,vllm-project/vllm,https://github.com/vllm-project/vllm,A high-throughput and memory-efficient inference and serving engine for LLMs,Python,99461,26733,55,2026-12-24T06:00:32
+9,n8n-io/n8n,https://github.com/n8n-io/n8n,"Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",TypeScript,215233,61971,139,2026-12-24T06:00:32
+10,electron/electron,https://github.com/electron/electron,"Build cross-platform desktop apps with JavaScript, HTML, and CSS",C++,124564,18011,17,2026-12-24T06:00:32
+11,eslint/eslint,https://github.com/eslint/eslint,Find and fix problems in your JavaScript code.,JavaScript,27793,5241,4,2026-12-24T06:00:32
+12,ruvnet/RuView,https://github.com/ruvnet/RuView,"π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",Rust,110185,14188,649,2026-12-24T06:00:32
+13,gohugoio/hugo,https://github.com/gohugoio/hugo,The world’s fastest framework for building websites.,Go,90952,8494,14,2026-12-24T06:00:32
+14,nextlevelbuilder/ui-ux-pro-max-skill,https://github.com/nextlevelbuilder/ui-ux-pro-max-skill,An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.,Python,168821,17624,1249,2026-12-24T06:00:32
+15,mongodb/mongo,https://github.com/mongodb/mongo,The MongoDB Database,C++,28815,5872,7,2026-12-24T06:00:32
+16,keycloak/keycloak,https://github.com/keycloak/keycloak,Open Source Identity and Access Management For Modern Applications and Services,Java,38652,9422,23,2026-12-24T06:00:32
+17,kalil0321/reverse-api-engineer,https://github.com/kalil0321/reverse-api-engineer,"Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",Python,8909,874,851,2026-12-24T06:00:32
+18,NVIDIA/NOCA,https://github.com/NVIDIA/NOCA,"NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",Python,11415,942,2957,2026-12-24T06:00:32
+19,earendil-works/pi,https://github.com/earendil-works/pi,"AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",TypeScript,129069,16774,526,2026-12-24T06:00:32
+20,appwrite/appwrite,https://github.com/appwrite/appwrite,"The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",TypeScript,59278,5942,34,2026-12-24T06:00:32
+21,alibaba/open-code-review,https://github.com/alibaba/open-code-review,"Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",Go,60503,4683,414,2026-12-24T06:00:32
+22,mrdoob/three.js,https://github.com/mrdoob/three.js,JavaScript 3D Library.,JavaScript,122390,37470,150,2026-12-24T06:00:32
+23,evanw/esbuild,https://github.com/evanw/esbuild,An extremely fast bundler for the web,Go,40354,1448,4,2026-12-24T06:00:32
