@@ -71,7 +71,7 @@ def test_normal_run_exits_0_and_saves(monkeypatch, tmp_path, capsys):
 
 
 def test_sunday_rerun_of_saturdays_post_exits_0(monkeypatch, tmp_path, capsys):
-    """No new post on a Sunday (or before 06:30 ET): the newest is the one already
+    """No new post yet (before 06:30 ET, or a day he skips): the newest is the one already
     served. Nothing to save, and that is not a failure."""
     pages = {rt.CATEGORY_URL: category(SAT_POST), SAT_POST: post_html()}
     assert run_rt(monkeypatch, tmp_path, capsys, pages)[0] == 0
@@ -124,6 +124,29 @@ def test_walled_pages_fall_back_to_the_wordpress_api(monkeypatch, tmp_path, caps
     assert "via WordPress API fallback" in out and "Cloudflare challenge" in out
     csv = (tmp_path / "data/ritholtz/articles.csv").read_text()
     assert post in csv and "2026-11-04T06:30:31-05:00" in csv
+
+
+@pytest.mark.parametrize("slug", ["10-sunday-reads-259", "christmas-eve-reads", "10-new-years-day-reads-7", "november-2026-reads"])
+@pytest.mark.parametrize("walled", [False, True])
+def test_sunday_and_holiday_lists_are_found(monkeypatch, tmp_path, capsys, slug, walled):
+    """23 Dec 2026: only "am-reads" / "weekend-reads" titles were recognised, so every
+    Sunday and holiday list was skipped."""
+    post, old = f"https://ritholtz.com/2026/12/{slug}/", "https://ritholtz.com/2026/12/10-weekend-reads-120/"
+    other = "https://ritholtz.com/2026/12/pundits-lol/"
+    links = "".join(f'<a href="{u}">x</a>' for u in (other, post, old))
+    pages = {rt.CATEGORY_URL: Resp(CHALLENGE, 403) if walled else links, post: post_html(),
+             rt.API_URL: api_posts(other, post, old)}
+    assert run_rt(monkeypatch, tmp_path, capsys, pages)[0] == 0
+    assert post in (tmp_path / "data/ritholtz/articles.csv").read_text()
+
+
+def test_scraped_at_is_utc(monkeypatch, tmp_path, capsys):
+    """The Mac runs in Eastern time and the site reads scraped_at as UTC (10:00 showed as 5:00 AM)."""
+    run_rt(monkeypatch, tmp_path, capsys, {rt.CATEGORY_URL: category(SAT_POST), SAT_POST: post_html()})
+    import csv, datetime as dt
+    row = next(csv.DictReader(open(tmp_path / "data/ritholtz/articles.csv")))
+    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+    assert abs(now - dt.datetime.fromisoformat(row["scraped_at"][:19])) < dt.timedelta(minutes=5)
 
 
 def test_walled_pages_and_dead_api_still_exit_1_naming_both(monkeypatch, tmp_path, capsys):

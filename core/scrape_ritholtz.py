@@ -48,7 +48,10 @@ from typing import List, Dict, Optional
 # ============================================================================
 CATEGORY_URL = "https://ritholtz.com/category/links/"
 BASE_URL = "https://ritholtz.com"
-API_URL = BASE_URL + "/wp-json/wp/v2/posts?per_page=10&_fields=link,date_gmt,content"
+# categories=26 is "Links", the reading lists only: his other posts can't push the newest list out of the 10.
+API_URL = BASE_URL + "/wp-json/wp/v2/posts?categories=26&per_page=10&_fields=link,date_gmt,content"
+# Any list: 10-monday-am-reads-504, 10-weekend-reads-120, 10-sunday-reads-259, christmas-eve-reads.
+READS_URL_RE = re.compile(r"ritholtz\.com/202\d/\d\d/(?:[a-z0-9-]+-)?reads(?:-\d+)?/?$", re.I)
 SCRAPER_TIMEOUT = 30
 SCRAPER_DELAY = 1.5
 SCRAPER_USER_AGENT = "RitholtzAMReadsScraper/1.0"
@@ -247,8 +250,6 @@ def find_am_reads_url(session: requests.Session) -> str:
     soup = BeautifulSoup(resp.content, "html.parser")
     all_links = soup.find_all("a", href=True)
     
-    # Valid keywords for both weekdays and weekends
-    url_keywords = ["am-reads", "weekend-reads"]
     text_keywords = ["am reads", "weekend reads"]
     
     for link in all_links:
@@ -259,20 +260,11 @@ def find_am_reads_url(session: requests.Session) -> str:
         if any(x in href for x in ["twitter.com", "facebook.com", "linkedin.com", "mailto:", "rss", "/intent/", "share?"]):
             continue
         
-        # Look for AM Reads OR Weekend Reads
-        if any(k in href for k in url_keywords) or any(k in text for k in text_keywords):
+        # Look for any reading list (weekday, weekend, Sunday, holiday)
+        if READS_URL_RE.search(href) or any(k in text for k in text_keywords):
             if href.startswith("http") and "ritholtz.com/202" in href:
                 print(f"    Found reading list post: {link.get('href', '')}")
                 return link.get("href", "")
-    
-    # Fallback
-    for link in all_links:
-        href = link.get("href", "").lower()
-        if href.startswith("http") and "ritholtz.com" in href and any(k in href for k in url_keywords):
-            if "/intent/" in href or "share" in href:
-                continue
-            print(f"    Found reading list post (fallback): {link.get('href', '')}")
-            return link.get("href", "")
     
     raise ScrapeFailed(f"no AM/Weekend Reads post on {CATEGORY_URL}")
 
@@ -289,7 +281,7 @@ def api_reads_post(session: requests.Session):
         raise ScrapeFailed(f"{API_URL}: not JSON ({e})")
     for p in posts:
         link = p.get("link", "")
-        if any(k in link for k in ("am-reads", "weekend-reads")) and "ritholtz.com/202" in link:
+        if READS_URL_RE.search(link):
             print(f"    Found reading list post (API): {link}")
             return link, (f'<meta property="article:published_time" content="{p["date_gmt"]}+00:00">'
                           f'<div class="entry-content">{p["content"]["rendered"]}</div>')
@@ -437,7 +429,7 @@ def extract_articles(post_url: str, session: requests.Session, seen_post: Dict =
             "pub_date": post_date,
             "author": author,
             "source_post": post_url,
-            "scraped_at": datetime.now().isoformat(),
+            "scraped_at": datetime.now(ZoneInfo("UTC")).replace(tzinfo=None).isoformat(),
         })
         
         # IMPROVEMENT 4: Increase limit from 10 to 12 to ensure full list is captured
@@ -526,7 +518,7 @@ def extract_articles(post_url: str, session: requests.Session, seen_post: Dict =
                 "pub_date": post_date,
                 "author": author,
                 "source_post": post_url,
-                "scraped_at": datetime.now().isoformat(),
+                "scraped_at": datetime.now(ZoneInfo("UTC")).replace(tzinfo=None).isoformat(),
             })
             
             if len(articles) >= MAX_ARTICLES * 2:

@@ -319,8 +319,9 @@ ignores untracked subs anyway, but the dead files would sit in every deploy.
   match if you change one.
 
 ### 2e. `core/scrape_ritholtz.py` — AM Reads (hard rules, do not regress)
-Two steps: fetch `https://ritholtz.com/category/links/` → find today's `am-reads` /
-`weekend-reads` post URL (must start with `http` and contain `ritholtz.com/202`) → fetch that
+Two steps: fetch `https://ritholtz.com/category/links/` → find the newest reading-list
+post URL (`READS_URL_RE`: weekday, weekend, Sunday AND holiday lists, e.g. `10-sunday-reads-259`,
+`christmas-eve-reads`; until 23 Dec 2026 Sundays and holidays were silently skipped) → fetch that
 post and extract articles.
 - **WordPress API fallback (4 Nov 2026):** Cloudflare walls the HTML pages for GitHub runner IPs
   (403 "Just a moment"). Any page failure → `api_reads_post()` reads the same post from

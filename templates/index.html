@@ -1479,8 +1479,11 @@ function render() {
         const prevDay = prev[0] && prev[0].date ? etWeekday(prev[0].date) : 'the last';
         html = dataNote ? `<div class="state"><i class="ph ph-wifi-slash"></i><h2>Can't check today's list</h2>
                 <p>This page couldn't reach the site, so today's AM Reads may be out already.</p>`
-                        : `<div class="state"><i class="ph ph-coffee"></i><h2>Today's AM Reads aren't out yet</h2>
-                <p>Barry Ritholtz posts around 6:30 AM Eastern. This page checks for it three times each morning.</p>`
+                        : (prev[0] && prev[0].date < etDate(new Date(Date.now() - 864e5))   // he skipped a whole day: a break, not a late post
+                            ? `<div class="state"><i class="ph ph-coffee"></i><h2>No AM Reads since ${esc(shortDate(prev[0].date))}</h2>
+                <p>Barry Ritholtz hasn't posted a list since then. The next one shows up here the morning he posts it.</p>`
+                            : `<div class="state"><i class="ph ph-coffee"></i><h2>Today's AM Reads aren't out yet</h2>
+                <p>Barry Ritholtz posts around 6:30 AM Eastern. This page checks for it three times each morning.</p>`)
                           + (upd().ritholtz_checked ? `<p class="checked${freshness('amreads').grade === 'red' ? ' amber' : ''}">Last checked ritholtz.com ${esc(clockShort(upd().ritholtz_checked))}</p>` : '');
         html += `
                 ${prev.length && !amShowOlder ? `<button class="pill-btn" data-act="older"><i class="ph ph-clock-counter-clockwise"></i>Show ${esc(prevDay)}'s list</button>` : ''}</div>`;
