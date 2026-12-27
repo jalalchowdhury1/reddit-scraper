@@ -4,7 +4,7 @@ name: Morning AM Reads
 # grabbed the PREVIOUS morning's list, so the site showed yesterday's reads
 # every morning. This job re-checks after the post goes up.
 # Primary start = AWS One Clock (one-clock-reader-amreads-a/-b) at 7:00,
-# 8:30 and 10:00 AM America/New_York, plus the Mac kick at the same times.
+# 8:30 and 10:00 AM America/New_York (the Mac scrapes AM Reads at those times, AWS starts this).
 # This GitHub cron is the BACKSTOP only (2 Oct 2026): 15:30 UTC is 30 min
 # after AWS's latest start (10:00 EST = 15:00 UTC), so it never shares a
 # minute with AWS (the old 13:30 UTC cron did, every winter) — one-clock

@@ -29,8 +29,8 @@ lives in the browser and in Firebase.
 | **Mac mini** launchd `com.jalal.reddit-browser` → `mac/reddit-browser.sh` → `core/scrape_reddit_browser.py` | 07:35 + 19:35 local | `data/r_<sub>[_yearly]/posts.csv` with **real upvotes**, `data/reddit_browser.json` |
 | GitHub `.github/workflows/reddit_backup.yml` | **retired 17 Nov 2026** (Reddit ended RSS; workflow disabled) | nothing. A dead Mac = the site keeps the last lists + a stale notice + fleet red |
 | GitHub `.github/workflows/daily_scrape.yml` | 03:00 UTC, retry 09:00 UTC | News, AM Reads, SatPost (no Reddit since 26 Sep 2026) |
-| GitHub `.github/workflows/am_reads.yml` | AWS One Clock 07:00 / 08:30 / 10:00 ET (+ Mac kick); GH backstop 15:30 UTC only (2 Oct) | AM Reads + SatPost again (Ritholtz posts ~6:30 AM ET) |
-| GitHub `.github/workflows/github_trending.yml` | every 6 h (`:41`, really fires 1-2×/day) + Mac kick 07:00 / 08:30 / 10:00 / 19:00 / 01:00 ET (`mac/morning-kick.sh`; no gap over 12 h, tab limit 18 h) | `data/github_trending/repos.csv` (github.com/trending, today) |
+| GitHub `.github/workflows/am_reads.yml` | AWS One Clock 07:00 / 08:30 / 10:00 ET (the only kick since 27 Dec 2026); GH backstop 15:30 UTC only (2 Oct) | AM Reads + SatPost again (Ritholtz posts ~6:30 AM ET) |
+| GitHub `.github/workflows/github_trending.yml` | every 6 h (`:41`, really fires 1-2×/day) + AWS One Clock 07:00 / 08:30 / 10:00 ET + Mac kick 19:00 / 01:00 ET (`mac/morning-kick.sh`; no gap over 12 h, tab limit 18 h) | `data/github_trending/repos.csv` (github.com/trending, today) |
 
 ### Data flow
 
@@ -328,7 +328,7 @@ post and extract articles.
   fallback`. Both dead → exit 1 naming both. Keep this path; tests in `tests/test_scraper_exits.py`.
 - **The Mac is PRIMARY since 4 Nov 2026** (Jalal's yes): GitHub's runners are walled on the whole
   domain. `mac/am-reads-mac.sh` (installed `~/.local/bin/am-reads-mac.sh`, own clone + venv in
-  `~/.local/share/am-reads`) scrapes + pushes, run by the morning kick before it starts am_reads.yml.
+  `~/.local/share/am-reads`) scrapes + pushes, run by the morning kick at 07:00 / 08:30 / 10:00 (AWS starts am_reads.yml then too).
   GitHub runs set `AM_READS_BACKUP=1`: a failure there exits 0 (`AM READS BACKUP NOT NEEDED`) only
   while source.json `checked_at` < `MAC_FRESH_H` = 22 h (Mac's longest gap 10:00 → 07:00 = 21 h);
   older = red. Never set AM_READS_BACKUP on the Mac, never widen 22 h without a new Mac schedule.
@@ -918,8 +918,9 @@ launchctl print gui/$(id -u)/com.jalal.reddit-browser | grep -E 'state|last exit
 GitHub's cron started am_reads.yml 2-4 h late (the 11:45 UTC slot ran at 15:48).
 launchd `com.jalal.daily-reader-kick` (mac/com.jalal.daily-reader-kick.plist,
 script mac/morning-kick.sh installed as ~/.local/bin/daily-reader-kick.sh) runs
-`gh workflow run` for am_reads.yml + github_trending.yml at 07:00, 08:30, 10:00 ET.
-Since 4 Nov 2026 it first runs `~/.local/bin/am-reads-mac.sh` under `lockf` (AM Reads from the
+`gh workflow run` for github_trending.yml at 19:00 and 01:00 ET. At 07:00, 08:30, 10:00 ET
+it no longer starts any workflow (27 Dec 2026, his choice: AWS One Clock starts am_reads.yml +
+github_trending.yml then; each used to start twice). At those times, since 4 Nov 2026, it runs `~/.local/bin/am-reads-mac.sh` under `lockf` (AM Reads from the
 Mac; log lines `AM READS MAC PUSHED|NO CHANGE|FAILED: <why>`). Reinstall both scripts after editing.
 Log: ~/Library/Logs/daily-reader-kick.log ("KICK OK <workflow>"). The GHA cron
 lines stay as backup. GitHub Trending's daily page can list <10 repos (8 on
