@@ -27,6 +27,7 @@ URL = "https://github.com/trending"
 OUTPUT_DIR = "data/github_trending"
 OUTPUT_FILE = f"{OUTPUT_DIR}/repos.csv"
 MIN_REPOS = 5           # today's page lists ~8-25; under 5 = the layout broke
+REFRESH_H = 6           # same list: re-save (fresh stars + scraped_at) only this often; server.py GITHUB_MAX_AGE_H = 18 allows a 9 h kick gap on top
 SHOW = 10               # the site shows 10 (server.py GITHUB_TOP); a short day is topped up from weekly
 WEEKLY_URL = URL + "?since=weekly"
 HEADERS = {"User-Agent": "Mozilla/5.0 (DailyReader; +https://reddit-scraper-lyart.vercel.app)"}
@@ -99,11 +100,20 @@ def fetch(url: str = URL, tries: int = 3, waits=(5, 20)) -> str:
     raise RuntimeError(f"{url} failed {tries} times: {err}")
 
 
-def save(rows: list, path: str = OUTPUT_FILE) -> None:
+def save(rows: list, path: str = OUTPUT_FILE) -> bool:
+    """Write the list, unless the saved file already has the same repos in the same
+    order and is under REFRESH_H old: star counts alone then wait (27 Dec 2026: 264
+    data commits in 30 days, 40 of them a changed list). False = file left alone."""
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    if os.path.exists(path):
+        old = pd.read_csv(path)
+        age_h = (pd.Timestamp(now) - pd.Timestamp(old["scraped_at"].max())).total_seconds() / 3600
+        if list(old["repo"]) == [r["repo"] for r in rows] and age_h < REFRESH_H:
+            return False
     df = pd.DataFrame([{**r, "scraped_at": now} for r in rows], columns=COLUMNS)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     df.to_csv(path, index=False)
+    return True
 
 
 def top_up(rows: list, weekly: list, want: int = SHOW) -> list:
@@ -140,9 +150,10 @@ def main() -> int:
             print(f"  today listed only {before}; added {len(rows) - before} from this week's trending")
         except Exception as e:
             print(f"  today listed only {len(rows)}; weekly top-up failed ({e}), saving the short list")
-    save(rows)
+    saved = save(rows)
     top = ", ".join(r["repo"] for r in rows[:3])
-    print(f"GITHUB TRENDING OK: {len(rows)} repos (top: {top})")
+    print(f"GITHUB TRENDING OK: {len(rows)} repos (top: {top})"
+          + ("" if saved else f"; same list, saved under {REFRESH_H} h ago: file left alone"))
     return 0
 
 

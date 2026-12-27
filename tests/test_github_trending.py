@@ -4,6 +4,7 @@ tab the server builds from data/github_trending/repos.csv.
 run: .venv/bin/python -m pytest tests -q   (no network: the page is a saved copy)
 """
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -75,6 +76,25 @@ def test_main_keeps_the_old_file_when_the_page_is_wrong(tmp_path, monkeypatch, c
     assert gt.main() == 1
     assert "GITHUB TRENDING FAILED" in capsys.readouterr().out
     assert (tmp_path / gt.OUTPUT_FILE).read_text() == saved
+
+
+def test_same_list_is_left_alone_until_refresh_h_then_resaved(tmp_path, monkeypatch, capsys):
+    # 27 Dec 2026: star counts alone made a data commit every run (264 in 30 days).
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(gt, "fetch", lambda: PAGE)
+    path = tmp_path / gt.OUTPUT_FILE
+    assert gt.main() == 0
+    first = path.read_text()
+    assert gt.main() == 0                       # same list, minutes later: untouched
+    assert path.read_text() == first
+    assert "file left alone" in capsys.readouterr().out
+    rows = gt.parse_trending(PAGE)
+    assert gt.save(rows[::-1], str(path)) is True   # a changed order is saved at once
+    old = path.read_text()
+    stale = (datetime.now(timezone.utc) - timedelta(hours=gt.REFRESH_H + 1)).strftime("%Y-%m-%dT%H:%M:%S")
+    path.write_text(old.replace(old.splitlines()[1].rsplit(",", 1)[1], stale))
+    assert gt.save(rows[::-1], str(path)) is True   # same order but REFRESH_H old: re-saved
+    assert stale not in path.read_text()
 
 
 def test_a_short_day_is_topped_up_from_weekly_without_repeats(tmp_path, monkeypatch, capsys):

@@ -372,8 +372,11 @@ post and extract articles.
 - `fetch()` retries 5xx/429/network errors 3 times (waits 5 s, 20 s); other 4xx fail at once.
 - Log lines: `GITHUB TRENDING OK: N repos (top: …)` / `GITHUB TRENDING FAILED: <why>`; the
   workflow prints `GITHUB TRENDING PUSHED: <sha>` or `NO CHANGE`.
-- Runs on GitHub Actions: GitHub doesn't block its own runners. Star counts move every run, so
-  expect a data commit every 6 h (no deploy since 10 Oct 2026: the site reads data live).
+- Runs on GitHub Actions: GitHub doesn't block its own runners. `save()` rewrites the file only
+  when the repo list or its order changed, or the saved copy is `REFRESH_H` (6 h) old, so star
+  counts alone no longer make a data commit every run (27 Dec 2026: 264 commits in 30 days, 40
+  were a changed list). 6 h + the longest kick gap (9 h) stays under `GITHUB_MAX_AGE_H` (18 h).
+  No deploy since 10 Oct 2026: the site reads data live.
 - GitHub's order is **not** "most stars today" (e.g. #3 can have fewer than #4). The tab keeps
   GitHub's order on purpose: "top 10" means what github.com/trending shows.
 

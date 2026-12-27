@@ -168,6 +168,7 @@ def test_news_not_refreshed_is_stale(site):
 
 def test_github_trending_not_refreshed_is_stale(site, monkeypatch):
     monkeypatch.setattr(gt, "datetime", type("D", (), {"now": staticmethod(lambda tz=None: NOW - timedelta(hours=20))}))
+    (site / "github_trending/repos.csv").unlink()   # the fixture's list is the same one, saved "later"
     gt.save([{"rank": i, "repo": f"o/r{i}", "url": "u", "description": "", "language": "", "stars": 1,
               "forks": 1, "stars_today": 1} for i in range(1, 12)], path=str(site / "github_trending/repos.csv"))
     assert not judge(items()["github-trending"])
