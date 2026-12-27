@@ -533,7 +533,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   differs = old data copied (400-write batches, nothing overwritten or deleted), ONE reload, no loop
   (also when the key can't be saved), Link hidden only when signed in. `SHOTS=<dir>/` = where its
   390 px and 1440 px footer screenshots go.
-- **`python3 tests/e2e_site.py [base_url]`** — 230+ real-browser checks (last 9 = `shared()`: two browsers per throwaway ZZE2E key, kept posts + Stop changed on both while offline and both kept, a tick costs no shared write, quiet levels taken by a new device; the 25 Oct batch's are in `robustness()`, `one_line()`, `qol()`; ~200 s; then 11 = quiet subs + Skip, 27 = top comment, Later/snooze incl. a real Firestore round trip on a throwaway sync key, Podcast this + the paywalled paste box, last 23 = paywall flag (+ Backup chip) + From your Favorites, real Firestore round trips on another throwaway key): every tab shows
+- **`python3 tests/e2e_site.py [base_url]`** — 230+ real-browser checks (`kept_pile()`: 25 kept posts fold to the 20 most upvoted + "Show 5 more", chips/search/eye/Mark 25 read reach the rest; last 9 = `shared()`: two browsers per throwaway ZZE2E key, kept posts + Stop changed on both while offline and both kept, a tick costs no shared write, quiet levels taken by a new device; the 25 Oct batch's are in `robustness()`, `one_line()`, `qol()`; ~200 s; then 11 = quiet subs + Skip, 27 = top comment, Later/snooze incl. a real Firestore round trip on a throwaway sync key, Podcast this + the paywalled paste box, last 23 = paywall flag (+ Backup chip) + From your Favorites, real Firestore round trips on another throwaway key): every tab shows
   all the API's posts with the right label, the GitHub tab (API's top 10 in GitHub's order,
   "top 10 of N", GitHub's star counts, read + Undo, keys 5/6, its 24 h stale notice), real upvotes on cards, opening ≠ reading, the
   "Done with X?" prompt, undo, keys, stale notices (News 36 h, Reddit 48 h), footer stamps,
@@ -784,8 +784,10 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   top 50 on every scrape (measured: ~8 Monthly and ~3 Yearly posts swap out per run), so the page
   remembers every Monthly/Yearly post it has shown (localStorage `dr_kept`, per device). One that
   drops out while unread stays at the bottom of its tab under "Still unread from earlier lists ·
-  N" with a "Mark these read" button, and counts in the badge and label ("top 47 of 534 + 3
-  kept"). It leaves the list when read (read state syncs, so reading it on the phone clears it
+  N" with a "Mark N read" button (every kept post in view, folded ones too), and counts in the badge and label ("top 47 of 534 + 3
+  kept"). Past 20 (`KEPT_FOLD`; 27 Dec 2026: 108 of his 133 unread were kept) only the 20 with the most
+  upvotes show, in the list's order, and the rest wait behind one "Show N more" row (`keptAll`, this
+  load only); counts, chips, search and the eye button still reach them, j/k skip folded cards. It leaves the list when read (read state syncs, so reading it on the phone clears it
   everywhere) and behaves like any read post: the eye button shows it, the tick or Undo brings it
   back. Storage rules (`trackKept`): an entry records `gone` = the first day it was missing;
   deleted 30 days after that (`KEEP_DAYS`, counted from leaving, not from first seen, because

@@ -134,7 +134,8 @@
         .quiet-why ul { margin: 4px 0; padding-left: 18px; }
         .quiet-why .text-btn { padding: 0 2px; font-size: .76rem; }
         .chip .ph-speaker-simple-low { font-size: .82rem; opacity: .8; }
-        .kept-label .pill-btn { height: 32px; padding: 0 12px; font-size: .78rem; margin-left: auto; color: var(--text); }
+        .kept-label .pill-btn, .kept-more { height: 32px; padding: 0 12px; font-size: .78rem; margin-left: auto; color: var(--text); white-space: nowrap; }
+        .kept-more { margin: 0 auto; }
         .item { position: relative; border-radius: var(--radius); overflow: hidden; margin: 0; }
         /* Minimal pass (17 Oct 2026): hairline between cards instead of floating blocks */
         .item::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 1px; background: var(--line); opacity: .55; pointer-events: none; }
@@ -926,7 +927,8 @@ const isNew = (item) => firstSeen[String(item.id)] === etDate();
 // at the bottom of its tab until it's read, or KEEP_DAYS after it LEFT the list
 // (`gone`). A kept post marked read stays stored READ_GRACE_DAYS more, so Undo,
 // the eye button (show read) and the tick can still bring it back.
-const KEEP_DAYS = 30, READ_GRACE_DAYS = 2;
+const KEEP_DAYS = 30, READ_GRACE_DAYS = 2, KEPT_FOLD = 20;
+const keptAll = {};   // tab -> "Show N more" tapped (this load only)
 let kept = { monthly: {}, yearly: {} };
 let readLoaded = false;   // true once the cloud read list has arrived
 let readServer = false;   // ...from the server, not the device's cached copy (quiet scoring needs it)
@@ -1622,6 +1624,15 @@ function render() {
     if (currentTab === 'ritholtz' && !query) shown = [...shown.filter((i) => !isSat(i)), ...shown.filter(isSat)];
     // Kept posts go last, under their own label (and last for j/k too).
     if (!query) shown = [...shown.filter((i) => !i._kept), ...shown.filter((i) => i._kept)];
+    // The kept pile (27 Dec 2026: 108 of his 133 unread): past KEPT_FOLD, the most upvoted show (in this order)
+    // and the rest wait behind "Show N more" until a reload. Counts, chips, search and Mark these read keep them all.
+    const keptIn = shown.filter((i) => i._kept);
+    let keptHid = 0;
+    if (!query && keptIn.length > KEPT_FOLD && !keptAll[currentTab]) {
+        const top = new Set([...keptIn].sort((a, b) => isRead(a) - isRead(b) || upvoteNum(b) - upvoteNum(a)).slice(0, KEPT_FOLD));
+        shown = shown.filter((i) => !i._kept || top.has(i));
+        keptHid = keptIn.length - KEPT_FOLD;
+    }
     // Back from snooze: pulled out here, painted first under their own label.
     const woke = query ? [] : shown.filter((i) => i._woke);
     if (woke.length) { shown = shown.filter((i) => !i._woke); items = items.filter((i) => !i._woke); }
@@ -1688,8 +1699,10 @@ function render() {
             const keptShown = shown.filter((i) => i._kept);
             html += shown.filter((i) => !i._kept).map(cardHTML).join('');
             if (keptShown.length) {
-                html += `<div class="section-label kept-label"><i class="ph ph-clock-counter-clockwise"></i>${showRead ? 'From earlier lists' : 'Still unread from earlier lists'} · ${keptShown.length}
-                         ${keptShown.some((i) => !isRead(i)) ? '<button class="pill-btn" data-act="keptread">Mark these read</button>' : ''}</div>` + keptShown.map(cardHTML).join('');
+                const nUnread = keptIn.filter((i) => !isRead(i)).length;
+                html += `<div class="section-label kept-label"><i class="ph ph-clock-counter-clockwise"></i>${showRead ? 'From earlier lists' : 'Still unread from earlier lists'} · ${keptIn.length}
+                         ${nUnread ? `<button class="pill-btn" data-act="keptread">Mark ${nUnread} read</button>` : ''}</div>` + keptShown.map(cardHTML).join('')
+                      + (keptHid ? `<div class="section-label"><button class="pill-btn kept-more" data-act="keptmore">Show ${keptHid} more</button></div>` : '');
             }
             html += quietHTML(quietList);
         }
@@ -2010,6 +2023,7 @@ document.getElementById('feed').addEventListener('click', (e) => {
         if (a === 'showread') { setShowRead(true); return; }
         if (a === 'nexttab') { switchTab(act.dataset.next); return; }
         if (a === 'keptread') { markKeptRead(); return; }
+        if (a === 'keptmore') { keptAll[currentTab] = true; render(); return; }
         if (a === 'quietshow') { showQuieted = !showQuieted; render(); return; }
         if (a === 'snoozeshow') { showSnoozed = !showSnoozed; render(); return; }
         if (a === 'snoozecancel') { snoozeOpen = null; render(); return; }

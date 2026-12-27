@@ -505,6 +505,71 @@ async def qol(b):
                   abs(late["y"] - 1200) <= 2 and late["yStamped"], str(late))
         await ctx.close()
 
+async def kept_pile(b):
+    """The kept pile (27 Dec 2026: 108 of his 133 unread were kept): past 20, the 20 with the most upvotes
+    show in the list's order, the rest wait behind "Show N more" (this load only). Counts keep all of them.
+    Firebase blocked, like qol()."""
+    async def new_context(**kw):
+        ctx = await b.new_context(**kw); await ctx.route("**/firebasejs/**", lambda r: r.abort()); return ctx
+    actx = await b.new_context()
+    api = await (await actx.request.get(BASE + "/api/data")).json()
+    await actx.close()
+    sa, sb = [s for s in dict.fromkeys(i["source"] for i in api["monthly"])][:2]
+    base = api["monthly"][0]
+    pile = {f"zzkeep{k}": {"item": {**base, "id": f"zzkeep{k}", "title": f"Kept fold test {k:02d}", "upvotes": str(k * 100),
+                                    "source": sb if k <= 3 else sa}, "gone": str(datetime.now(ZoneInfo("America/New_York")).date())}
+            for k in range(1, 26)}
+    hidden = [f"zzkeep{k}" for k in range(1, 6)]   # the 5 with the fewest upvotes
+    for vp in (PHONE, dict(viewport={"width": 1440, "height": 900})):
+        w = vp["viewport"]["width"]
+        ctx = await new_context(service_workers="block", **vp)
+        await ctx.add_init_script(f"if(!sessionStorage.kp){{localStorage.setItem('dr_kept', {json.dumps(json.dumps({'monthly': pile, 'yearly': {}}))});sessionStorage.kp=1}}")
+        pg = await ctx.new_page()
+        await pg.goto(BASE); await pg.wait_for_function("allData && (readLoaded || syncBroken)", timeout=20000); await pg.wait_for_timeout(300)
+        kept_cards = "[...document.querySelectorAll('#feed .kept-label ~ .item')].map((e) => e.dataset.id)"
+        shown = await pg.evaluate(kept_cards)
+        check(f"Kept pile ({w}): 20 of 25 show, the most upvoted, in the list's order",
+              shown == [f"zzkeep{k}" for k in range(6, 26)], str(shown[:4]))
+        more = pg.locator("#feed [data-act=keptmore]")
+        label = (await pg.inner_text("#feed .kept-label")).replace("\n", " ")
+        check(f"Kept pile ({w}): 'Show 5 more' row, the label counts all 25, the button says how many it marks, one line each",
+              await more.count() == 1 and (await more.inner_text()).strip() == "Show 5 more" and "· 25" in label and "Mark 25 read" in label
+              and await pg.evaluate(TEXT_ONE_LINE, "#feed .kept-label") and await pg.evaluate(TEXT_ONE_LINE, "#feed [data-act=keptmore]")
+              and await pg.evaluate("document.scrollingElement.scrollWidth <= innerWidth"), label)
+        check(f"Kept pile ({w}): the top line and the tab badge still count all 25",
+              "+ 25 kept" in await pg.inner_text("#progress-label")
+              and await pg.evaluate("itemsFor('monthly').filter((i) => !isRead(i)).length") == len(api["monthly"]) + 25, await pg.inner_text("#progress-label"))
+        check(f"Kept pile ({w}): j/k never land on a folded card", not await pg.evaluate(f"visibleItems.some((i) => {json.dumps(hidden)}.includes(String(i.id)))"))
+        shots = os.environ.get("SHOTS")
+        if shots:
+            for el, name in (("#feed .kept-label", "label"), ("#feed [data-act=keptmore]", "more")):
+                await pg.locator(el).scroll_into_view_if_needed(); await pg.screenshot(path=f"{shots}/kept-{name}-{w}.png")
+        check(f"Kept pile ({w}): his size (108 kept) still fits one line", await pg.evaluate("""(() => { const l = document.querySelector('#feed .kept-label');
+            l.innerHTML = l.innerHTML.replace(/25/g, '108'); return l.innerText.includes('Mark 108 read'); })()""") and await pg.evaluate(TEXT_ONE_LINE, "#feed .kept-label"))
+        # A sub chip reaches folded posts (sb has 3 kept, all folded in All), and so does search.
+        await pg.click(f'#feed .sub-chips [data-sub="{sb[2:].lower()}"]'); await pg.wait_for_timeout(300)
+        in_sub = await pg.evaluate(kept_cards)
+        await pg.click(f'#feed .sub-chips [data-sub="{sb[2:].lower()}"]'); await pg.wait_for_timeout(300)
+        await pg.click("#btn-search"); await pg.fill("#searchInput", "Kept fold test 02"); await pg.wait_for_timeout(300)
+        found = await pg.evaluate("[...document.querySelectorAll('#feed .item')].map((e) => e.dataset.id)")
+        await pg.click("#btn-search"); await pg.wait_for_timeout(300)
+        check(f"Kept pile ({w}): a sub chip and search still reach folded posts", in_sub == ["zzkeep1", "zzkeep2", "zzkeep3"] and found == ["zzkeep2"], f"{in_sub} | {found}")
+        # Mark 25 read marks the folded ones too; Undo; the eye button with Show more shows them.
+        await pg.click("#feed [data-act=keptread]"); await pg.wait_for_timeout(300)
+        n_read = await pg.evaluate(f"{json.dumps(list(pile))}.filter((id) => cloudReadPosts.has(id)).length")
+        await pg.click("#toast-undo"); await pg.wait_for_timeout(300)
+        check(f"Kept pile ({w}): 'Mark 25 read' marks all 25, folded ones too; Undo brings them back",
+              n_read == 25 and await pg.evaluate(f"{json.dumps(list(pile))}.filter((id) => cloudReadPosts.has(id)).length") == 0, str(n_read))
+        await pg.evaluate("setRead(['zzkeep2'], true); setShowRead(true)"); await pg.wait_for_timeout(200)
+        await pg.click("#feed [data-act=keptmore]"); await pg.wait_for_timeout(300)
+        allc = await pg.evaluate(kept_cards)
+        check(f"Kept pile ({w}): Show more = all 25 (a read one with the eye on), no fold row, j/k reach them",
+              sorted(allc) == sorted(pile) and await more.count() == 0 and await pg.evaluate("visibleItems.some((i) => i.id === 'zzkeep1')"), str(len(allc)))
+        await pg.evaluate("setShowRead(false); setRead(['zzkeep2'], false)")
+        await pg.reload(); await pg.wait_for_function("allData && (readLoaded || syncBroken)", timeout=20000); await pg.wait_for_timeout(300)
+        check(f"Kept pile ({w}): a reload folds them again (not saved)", len(await pg.evaluate(kept_cards)) == 20 and await more.count() == 1)
+        await ctx.close()
+
 async def shared(b):
     """Kept posts and the quiet learner are the same on every device on a key (27 Dec 2026): real
     Firestore, throwaway ZZE2E keys, two browsers per key (A/B: kept + Stop, C/D: quiet levels)."""
@@ -1393,6 +1458,7 @@ async def main():
         await robustness(b)
         await one_line(b)
         await qol(b)
+        await kept_pile(b)
         await shared(b)
         await b.close()
     print(f"\n{sum(results)}/{len(results)} passed")
