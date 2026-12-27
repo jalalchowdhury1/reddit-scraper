@@ -1,12 +1,7 @@
 {
  "note": "Each Reddit post's top comment, read by the Mac mini's browser job (core/top_comments.py). body '' = no usable comment yet.",
- "updated": "2026-12-26T12:42:31Z",
+ "updated": "2026-12-27T00:42:58Z",
  "posts": {
-  "1pw4v1s": {
-   "body": "Would you mind explaining what that means, in 2-3 paragraphs? Because it makes absolutely no sense to me.",
-   "ups": null,
-   "at": "2026-12-16T12:43:22Z"
-  },
   "1pwzkk3": {
    "body": "\"training your brain to give up\" is such a good way of putting it. Great post! Didnt read the whole thing tho. too long",
    "ups": null,
@@ -841,11 +836,6 @@
    "body": "Hello and welcome to r/LifeProTips! Please help us decide if this post is a good fit for the subreddit by upvoting or downvoting this comment. If you think that this is great advice to improve your life, please upvote. If you think this doesn't help you in any way, please downvote. If you don't care, leave it for the others to decide.",
    "ups": null,
    "at": "2026-11-10T12:42:56Z"
-  },
-  "1s0nm57": {
-   "body": "About 20 years ago, I rented an apartment across the street from a large church. My very first night in the new place, there was a wild wedding reception across the street and tremendous noise until 3am. I thought this was a huge mistake. I lived there for 5 years, never once did it happen again.",
-   "ups": null,
-   "at": "2026-12-24T12:43:13Z"
   },
   "1s1l4bi": {
    "body": "Hello and welcome to r/LifeProTips! Please help us decide if this post is a good fit for the subreddit by upvoting or downvoting this comment. If you think that this is great advice to improve your life, please upvote. If you think this doesn't help you in any way, please downvote. If you don't care, leave it for the others to decide.",
@@ -2767,50 +2757,10 @@
    "ups": null,
    "at": "2026-11-27T00:42:21Z"
   },
-  "1y61xi6": {
-   "body": "In the US at least there is a company called Stripe, that functions like the middleman for transactions, lots of times for small businesses. So it could be a business with the abbreviation \"YOR\" that is using Stripe to process a monthly membership fee or something. If that doesn't ring any bells, then I agree you need to go straight to the bank to prevent it from recurring. Or they may have more…",
-   "ups": null,
-   "at": "2026-12-22T00:40:23Z"
-  },
-  "1y62lih": {
-   "body": "Have your job issue you paper checks, then cash them at a check cashing place instead of putting them in the bank.",
-   "ups": null,
-   "at": "2026-12-23T00:42:49Z"
-  },
-  "1y639iq": {
-   "body": "Hell yeah. Don’t have any specific advice other than to go for it.",
-   "ups": null,
-   "at": "2026-12-26T12:42:23Z"
-  },
-  "1y67pq6": {
-   "body": "Warren Buffet was so confident that an s&p 500 index fund would beat any managed fund over a 10 year period her offered a $1million bet on it (paid to charity). A fund manager took him on it and Buffet won. I am not smarter than Warren Buffet when it comes to investing so indexed/target funds are good enough for me.",
-   "ups": null,
-   "at": "2026-11-28T00:42:37Z"
-  },
-  "1y69onb": {
-   "body": "Delete account entirely (not just deactivate, completely delete) and uninstall all social media apps.",
-   "ups": null,
-   "at": "2026-11-29T12:41:44Z"
-  },
-  "1y6bh9n": {
-   "body": "You were GIVEN the laptop, it 4 years out of the warranty, it's not like the motherboard was defective, it's old and laptops don't last forever. How much money do you think you're going to get for a old, second hand laptop?",
-   "ups": null,
-   "at": "2026-12-26T00:41:32Z"
-  },
-  "1y6bw8l": {
-   "body": "Why didn't you just file a lean on the property? Sooner or later you will get your money plus interest. Okay, onward towards the ULPT part: Forgive the payment... then file a tax Form 1099-C to the IRS. Mail notification to anyplace they won't receive it. The IRS will flag them for an audit for not paying taxes on the payment forgiven. Lets see what the tax audit digs up.... plus penalties. Rinse…",
-   "ups": null,
-   "at": "2026-11-30T00:45:11Z"
-  },
   "1y6enrf": {
    "body": "The part they never talk about is providing food stamps on average provides a net positive to public health, household stability, and the U.S. economy. From Google: Economic analyses cited by the Harvard Kennedy School show SNAP generates $1.50 to $1.80 in economic activity for every $1 distributed. A USDA Economic Research Service study found that $1 billion in new benefits during a slowing…",
    "ups": null,
    "at": "2026-11-28T12:41:29Z"
-  },
-  "1y6froc": {
-   "body": "I understood less by the end than I started with. Somehow the explanation made the whole thing more complicated.",
-   "ups": null,
-   "at": "2026-12-03T12:40:18Z"
   },
   "1y6mpyk": {
    "body": "You can’t. If missing the stickers or no plates that is the first vehicle to be towed in many cases.",
@@ -2932,6 +2882,11 @@
    "ups": null,
    "at": "2026-12-22T12:41:49Z"
   },
+  "1y7smgv": {
+   "body": "most of what you listed is status chasing, and that part automates well without a dev team. a small bot that reads the tools where updates live, pings the owner when something goes quiet and drops one daily summary in slack covers a lot of it. i build these kinds of ai agents, which tools does your status actually live in?",
+   "ups": null,
+   "at": "2026-12-27T00:41:34Z"
+  },
   "1y7v24i": {
    "body": "Jealousy is a bitch.",
    "ups": null,
@@ -2997,11 +2952,6 @@
    "ups": null,
    "at": "2026-12-19T12:41:50Z"
   },
-  "1y8hioj": {
-   "body": "Video of a sloth crossing . Full video of the crossing was 7 hours long so had to cut it down /s .buffering-track-fill { stroke-dasharray: 100; stroke-dashoffset: 50; } Sorry, something went wrong when loading this video. View in app",
-   "ups": null,
-   "at": "2026-12-25T12:42:34Z"
-  },
   "1y8l5cm": {
    "body": "When your own family thinks you're nothing more than overstocked livestock to pay someone to get rid of... You can take all the rape, shit out all the babies, do all the domestic slavery, and still, in 2026, there are people who think women are trash that needs to be thrown out. We don't need more documentaries. We need laws. Why not jail the father that forces his girl-child into a lifetime of…",
    "ups": null,
@@ -3061,6 +3011,11 @@
    "body": "Thinking about your family can give you purpose., but dont make guilt your motivation. Build habits and small daily goals that keep you moving even on days when motivation is low.",
    "ups": null,
    "at": "2026-12-18T00:41:44Z"
+  },
+  "1y8ypvn": {
+   "body": "Going to a totally different country and experiencing the beauty of the land, people and culture is one of the single best things a person can do to expand their worldview and fight fascism. You should go on the trip unless you are likely to get physically assaulted or trafficked. Read up on what not to eat or drink (hand-cut/handled ice, bulk water/water-based drinks and raw veggies are usually…",
+   "ups": null,
+   "at": "2026-12-27T00:41:44Z"
   },
   "1y8ysc6": {
    "body": "A lot of the answers here haven’t really addressed what ADHD is so it’s not as intuitively obvious why stimulants work differently in neurodiverse brains when compared with neurotypical brains. ADHD is fundamentally a problem of dysregulation between “signal” and “noise”. People with ADHD can’t focus on the signal because there’s too much other noise. Giving stimulants such as adderall raises…",
@@ -3167,6 +3122,11 @@
    "ups": null,
    "at": "2026-12-03T00:43:31Z"
   },
+  "1ya43g6": {
+   "body": "If your spouse wants a better plan she needs to find one, with pricing, and present it to the owners. Most small businesses just don't know any better and take the path of least resistance. If your spouse goes in with a solution instead of a problem, it'll be better received.",
+   "ups": null,
+   "at": "2026-12-27T00:42:17Z"
+  },
   "1ya47wp": {
    "body": "If you're 5'11\" or 6'1\" and you tell people you're 6'0\" I think that's fine. It's a rounding error. I don't know what the rest of these guys are doing.",
    "ups": null,
@@ -3262,6 +3222,11 @@
    "ups": null,
    "at": "2026-12-21T00:40:57Z"
   },
+  "1yaskl3": {
+   "body": "Start from realizing that tomorrow doesn't exist, it is always today. So when you say \"I'll do it tomorrow\", you may as well say \"I'll never do it\". Make a pause here, let sink this realization: tomorrow does not exists. For everything else, the trick is to start from little things. In Italy we have a say: Rome was not made in one day. So take your time and start from little things. Example: you…",
+   "ups": null,
+   "at": "2026-12-27T00:40:41Z"
+  },
   "1yatqv1": {
    "body": "Does that include Xhitter? It should. Then again all companies with apps should be held accountable for what is happening on their apps, websites etc. Just like companies hiring illegal workers shoupd be held accountable instead of people trying to survive by earning money, most of them willing to pay taxes etc.",
    "ups": null,
@@ -3287,20 +3252,15 @@
    "ups": null,
    "at": "2026-12-03T12:41:52Z"
   },
-  "1yb0eqt": {
-   "body": "Where I'm from at least No Shave November is called Movember .",
-   "ups": null,
-   "at": "2026-12-25T12:40:16Z"
-  },
   "1yb3h3j": {
    "body": "I entered the PATH in 2017. Still stuck in here. Pls tell my family I love them.",
    "ups": null,
    "at": "2026-12-03T12:42:17Z"
   },
-  "1yb4ce7": {
-   "body": "What you are missing is that once the reference is set, a medallion is placed in the middle of the chain at a known 5 yard increment line. That way, there's no ambiguity when they have to move the chains.",
+  "1yb4lov": {
+   "body": "My number 1 most important tip for you is to understand that averaging 15% on investments is impossible. Some years the stock market goes up by 30%, some years it goes down by 50%. It's effectively random, but it averages something like 8-10% depending on how you count. Nobody can consistently do better than that. Sure, every year some people win bets on the stock market and make more than that…",
    "ups": null,
-   "at": "2026-12-26T12:42:00Z"
+   "at": "2026-12-27T00:41:20Z"
   },
   "1yb7k7c": {
    "body": "If you haven't seen this classic then you are in for a treat and it will give you several great ideas. https://www.reddit.com/r/greentext/s/6xBymCCPtS",
@@ -3512,6 +3472,11 @@
    "ups": null,
    "at": "2026-12-06T00:40:23Z"
   },
+  "1yd6o0k": {
+   "body": "She is another one of the Potter Alumni that seem to have it together. Chris seems like he really fostered something there. I know Daniel had some issues, but he grew and moved past them too. Good on them all, this could not have been an easy thing for such young people. Good luck to PTNG too - Potter The Next Generation,",
+   "ups": null,
+   "at": "2026-12-27T00:40:35Z"
+  },
   "1ydggdc": {
    "body": "This initiative was amplified by Little Mix's Jesy Neslon, whose twins were diagnosed with this. The earlier a baby is diagnosed and treated the better their prognosis, but because testing isn't done as standard it adds delays which can affect the babies quality of life. Thanks to her efforts in promoting this to get it rolled out, this testing takes place early on and has now given early…",
    "ups": null,
@@ -3621,11 +3586,6 @@
    "body": "This sub seems like it’s filling with these surface-level “feel good” stories that are actually totally depressing.",
    "ups": null,
    "at": "2026-12-09T12:42:28Z"
-  },
-  "1yernhl": {
-   "body": "Get a new bank. I used to have what you're describing with Barclays, but haven't had any trouble with Citi . They each use their own algorithms. You either leave, or you deal with it in hopes that their system learns your behavior Citi is also better in another sense because I get a text that says \"reply yes if this was you\" instead of having to call or go on an app.",
-   "ups": null,
-   "at": "2026-12-24T00:40:09Z"
   },
   "1yevvjh": {
    "body": "Saying that Trump is fluent in English is quite generous.",
@@ -3782,6 +3742,11 @@
    "ups": null,
    "at": "2026-12-09T12:43:11Z"
   },
+  "1yg8uud": {
+   "body": "I understand why costo charges more for online items but I wish costco also gave the in-store price as well so you know how much of a premium you are paying vs going to the store.",
+   "ups": null,
+   "at": "2026-12-27T00:42:47Z"
+  },
   "1ygdwa0": {
    "body": "Burn out maybe ? I was running on fumes for years until I couldn’t anymore",
    "ups": null,
@@ -3812,6 +3777,11 @@
    "ups": null,
    "at": "2026-12-11T00:42:23Z"
   },
+  "1ygiv7f": {
+   "body": "It's normal for different 401(k) plans to offer different investment options, and this is just a special case of that. Can an employer legally force the liquidation of individual stock positions held within an existing 401(k) BrokerageLink account as part of a recordkeeper transition? Yes. Would voluntarily terminating employment make me eligible for a distribution and direct rollover before the…",
+   "ups": null,
+   "at": "2026-12-27T00:42:41Z"
+  },
   "1ygkbtg": {
    "body": "Time to add the \"Return Dave's Drill Road Trip 2027\" project to your list.",
    "ups": null,
@@ -3821,11 +3791,6 @@
    "body": "targeting and repeling of specific animals. Mammals that leave seeds near by might have difficulty with a spike fruit. Birds that can spread the seeds where there's less competition might be able to eat the fruits just fine. that's just a hypothetical to show how it could work. It might be that the exact opposite is true in which animals prefer what.",
    "ups": null,
    "at": "2026-12-10T12:41:16Z"
-  },
-  "1ygoo4l": {
-   "body": "Why is this movie so controversial when it comes to the family wealth ? It's just a movie, and most movies are far removed from reality.",
-   "ups": null,
-   "at": "2026-12-26T00:41:38Z"
   },
   "1ygpw1s": {
    "body": "Hmm, but seems they really timed the market well here",
@@ -4156,11 +4121,6 @@
    "ups": null,
    "at": "2026-12-14T00:40:55Z"
   },
-  "1yjo1g5": {
-   "body": "Lift weights for bone density 👍",
-   "ups": null,
-   "at": "2026-12-25T12:42:04Z"
-  },
   "1yjpmeb": {
    "body": "the app \"freedom\" will block programs/websites/apps on your phone and computer pretty aggressively. no shame, i use it myself for times like this. in the future, set up a separate profile on your computer with just your business. it's less distracting to work in a dedicated space.",
    "ups": null,
@@ -4256,6 +4216,11 @@
    "ups": null,
    "at": "2026-12-20T00:41:06Z"
   },
+  "1ykhz93": {
+   "body": "Cause the plan administrators wouldn’t make any money if they did. The fees they collect from their funds are much higher the the low fee of a fund like VOO",
+   "ups": null,
+   "at": "2026-12-27T00:42:02Z"
+  },
   "1ykkgq6": {
    "body": "you're only 23 , and you still have time to turn things around. start with a realistic study routine, focus on your next attempt, and stop comparing your progress to others. you can't change the past, but you can work on what comes next.",
    "ups": null,
@@ -4265,11 +4230,6 @@
    "body": "No die hard?",
    "ups": null,
    "at": "2026-12-17T00:41:18Z"
-  },
-  "1yko16l": {
-   "body": "That's a lot of discipline to fill that in? Nice work",
-   "ups": null,
-   "at": "2026-12-25T00:40:25Z"
   },
   "1ykobqf": {
    "body": "Husband of an attending physician that was with her all through med school, residency (during COVID) and now attendinghood. Always managed the finances. Your wife hasn’t matched yet, so don’t count chickens before they hatch. She may have to scramble and you may have to move somewhere unexpected because of it. Financially you’ll be 100% fine (and then some). Make sure she gets through residency.…",
@@ -4313,7 +4273,7 @@
   },
   "1yl59jz": {
    "body": "",
-   "at": "2026-12-24T12:41:00Z"
+   "at": "2026-12-27T00:40:52Z"
   },
   "1yl5jaz": {
    "body": "Your body is really good at keeping things alive. A refrigerated bag is less good at that.",
@@ -4334,11 +4294,6 @@
    "body": "Compartmentalization is a thing. Where you work should not have distractions like video games in the same place. For health reasons every 2 hours you should be getting up and walking around (and looking away from your monitor) for at least 2 minutes if not 5-15 minutes. This is a health issue. You might want to bring it up as a larger company policy. There should be at very least 5 minutes of…",
    "ups": null,
    "at": "2026-12-16T00:41:20Z"
-  },
-  "1yl80zo": {
-   "body": "Using generic conversions to turn volume into weight sort of ruins the precision of actually using weight, doesn’t it?",
-   "ups": null,
-   "at": "2026-12-25T12:43:44Z"
   },
   "1yl9d25": {
    "body": "The answer is basically yes to what you believe the advantages are. Now we can wait for someone to post a wall of text to say the same thing but longer. And someone else to come in and tell me I'm being needlessly reductive.",
@@ -4365,10 +4320,10 @@
    "ups": null,
    "at": "2026-12-19T12:41:35Z"
   },
-  "1ylig7x": {
-   "body": "We're better at it. Higher success rate",
+  "1yljezj": {
+   "body": "Check to see if they ban your phone or the network you're on. Might need a new phone or some people do factory resets",
    "ups": null,
-   "at": "2026-12-25T12:40:09Z"
+   "at": "2026-12-27T00:42:13Z"
   },
   "1yljnkn": {
    "body": "It's not easy to grow coral too! He's creating a new hybrid more resistant to global warming. He's doing the impossible. Showing us the way!",
@@ -4390,6 +4345,11 @@
    "ups": null,
    "at": "2026-12-16T12:40:53Z"
   },
+  "1ylpzkm": {
+   "body": "\"I did it outside the app.\" Yeah, there's a reason platforms for these types of things exist, and it's to cut down on exactly this shit. It was complicated? What?",
+   "ups": null,
+   "at": "2026-12-27T00:41:38Z"
+  },
   "1ylrgmn": {
    "body": "When your headspace is ready to move out of the depressive funk, try to reframe your thought process. Try to focus on things you can change. Reflecting on the past in order to make better decisions moving forward is fine. Letting your head wallow in the past and agonizing over things you cannot change does not provide anything actionable other than assure depression. The past is the past. You…",
    "ups": null,
@@ -4404,11 +4364,6 @@
    "body": "Or in chrome added to the list of sites to block java that usually works lol",
    "ups": null,
    "at": "2026-12-18T00:43:06Z"
-  },
-  "1yly5bu": {
-   "body": "Why TF would ANY sensible person take vital medication off a kid?",
-   "ups": null,
-   "at": "2026-12-22T00:44:06Z"
   },
   "1yly7ns": {
    "body": "The real LPT: if you are seriously preparing to get married you should be able to talk about rings openly with each other. Including what kind of stone, what shape, what cut, do they want lab or natural or moissanite or none of the above? Perhaps they are passionate about emerald or ruby or tanzanite. Visit a jeweler together and explore some options, then go back to that jeweler by yourself to…",
@@ -4484,6 +4439,11 @@
    "body": "I used it when I was in kindergarten in Fredericktown, MO 1990 😁 It's one of my fondest memories of my grandfather. If my daddy was running late from night school and couldn't read to me, we'd call that together 🥰",
    "ups": null,
    "at": "2026-12-17T12:42:29Z"
+  },
+  "1ymmvpy": {
+   "body": "I don't believe this story. 1st of all, lenders don't repossess cars out of the blue after one missed payment. 2nd, why were you behind a payment, but after finding out about the repossession, you had the money for both the missed and next payment plus the late fee ? 3rd, The repossession happened literal hours after the initial discovery? 4th, saying I had X number of important items worth so…",
+   "ups": null,
+   "at": "2026-12-27T00:41:55Z"
   },
   "1ymn7ma": {
    "body": "Please don't let it turn onto a data center! A park is better!",
@@ -4800,11 +4760,6 @@
    "ups": null,
    "at": "2026-12-22T12:42:48Z"
   },
-  "1yq5flq": {
-   "body": "Make the move. You'll end up out of a job, and who knows when the next one will come along. Sounds like there's upward potential at this new place and nothing for you except unemployment at your current gig.",
-   "ups": null,
-   "at": "2026-12-22T00:43:40Z"
-  },
   "1yq5uxr": {
    "body": "Don't try to become a completely different person overnight. That's a lot of pressure to put on yourself. Start with three small things: spend 20 minutes a day on a hobby without your phone, have one small social interaction, and keep one manageable promise to yourself every day. Confidence grows when you start trusting yourself. You don't need to feel confident before taking action. Start small…",
    "ups": null,
@@ -4914,6 +4869,11 @@
    "ups": null,
    "at": "2026-12-23T12:43:11Z"
   },
+  "1yqu3iz": {
+   "body": "ask them?",
+   "ups": null,
+   "at": "2026-12-27T00:41:50Z"
+  },
   "1yqxium": {
    "body": "Damn website doesn't load. What about quality of life after losing half a brain?",
    "ups": null,
@@ -4924,11 +4884,6 @@
    "ups": null,
    "at": "2026-12-24T12:43:21Z"
   },
-  "1yqytlj": {
-   "body": "that teacher who said you were a waste of education was completely wrong.",
-   "ups": null,
-   "at": "2026-12-23T00:41:02Z"
-  },
   "1yr0oep": {
    "body": "Multiple different places. Exhaust gas recirculation slightly lowers engine temperature, reducing NOx production (atmospheric nitrogen leaves unaltered instead). Catalytic converters do the same. Fuel injection improves the fuel air mixture, reducing unburned fuel leaving the tailpipe. Sulfur permitted in gasoline has been reduced, reducing sulfur dioxide emissions. And, finally, as others have…",
    "ups": null,
@@ -4938,6 +4893,11 @@
    "body": "I'm sure 60 years of lead in the air had no negative side-effects",
    "ups": null,
    "at": "2026-12-23T00:42:35Z"
+  },
+  "1yr1sl1": {
+   "body": "You're falling into a super common trap: a tax write-off never saves you more money than the interest you pay. It just gives you a discount on the interest.",
+   "ups": null,
+   "at": "2026-12-27T00:42:06Z"
   },
   "1yr38lm": {
    "body": "the \"best\" one is not a safe option, specially for women",
@@ -5069,6 +5029,11 @@
    "ups": null,
    "at": "2026-12-24T12:41:11Z"
   },
+  "1ys0w3o": {
+   "body": "It's the last minute panic gift buying.",
+   "ups": null,
+   "at": "2026-12-27T00:41:26Z"
+  },
   "1ys1357": {
    "body": "Because that’s just a word put on them. Toilet paper is designed to literally fall apart when wet. So it can flow through the pipes. Many systems cannot handle the wipes because they don’t break down in the same way. The company puts on a word on them but it doesn’t make physical reality comport to it. You may not have issues but call your municipal water treatment facilities. They have all the…",
    "ups": null,
@@ -5129,6 +5094,11 @@
    "ups": null,
    "at": "2026-12-25T12:41:00Z"
   },
+  "1ysk8ps": {
+   "body": "People really don’t know what “don” means?",
+   "ups": null,
+   "at": "2026-12-27T00:40:22Z"
+  },
   "1ysle85": {
    "body": "'Difficulty' creep. Something that used to be impressive becomes the expectation of the next generation of athletes. More common examples happen in gymnastics and skateboarding.",
    "ups": null,
@@ -5159,6 +5129,11 @@
    "ups": null,
    "at": "2026-12-25T12:43:19Z"
   },
+  "1yspxw1": {
+   "body": "Yeah because the news is an exhausting list of crises that threatens everything we know and love. It has become hard to engage with it",
+   "ups": null,
+   "at": "2026-12-27T00:42:21Z"
+  },
   "1ysqfbf": {
    "body": "Would love to see a third line plotting the price of the average car on the road.",
    "ups": null,
@@ -5179,25 +5154,15 @@
    "ups": null,
    "at": "2026-12-25T12:41:25Z"
   },
-  "1yswni6": {
-   "body": "Hey but only if you mean it",
+  "1ysxpli": {
+   "body": "Can this quote be accompanied by action?",
    "ups": null,
-   "at": "2026-12-25T12:43:30Z"
+   "at": "2026-12-27T00:42:28Z"
   },
   "1yszlor": {
    "body": "One thing ive learned in life... The more north you go the weirder the Christmas traditions get.",
    "ups": null,
    "at": "2026-12-26T00:41:04Z"
-  },
-  "1yt18iu": {
-   "body": "I say it is money/income issue. If i was phd in econ i would study this phenomenon for my thesis. When i made 2100 annually overseas i spent 830 dollars on iphone 8 plus. Why? Because my salary was either enough to pay rent for a month or food but not both at the same time. So no amount of saving tactics really spoke ti me like refuse starbucks a day because that is not something i had money for…",
-   "ups": null,
-   "at": "2026-12-25T12:42:20Z"
-  },
-  "1yt3emt": {
-   "body": "I wanted the bananas to be fresh, so I went to the grocery store the night before the run. Bananas don't need to be fresh. They need to be ripe. No way would a grocery store have 400 bananas that would be ready to eat the next day.",
-   "ups": null,
-   "at": "2026-12-26T12:40:20Z"
   },
   "1yt5wmx": {
    "body": "Now count the photons per unit area",
@@ -5214,15 +5179,45 @@
    "ups": null,
    "at": "2026-12-26T12:40:52Z"
   },
-  "1ytck5s": {
-   "body": "Also, the phone was preprogrammed to do things in a specific order so that it wouldn't crash. This was known as the \"Golden Path.\" Jobs had multiple phones on stage, because each one could only perform a few tasks before it ran out of memory.",
+  "1ytd399": {
+   "body": "Nobody said \"bee-ings\" yet?",
    "ups": null,
-   "at": "2026-12-26T00:40:35Z"
+   "at": "2026-12-27T00:42:55Z"
   },
-  "1ytkjyg": {
-   "body": "Yes, it’s good enough. Realistically your biggest expense will be rent, so just figure out where you want to stay and work it out from there.",
+  "1ytg6wq": {
+   "body": "The type of shit hitler was doing instead of sending jackets to the eastern front",
    "ups": null,
-   "at": "2026-12-26T12:40:46Z"
+   "at": "2026-12-27T00:41:05Z"
+  },
+  "1ytiv0t": {
+   "body": "This ai-generated guide doesn’t explain anything. It’s a summary of events, not a guide.",
+   "ups": null,
+   "at": "2026-12-27T00:41:16Z"
+  },
+  "1ytiypj": {
+   "body": "You ever see the wheel thats pushed up against the side of the plane, has a sign saying \"dont touch\"? That's the sensor for the auto height adjustment.",
+   "ups": null,
+   "at": "2026-12-27T00:41:11Z"
+  },
+  "1ytlrhe": {
+   "body": "Theres also an equal weight S&P500 index, ETFs and index mutual funds available.",
+   "ups": null,
+   "at": "2026-12-27T00:40:59Z"
+  },
+  "1ytnoj5": {
+   "body": "I enjoyed there overview. As someone trying to pay more attention to Japans situation in the region this was a great summary of one of their more interesting areas of development.",
+   "ups": null,
+   "at": "2026-12-27T00:40:17Z"
+  },
+  "1yu3ie7": {
+   "body": "This is the LPT I’m here for",
+   "ups": null,
+   "at": "2026-12-27T00:42:35Z"
+  },
+  "1yu3o53": {
+   "body": "I saw a good sized lip near a drain in a Sam’s parking lot and they had that area totally quarantined with barriers and yellow tape all over and had it fixed asap.",
+   "ups": null,
+   "at": "2026-12-27T00:40:29Z"
   }
  }
 }
