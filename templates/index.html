@@ -1208,6 +1208,10 @@ function flushShare() {   // waits for the first merge: the key and the login ar
     b.commit().catch(syncFailed);
 }
 const keptEntry = (e) => ({ item: e.item, gone: e.gone, t: e.t || 0 });
+// Each device saved its own copy of a kept post, and a quieted sub shows a kept post by its upvotes:
+// stamped at the same time (or never), the copy with more upvotes is the later look (27 Dec 2026:
+// his MacBook showed one more PersonalFinance post than his Mac mini).
+const newerKept = (a, b) => (a.t || 0) > (b.t || 0) || ((a.t || 0) === (b.t || 0) && upvoteNum(a.item) > upvoteNum(b.item));
 function mergeShared(docs) {
     const first = !shareReady, today = etDate();
     // Kept posts: the union; the same post on two devices = the newer copy. One on this device's list stays as it is.
@@ -1217,12 +1221,12 @@ function mergeShared(docs) {
         if (!map[tab] || typeof map[tab] !== 'object') map[tab] = {};
         for (const id in cloudKept[tab]) {
             const c = cloudKept[tab][id], e = map[tab][id];
-            if (!c || !c.item || !c.gone || (e && (!e.gone || (e.t || 0) >= (c.t || 0)))) continue;
+            if (!c || !c.item || !c.gone || (e && (!e.gone || !newerKept(c, e)))) continue;
             map[tab][id] = keptEntry(c);
         }
         if (first) for (const id in map[tab]) {
             const e = map[tab][id], c = cloudKept[tab][id];
-            if (e && e.item && e.gone && !e.fill && !(c && (c.t || 0) >= (e.t || 0))) share(keptDoc(id), tab, id, keptEntry(e));
+            if (e && e.item && e.gone && !e.fill && !(c && c.item && !newerKept(e, c))) share(keptDoc(id), tab, id, keptEntry(e));
         }
     });
     store.set('dr_kept', map); kept = map;

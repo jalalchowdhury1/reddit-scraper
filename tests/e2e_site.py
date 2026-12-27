@@ -560,6 +560,14 @@ async def shared(b):
     check("A tick writes nothing to the shared state", await B.evaluate("__shares") == [], str(await B.evaluate("__shares")))
     await A.wait_for_function(f"!carried('monthly').some((i) => String(i.id) === {json.dumps(X)})", timeout=20000)
     check("Reading a kept post on one device clears it on the other", await kept_of(A) == [Y], str(await kept_of(A)))
+    # His 27 Dec case: each device holds its own copy of a kept post (a quieted sub shows it by its
+    # upvotes). Stamped at the same time, the copy with more upvotes goes to every device.
+    await B.evaluate(f"(() => {{ const m = JSON.parse(localStorage.getItem('dr_kept')); m.monthly[{json.dumps(Y)}].item.upvotes = '987.6k'; localStorage.setItem('dr_kept', JSON.stringify(m)); }})()")
+    await load(B)
+    try: await A.wait_for_function(f"kept.monthly[{json.dumps(Y)}].item.upvotes === '987.6k'", timeout=20000)
+    except Exception: pass
+    check("Kept: two copies of one post = the one with more upvotes, on both devices", await A.evaluate(f"kept.monthly[{json.dumps(Y)}].item.upvotes") == "987.6k"
+          and await kept_of(A) == [Y] and await kept_of(B) == [Y], await A.evaluate(f"kept.monthly[{json.dumps(Y)}].item.upvotes"))
     # Undo of Stop on A reaches B (the newer switch wins, the older Stop does not come back).
     await A.evaluate(f"quiet.off[{json.dumps(subs[0])}] = ''; quiet.offAt[{json.dumps(subs[0])}] = Date.now(); share('quiet', 'off', {json.dumps(subs[0])}, {{ u: '', t: quiet.offAt[{json.dumps(subs[0])}] }})")
     try: await B.wait_for_function(f"quiet.off[{json.dumps(subs[0])}] === ''", timeout=20000)
