@@ -991,7 +991,9 @@ async def main():
         # Expiry counts from when a post LEFT the list: unread again, one left long ago.
         await pg.evaluate(f"setRead({json.dumps(gone)}, false)"); await pg.wait_for_timeout(800)
         await pg.evaluate(f"""(() => {{ const m = JSON.parse(localStorage.getItem('dr_kept'));
-            m.monthly[{json.dumps(gone[0])}].gone = '2020-01-01'; localStorage.setItem('dr_kept', JSON.stringify(m)); }})()""")
+            m.monthly[{json.dumps(gone[0])}].gone = '2020-01-01'; localStorage.setItem('dr_kept', JSON.stringify(m));
+            flushShare();   // the shared copy says the same day (27 Dec 2026: a newer shared copy would bring it back)
+            return col('sync_state').doc(keptDoc({json.dumps(gone[0])})).set({{ monthly: {{ [{json.dumps(gone[0])}]: {{ gone: '2020-01-01' }} }} }}, {{ merge: true }}); }})()""")
         await load_monthly()
         check("A kept post expires 30 days after it left", await kept_ids() == [gone[1]], str(await kept_ids()))
         # A Yearly post the server moves into Monthly shows once, not kept in Yearly too.
