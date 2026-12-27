@@ -533,7 +533,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   differs = old data copied (400-write batches, nothing overwritten or deleted), ONE reload, no loop
   (also when the key can't be saved), Link hidden only when signed in. `SHOTS=<dir>/` = where its
   390 px and 1440 px footer screenshots go.
-- **`python3 tests/e2e_site.py [base_url]`** — 230+ real-browser checks (`opened_shared()`: three devices, Opened tag + one-time prompt + newer wins + 21-day prune; `zones()`: Dhaka + New York browsers on one key: Dhaka day, tick `day`, no re-score, no re-send, streak flying east and west; `kept_pile()`: 25 kept posts fold to the 20 most upvoted + "Show 5 more", chips/search/eye/Mark 25 read reach the rest; last 9 = `shared()`: two browsers per throwaway ZZE2E key, kept posts + Stop changed on both while offline and both kept, a tick costs no shared write, quiet levels taken by a new device; the 25 Oct batch's are in `robustness()`, `one_line()`, `qol()`; ~200 s; then 11 = quiet subs + Skip, 27 = top comment, Later/snooze incl. a real Firestore round trip on a throwaway sync key, Podcast this + the paywalled paste box, last 23 = paywall flag (+ Backup chip) + From your Favorites, real Firestore round trips on another throwaway key): every tab shows
+- **`python3 tests/e2e_site.py [base_url]`** — 230+ real-browser checks (`devices()`: footer sync line, labels, hourly check-in, 30-day drop, one line at 390/1440; `opened_shared()`: three devices, Opened tag + one-time prompt + newer wins + 21-day prune; `zones()`: Dhaka + New York browsers on one key: Dhaka day, tick `day`, no re-score, no re-send, streak flying east and west; `kept_pile()`: 25 kept posts fold to the 20 most upvoted + "Show 5 more", chips/search/eye/Mark 25 read reach the rest; last 9 = `shared()`: two browsers per throwaway ZZE2E key, kept posts + Stop changed on both while offline and both kept, a tick costs no shared write, quiet levels taken by a new device; the 25 Oct batch's are in `robustness()`, `one_line()`, `qol()`; ~200 s; then 11 = quiet subs + Skip, 27 = top comment, Later/snooze incl. a real Firestore round trip on a throwaway sync key, Podcast this + the paywalled paste box, last 23 = paywall flag (+ Backup chip) + From your Favorites, real Firestore round trips on another throwaway key): every tab shows
   all the API's posts with the right label, the GitHub tab (API's top 10 in GitHub's order,
   "top 10 of N", GitHub's star counts, read + Undo, keys 5/6, its 24 h stale notice), real upvotes on cards, opening ≠ reading, the
   "Done with X?" prompt, undo, keys, stale notices (News 36 h, Reddit 48 h), footer stamps,
@@ -637,7 +637,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   What decides WHICH posts show is shared too: `sync_groups/{key}/sync_state/` `kept0`..`kept7`
   (`{monthly|yearly: {id: {item, gone, t}}}`, only posts that LEFT the list, by id bucket so a doc
   stays far under 1 MiB: ~1.4 KB a post), `qlog` (`{q: {id: {s, d, e}}}`), `quiet` (`score` = JSON
-  of the day's levels + `t`, `off: {sub: {u, t}}`, `u: ''` = turned back on), `opened` (`{o: {id: ms}}`, 27 Dec 2026). Merged entry by entry,
+  of the day's levels + `t`, `off: {sub: {u, t}}`, `u: ''` = turned back on), `opened` (`{o: {id: ms}}`, 27 Dec 2026), `devices` (`{d: {id: {n, at}}}`). Merged entry by entry,
   never as a whole: kept = union, the newer `t` wins; qlog = union, the earlier `d`/`e` wins; score =
   the newest day/time wins (scoring waits for the first merge, so one device scores a day and the
   others take it); Stop = per sub, the newer `t` wins; opened = the newer ms wins, past 21 days it goes everywhere. Only server snapshots are merged; the first
@@ -655,6 +655,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   | `dr_qlog` | **shared** (`qlog`) | the quiet learner's shown/engaged log |
   | `dr_quiet` | **shared** (`quiet`) | quiet levels + Stop |
   | `dr_opened` | shared (`sync_state/opened`, field `o`) | "Opened" tag + "Done with X?" (engaged day goes in `qlog`); the newer open wins, 21 days |
+  | `dr_device` | per device | random id this browser checks in with to `sync_state/devices` (footer "Synced 5:00 PM · 3 devices") |
   | `dr_asked_open` | per device | ms of the newest other-device open already asked about (asked once) |
   | `dr_first_seen` | shared (`sync_state/seen`, field `f`) | the "New" tag: first seen today on ANY device; the earlier day wins, a brand-new device takes the shared days |
   | `dr_tab`, `dr_scroll`, `dr_sort_top`, `reddit_dash_show_read`, `dr_size`, `dr_theme` | per device | preferences |
@@ -662,10 +663,15 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
 
   Cost: a cold load before = reads of every doc in `favorites` + `snoozed` + `podcast_requests` +
   `read_posts`, 0 writes. After = the same + at most 10 (`sync_state`) + 1 (`sync_config/main`,
-  signed in only); writes 0 on an unchanged list, else one batch (`qlog` + the `kept*` docs a
+  signed in only); writes 0 on an unchanged list (+1 `devices` check-in at most once an hour per browser), else one batch (`qlog` + the `kept*` docs a
   leaving post lands in, + `quiet` once a day). A tick: 1 write before and after (checked:
   `shared()` in `tests/e2e_site.py`). An open/favorite/Later of a post not yet engaged: +1 (`qlog`).
   Each `sync_state` doc another device changes = 1 read on every open device.
+  **Footer sync line** (27 Dec 2026): "Synced 5:00 PM · 3 devices" = this device's last server snapshot
+  (read ticks or `sync_state`) and the browsers on the key; tap = one line each (label · last check-in ·
+  "this one"). Labels come from the browser (`deviceLabel`: iPhone, iPhone app icon, iPad, "Mac 4096×1152",
+  else the platform); a browser checks in (`mergeShared`) when its entry is over an hour old or its label
+  changed, and any device drops one unseen for 30 days. "(offline)" still shows beside the key.
 
 ---
 

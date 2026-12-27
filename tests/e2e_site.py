@@ -505,6 +505,65 @@ async def qol(b):
                   abs(late["y"] - 1200) <= 2 and late["yStamped"], str(late))
         await ctx.close()
 
+async def devices(b):
+    """Footer sync line (27 Dec 2026): "Synced 5:00 PM · N devices"; each browser checks in to sync_state/devices
+    (id -> {n, at}) at most once an hour, 30 days unseen = dropped; tap = one line per device. Real Firestore."""
+    import random, string, re
+    key = "ZZE2E" + "".join(random.choices(string.ascii_uppercase + string.digits, k=3))
+    errs = []
+    IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+    MAC_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    async def device(seed="", **kw):
+        ctx = await b.new_context(service_workers="block", **kw)
+        await ctx.add_init_script(f"localStorage.setItem('dailyReaderSyncKey', '{key}');" + seed)
+        pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+        return ctx, pg
+    async def load(pg):
+        await pg.goto(BASE, wait_until="load")
+        await pg.wait_for_function("allData && readServer && shareReady", timeout=30000)
+        await pg.wait_for_timeout(3000)
+    cloud = lambda pg: pg.evaluate("col('sync_state').doc('devices').get({ source: 'server' }).then((d) => (d.data() || {}).d || {})")
+    line = lambda pg: pg.inner_text("#btn-synced")
+    ca, A = await device(user_agent=IPHONE_UA, **PHONE)
+    await load(A)
+    await A.evaluate("col('sync_state').doc('devices').set({ d: { zzold: { n: 'Old laptop', at: Date.now() - 31 * 864e5 } } }, { merge: true })")
+    cm, M = await device(user_agent=MAC_UA, viewport={"width": 1440, "height": 900}, screen={"width": 4096, "height": 1152})
+    await load(M); await A.wait_for_timeout(2000)
+    c = await cloud(M)
+    labels = sorted(d["n"] for d in c.values())
+    check("Devices: each browser checks in with a label from the browser; 31 days unseen is dropped",
+          labels == ["Mac 4096×1152", "iPhone"] and "zzold" not in c, str(c))
+    for pg, w in ((A, 390), (M, 1440)):
+        t = (await line(pg)).strip()
+        check(f"Devices ({w}): footer says 'Synced <time> · 2 devices' on one line",
+              re.fullmatch(r"Synced \d{1,2}:\d\d [AP]M · 2 devices", t) is not None and await pg.evaluate(TEXT_ONE_LINE, "#btn-synced"), t)
+        await pg.click("#btn-synced"); await pg.wait_for_timeout(200)
+        rows = await pg.evaluate("[...document.querySelectorAll('#synced .dev')].map((e) => e.innerText)")
+        me = "iPhone" if w == 390 else "Mac 4096×1152"
+        check(f"Devices ({w}): tap lists one line per device (label · last check-in · this one), each one line",
+              len(rows) == 2 and any(r.startswith(me) and r.endswith("· this one") for r in rows)
+              and sum("this one" in r for r in rows) == 1
+              and await pg.evaluate("[...document.querySelectorAll('#synced .dev')].every((e) => e.getClientRects().length === 1)")
+              and await pg.evaluate("document.scrollingElement.scrollWidth <= innerWidth"), str(rows))
+        await pg.evaluate("document.getElementById('footer').scrollIntoView()")
+        if os.environ.get("SHOTS"): await pg.screenshot(path=f"{os.environ['SHOTS']}/devices-{w}.png")
+        lines = await pg.evaluate("""[...document.querySelectorAll('#footer > span')].filter((e) => e.offsetParent).map((e) => {
+            const r = document.createRange(); r.selectNodeContents(e);
+            return [...e.querySelectorAll('button, .dev, strong')].every((x) => x.getClientRects().length <= 1) ? '' : e.innerText; }).filter(Boolean)""")
+        check(f"Devices ({w}): every footer line stays one line with the list open", lines == [], str(lines))
+    at = (await cloud(A)).get(await A.evaluate("deviceId"))["at"]
+    await load(A)
+    check("Devices: a reload within the hour does not check in again", (await cloud(A)).get(await A.evaluate("deviceId"))["at"] == at)
+    cs, S = await device("Object.defineProperty(navigator, 'standalone', { get: () => true });", user_agent=IPHONE_UA, **PHONE)
+    await S.goto(BASE, wait_until="load")
+    check("Devices: the home-screen app says 'iPhone app icon'", await S.evaluate("deviceLabel()") == "iPhone app icon")
+    # Offline: the line keeps the last server time and "(offline)" still shows.
+    await A.context.route(lambda u: "firestore.googleapis.com" in u, lambda r: r.abort())
+    await A.evaluate("syncFailed('test')"); await A.wait_for_timeout(300)
+    check("Devices: offline keeps '(offline)' and the last synced time", "(offline)" in await A.inner_text("#footer") and (await line(A)).startswith("Synced"))
+    check("Devices: no page errors", not errs, "; ".join(errs[:3]))
+    for c in (ca, cm, cs): await c.close()
+
 async def opened_shared(b):
     """Opened follows him (27 Dec 2026): sync_state/opened (id -> ms, the newer wins, gone after 21 days); the
     "Done with X?" prompt shows once on another device for the newest open elsewhere in the last 12 h, if unread.
@@ -1601,6 +1660,7 @@ async def main():
         await kept_pile(b)
         await zones(b)
         await opened_shared(b)
+        await devices(b)
         await shared(b)
         await b.close()
     print(f"\n{sum(results)}/{len(results)} passed")

@@ -242,7 +242,8 @@
         footer button { color: var(--accent); font-size: .8rem; }
         .show-mobile { display: none; }
         @media (max-width: 700px) { .hide-mobile { display: none; } .show-mobile { display: inline; } }
-        #updated { white-space: nowrap; }
+        #updated, #synced { white-space: nowrap; }
+        #synced .dev { display: block; line-height: 1.6; }
         #updated [data-upd]:not([data-upd=open]) { display: block; line-height: 1.6; }
 
         /* ---------- Today line: "12 cleared today · 4-day streak" ---------- */
@@ -328,6 +329,7 @@
     <footer id="footer">
         <span>Sync key <strong id="sync-key"></strong><span id="sync-state"></span><span id="link-wrap"> · <button id="btn-link">Link another device</button></span></span>
         <span><button id="btn-signin" hidden>Sign in with Google</button></span>
+        <span id="synced"></span>
         <span id="updated"></span>
         <span class="hide-mobile">Keys: <kbd>j</kbd> <kbd>k</kbd> move, <kbd>o</kbd> open, <kbd>r</kbd> read, <kbd>x</kbd> skip, <kbd>f</kbd> favorite, <kbd>l</kbd> later, <kbd>u</kbd> undo, <kbd>n</kbd> next tab</span>
     </footer>
@@ -458,6 +460,7 @@ function initSync() {
         // even when nothing changed; a write's ack alone is skipped).
         col('read_posts').onSnapshot({ includeMetadataChanges: true }, (snap) => {
             const fromServer = !snap.metadata.fromCache;
+            if (fromServer) markSynced();
             if (readLoaded && !snap.docChanges().length && (readServer || !fromServer)) return;
             if (fromServer) readServer = true;
             cloudReadPosts = new Set();
@@ -477,6 +480,7 @@ function initSync() {
         // nothing localStorage doesn't). The first one: this device's entries the cloud lacks go up.
         col('sync_state').onSnapshot({ includeMetadataChanges: true }, (snap) => {
             if (snap.metadata.fromCache) return;
+            markSynced();
             const docs = {};
             snap.forEach((d) => { docs[d.id] = d.data() || {}; });
             mergeShared(docs);
@@ -531,6 +535,28 @@ function syncFailed(e) {
     if (!syncBroken && !switching) toast("Sync isn't working. Read ticks may not save.");
     syncBroken = true;
 }
+// Footer "Synced 5:00 PM · 3 devices" (27 Dec 2026, so he never compares numbers by eye): the time of this
+// device's last server snapshot, and the browsers on this key. Each checks in to sync_state/devices
+// (field d: id -> { n: label, at: ms }) at most once an hour; one unseen for 30 days is dropped. Tap = the list.
+const deviceId = store.get('dr_device', null) || Math.random().toString(36).slice(2, 10);
+store.set('dr_device', deviceId);
+function deviceLabel() {
+    const ua = navigator.userAgent;
+    if (/iPhone/.test(ua)) return navigator.standalone || matchMedia('(display-mode: standalone)').matches ? 'iPhone app icon' : 'iPhone';
+    if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'iPad';
+    if (/Macintosh/.test(ua)) return `Mac ${screen.width}×${screen.height}`;
+    return (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Browser';
+}
+let syncedAt = 0, devices = null, devOpen = false;
+function markSynced() { syncedAt = Date.now(); paintSynced(); }
+function paintSynced() {
+    const n = devices ? Object.keys(devices).length : 0;
+    const list = Object.entries(devices || {}).sort((a, b) => b[1].at - a[1].at)
+        .map(([id, d]) => `<span class="dev">${esc(d.n)} · ${esc(clockShort(d.at))}${id === deviceId ? ' · this one' : ''}</span>`).join('');
+    document.getElementById('synced').innerHTML = syncedAt ? `<button id="btn-synced">Synced ${esc(clockShort(syncedAt))}${n ? ` · ${n} device${n === 1 ? '' : 's'}` : ''}
+        <i class="ph ph-caret-${devOpen ? 'up' : 'down'}" aria-hidden="true"></i></button>${devOpen ? list : ''}` : '';
+}
+document.getElementById('synced').addEventListener('click', (e) => { if (e.target.closest('#btn-synced')) { devOpen = !devOpen; paintSynced(); } });
 function syncOk() { if (syncBroken) { syncBroken = false; document.getElementById('sync-state').textContent = ''; } }
 
 function migrateLocalToCloud() {
@@ -1276,6 +1302,15 @@ function mergeShared(docs) {
     for (const sub in co) { const c = co[sub]; if (c && typeof c.u === 'string' && (c.t || 0) > (quiet.offAt[sub] || 0)) { quiet.off[sub] = c.u; quiet.offAt[sub] = c.t; } }
     if (first) for (const sub in quiet.off) if (!co[sub] || (quiet.offAt[sub] || 0) > (co[sub].t || 0)) share('quiet', 'off', sub, { u: quiet.off[sub], t: quiet.offAt[sub] || 0 });
     store.set('dr_quiet', quiet);
+    // Devices: check in at most once an hour; 30 days unseen = dropped (by whichever device sees it first).
+    devices = {};
+    for (const [id, d] of Object.entries((docs.devices && docs.devices.d) || {})) {
+        if (!d || !(d.at > Date.now() - 30 * 864e5)) share('devices', 'd', id, null); else devices[id] = d;
+    }
+    const label = deviceLabel();
+    if (!devices[deviceId] || devices[deviceId].at < Date.now() - 36e5 || devices[deviceId].n !== label)
+        share('devices', 'd', deviceId, devices[deviceId] = { n: label, at: Date.now() });
+    paintSynced();
     // Opened: the newer time wins; past OPEN_DAYS it goes from the cloud too.
     const cOpen = (docs.opened && docs.opened.o) || {}, openCut = Date.now() - OPEN_DAYS * 864e5;
     for (const id in cOpen) {
