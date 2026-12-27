@@ -153,8 +153,8 @@
         .tag i { vertical-align: -1px; }
         .notice { grid-column: 1 / -1; margin: 12px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); font-size: .82rem; line-height: 1.45; display: flex; gap: 8px; align-items: flex-start; }
         .notice i { color: var(--accent); font-size: 1rem; margin-top: 1px; }
-        .notice.data-note { align-items: center; white-space: nowrap; }
-        .notice.data-note span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .notice { align-items: center; white-space: nowrap; }
+        .notice span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
         .notice.data-note .pill-btn { height: 32px; padding: 0 12px; font-size: .78rem; color: var(--text); }
         .notice.data-note { padding-top: 6px; padding-bottom: 6px; }
         .item-main { flex: 1; min-width: 0; }
@@ -1538,23 +1538,23 @@ function render() {
     // ~9 AM Eastern; 36h without new News means it has missed at least one day.
     const newsAt = allData && allData.updated && allData.updated.news;
     if (!query && currentTab === 'news' && newsAt && Date.now() - Date.parse(newsAt) > 36 * 3600e3) {
-        html = `<div class="notice"><i class="ph ph-warning"></i><span>No new News since ${esc(clock(newsAt))}. The nightly update has missed at least one day, so this list is older than usual.</span></div>` + html;
+        html = `<div class="notice"><i class="ph ph-warning"></i><span>No new News since ${esc(clock(newsAt))}</span></div>` + html;
     }
     // Reddit comes from the Mac mini's browser twice a day. Past 48h it has missed
-    // several runs; GitHub's backup feed then refills lists, with ranks, not upvotes.
+    // several runs. No backup refills them since RSS ended (17 Nov 2026): the old lists stay up.
     // Graded on the OLDEST list the tab serves (redditOldestAt): a run that saved only a
     // few lists makes the newest stamp fresh while the rest sit old.
     const redditAt = allData && allData.updated && allData.updated.reddit;
     const redditOldest = redditOldestAt();
     const over48 = (ts) => ts && Date.now() - Date.parse(ts) > 48 * 3600e3;
     if (!query && (currentTab === 'monthly' || currentTab === 'yearly') && over48(redditOldest)) {
-        html = `<div class="notice"><i class="ph ph-warning"></i><span>${over48(redditAt) ? `The Mac mini last refreshed Reddit ${esc(clock(redditAt))}. Until it catches up, lists may be older`
-                                                        : `Some Reddit lists last refreshed ${esc(clock(redditOldest))}, so they may be older`} and show each post's rank instead of upvotes.</span></div>` + html;
+        html = `<div class="notice"><i class="ph ph-warning"></i><span>${over48(redditAt) ? `The Mac mini last refreshed Reddit ${esc(clock(redditAt))}`
+                                                        : `Some Reddit lists last refreshed ${esc(clock(redditOldest))}`}</span></div>` + html;
     }
     // GitHub Trending refreshes every 6 hours; 24h without it = 4 missed runs.
     const githubAt = allData && allData.updated && allData.updated.github;
     if (!query && currentTab === 'github' && githubAt && Date.now() - Date.parse(githubAt) > 24 * 3600e3) {
-        html = `<div class="notice"><i class="ph ph-warning"></i><span>GitHub Trending last refreshed ${esc(clock(githubAt))}, so this list is older than usual.</span></div>` + html;
+        html = `<div class="notice"><i class="ph ph-warning"></i><span>GitHub Trending last refreshed ${esc(clock(githubAt))}</span></div>` + html;
     }
     if (dataNote && !query && currentTab !== 'favorites') {
         html = `<div class="notice data-note"><i class="ph ph-wifi-slash"></i><span>${esc(dataNote)}</span><button class="pill-btn" data-act="reload">Try again</button></div>` + html;
