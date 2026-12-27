@@ -469,6 +469,7 @@ function initSync() {
             cacheRead();
             syncOk();
             render();
+            askOpenedElsewhere();
             refreshQuiet();   // once a day: needs the read list
             pruneSnoozed();
         }, syncFailed);
@@ -884,17 +885,20 @@ let focusIndex = -1;
 let focusId = null;   // the focused item's id; render() re-finds it so a list change can't shift focus
 const scrollPos = store.get('dr_scroll', {});
 
-// Opening is NOT reading, but it's worth remembering (this device only):
-// opened-but-unread cards get a hollow dot and an "Opened" tag, and coming back
-// to the page offers a one-tap "Mark read" for what you just opened.
+// Opening is NOT reading, but it's worth remembering: opened-but-unread cards get a
+// hollow dot and an "Opened" tag, and coming back to the page offers a one-tap "Mark read"
+// for what you just opened. Shared since 27 Dec 2026 (sync_state/opened, field o): the newer
+// open wins, 21 days later it goes everywhere; another device's newest open is asked about once.
+const OPEN_DAYS = 21;
 const opened = store.get('dr_opened', {});        // id -> ms opened
 let pendingOpened = [];                            // ids opened since the last "done?" prompt
+let openedElsewhere = null;                        // { id, at }: the newest open from another device, to ask about once
 const wasOpened = (item) => String(item.id) in opened;
 function noteOpened(item) {
     const id = String(item.id);
-    opened[id] = Date.now();
-    const cutoff = Date.now() - 21 * 864e5;
-    for (const k in opened) if (opened[k] < cutoff) delete opened[k];
+    opened[id] = Date.now(); share('opened', 'o', id, opened[id]);
+    const cutoff = Date.now() - OPEN_DAYS * 864e5;
+    for (const k in opened) if (opened[k] < cutoff) { delete opened[k]; share('opened', 'o', k, null); }
     store.set('dr_opened', opened);
     if (!pendingOpened.includes(id)) pendingOpened.push(id);
     noteEngaged(item);
@@ -1272,6 +1276,18 @@ function mergeShared(docs) {
     for (const sub in co) { const c = co[sub]; if (c && typeof c.u === 'string' && (c.t || 0) > (quiet.offAt[sub] || 0)) { quiet.off[sub] = c.u; quiet.offAt[sub] = c.t; } }
     if (first) for (const sub in quiet.off) if (!co[sub] || (quiet.offAt[sub] || 0) > (co[sub].t || 0)) share('quiet', 'off', sub, { u: quiet.off[sub], t: quiet.offAt[sub] || 0 });
     store.set('dr_quiet', quiet);
+    // Opened: the newer time wins; past OPEN_DAYS it goes from the cloud too.
+    const cOpen = (docs.opened && docs.opened.o) || {}, openCut = Date.now() - OPEN_DAYS * 864e5;
+    for (const id in cOpen) {
+        const c = cOpen[id];
+        if (!(c >= openCut)) { share('opened', 'o', id, null); continue; }
+        if (c <= (opened[id] || 0)) continue;
+        opened[id] = c;
+        if (c > Date.now() - 12 * 36e5 && (!openedElsewhere || c > openedElsewhere.at)) openedElsewhere = { id, at: c };
+    }
+    for (const id in opened) if (!(opened[id] >= openCut)) delete opened[id];
+    if (first) for (const id in opened) if (!(cOpen[id] >= opened[id])) share('opened', 'o', id, opened[id]);
+    store.set('dr_opened', opened);
     shareReady = true;
     if (rawData && !snapshotOn) {
         if (JSON.stringify([quiet.levels, quiet.off]) !== was) { applyQuiet(); trackFirstSeen(); trackKept(); logShown(); }
@@ -1280,6 +1296,7 @@ function mergeShared(docs) {
     if (first) refreshQuiet();   // scoring waited for the shared log
     flushShare();
     render();
+    askOpenedElsewhere();
 }
 const quietScore = () => JSON.stringify({ day: quiet.day, levels: quiet.levels, stats: quiet.stats, base: quiet.base, t: quiet.t || 0 });
 const quietedFor = (tab) => (quietedOut[tab] || []).filter((i) => !snoozed[String(i.id)] && (!activeSub(tab) || subKey(i) === activeSub(tab)));
@@ -1908,10 +1925,24 @@ function backOnPage() {
     pendingOpened = [];                  // a peek is forgotten, not asked about later
     if (away < 10000 || !ids.length) return;
     const item = ids.length === 1 ? findItem(ids[0]) : null;
-    const name = item ? `“${item.title.length > 48 ? item.title.slice(0, 46).trimEnd() + '…' : item.title}”` : '';
+    const name = item ? doneName(item) : '';
     const markThem = () => { setRead(ids, true); buzz(); toast(ids.length === 1 ? 'Marked read' : `Marked ${ids.length} read`, () => setRead(ids, false)); };
     toast(ids.length === 1 ? `Done with ${name}?` : `Done with the ${ids.length} you opened?`,
           markThem, ids.length === 1 ? 'Mark read' : `Mark ${ids.length} read`, 9000);
+    toastKind = 'done';
+}
+const doneName = (item) => `“${item.title.length > 48 ? item.title.slice(0, 46).trimEnd() + '…' : item.title}”`;
+// Another device's newest open (last 12 h): asked here once (`dr_asked_open` = the newest open asked about),
+// once the server's read list is in, and only while it is still unread.
+function askOpenedElsewhere() {
+    if (!openedElsewhere || !readServer || !allData) return;
+    const { id, at } = openedElsewhere;
+    openedElsewhere = null;
+    if (at <= store.get('dr_asked_open', 0)) return;
+    store.set('dr_asked_open', at);
+    const item = findItem(id);
+    if (!item || cloudReadPosts.has(id)) return;
+    toast(`Done with ${doneName(item)}?`, () => { setRead([id], true); buzz(); toast('Marked read', () => setRead([id], false)); }, 'Mark read', 9000);
     toastKind = 'done';
 }
 window.addEventListener('blur', leftPage);

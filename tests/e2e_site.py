@@ -505,6 +505,73 @@ async def qol(b):
                   abs(late["y"] - 1200) <= 2 and late["yStamped"], str(late))
         await ctx.close()
 
+async def opened_shared(b):
+    """Opened follows him (27 Dec 2026): sync_state/opened (id -> ms, the newer wins, gone after 21 days); the
+    "Done with X?" prompt shows once on another device for the newest open elsewhere in the last 12 h, if unread.
+    Real Firestore, one throwaway ZZE2E key."""
+    import random, string
+    key = "ZZE2E" + "".join(random.choices(string.ascii_uppercase + string.digits, k=3))
+    errs = []
+    async def device(seed="", **vp):
+        ctx = await b.new_context(service_workers="block", **(vp or PHONE))
+        await ctx.add_init_script(f"localStorage.setItem('dailyReaderSyncKey', '{key}');" + seed)
+        pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+        return ctx, pg
+    async def load(pg):
+        await pg.goto(BASE, wait_until="load")
+        await pg.wait_for_function("allData && readServer && shareReady", timeout=30000)
+        await pg.wait_for_timeout(1500)
+    prompt = lambda pg: pg.evaluate("document.getElementById('toast').classList.contains('show') && toastKind === 'done' ? document.getElementById('toast-msg').innerText : ''")
+    cloud = lambda pg: pg.evaluate("col('sync_state').doc('opened').get({ source: 'server' }).then((d) => (d.data() || {}).o || {})")
+    ca, A = await device(); await load(A)
+    ids = await A.evaluate("allData.monthly.slice(0, 6).map((i) => String(i.id))")
+    X, Y, Z, W, U, V = ids
+    old, stale = "Date.now() - 22 * 864e5", "Date.now() - 13 * 36e5"
+    await A.evaluate(f"col('sync_state').doc('opened').set({{ o: {{ [{json.dumps(W)}]: {old}, [{json.dumps(U)}]: {stale} }} }}, {{ merge: true }})")
+    await A.wait_for_timeout(1500)
+    await A.evaluate(f"noteOpened(findItem({json.dumps(X)}))"); await A.wait_for_timeout(3000)
+    c = await cloud(A); ax = await A.evaluate(f"opened[{json.dumps(X)}]")
+    check("Opened: an open goes to the shared copy (id -> ms); one past 21 days is dropped from it", c.get(X) == ax and W not in c, str(c))
+    # B: a new phone. X shows Opened, the prompt asks about X (newest in 12 h), not U (13 h ago, still tagged).
+    cb, B = await device(); await load(B)
+    title = await B.evaluate(f"findItem({json.dumps(X)}).title")
+    msg = await prompt(B)
+    tags = await B.evaluate(f"[{json.dumps(X)}, {json.dumps(U)}].map((id) => {{ const e = document.querySelector(`#feed .item[data-id='${{id}}'] .tag`); return !!e && e.innerText.includes('Opened'); }})")
+    check("Opened: another device shows the Opened tag (X, and U opened 13 h ago)", tags == [True, True], str(tags))
+    check("Opened: another device asks 'Done with X?' once, for the newest open in the last 12 h", msg.startswith("Done with") and title[:20] in msg, msg)
+    if os.environ.get("SHOTS"): await B.screenshot(path=f"{os.environ['SHOTS']}/opened-prompt-390.png")
+    check("Opened: the prompt stays one line", await B.evaluate(TEXT_ONE_LINE, "#toast"))
+    await B.click("#toast-undo"); await B.wait_for_timeout(500)
+    check("Opened: its Mark read marks X read", await B.evaluate(f"cloudReadPosts.has({json.dumps(X)})"))
+    await load(B)
+    check("Opened: a reload does not ask again", await prompt(B) == "")
+    # Live: A opens Y while B is open -> B asks about Y. Then A opens X again (newer) but X is read: no prompt.
+    await A.evaluate(f"noteOpened(findItem({json.dumps(Y)}))"); await A.wait_for_timeout(5000)
+    msg = await prompt(B)
+    y_title = await B.evaluate(f"findItem({json.dumps(Y)}).title")
+    check("Opened: an open on another device reaches an open page and asks once", y_title[:20] in msg and await B.evaluate(f"opened[{json.dumps(Y)}]") == await A.evaluate(f"opened[{json.dumps(Y)}]"), msg)
+    await B.evaluate("hideToast()")
+    await A.wait_for_timeout(1500)   # A sees X read
+    await A.evaluate(f"noteOpened(findItem({json.dumps(X)}))"); await A.wait_for_timeout(5000)
+    check("Opened: a newer open of a post already read asks nothing", await prompt(B) == "" and await B.evaluate(f"opened[{json.dumps(X)}]") == await A.evaluate(f"opened[{json.dumps(X)}]"))
+    # The newer open wins: C has an older local open of Z and of X; it takes X's newer time and never sends its older one.
+    ax = await A.evaluate(f"opened[{json.dumps(X)}]")
+    cc, C = await device(f"if(!sessionStorage.o){{localStorage.setItem('dr_opened', JSON.stringify({{ [{json.dumps(X)}]: Date.now() - 3 * 864e5, [{json.dumps(Z)}]: Date.now() - 2 * 864e5, [{json.dumps(W)}]: {old} }}));sessionStorage.o=1}}",
+                       viewport={"width": 1440, "height": 900})
+    await load(C); await C.wait_for_timeout(2000)
+    c = await cloud(C); cx = await C.evaluate(f"[opened[{json.dumps(X)}], {json.dumps(W)} in opened]")
+    check("Opened: the newer open wins both ways (C takes X's newer time, sends its own Z), past 21 days never goes back up",
+          c.get(X) == ax and cx == [ax, False] and Z in c and W not in c, f"{cx} {sorted(c)}")
+    if os.environ.get("SHOTS"):
+        await C.evaluate(f"toast('Done with “' + findItem({json.dumps(Z)}).title.slice(0, 46) + '…”?', () => {{}}, 'Mark read', 9000)")
+        await C.screenshot(path=f"{os.environ['SHOTS']}/opened-prompt-1440.png")
+    # Live, both ways: each of the three devices ends with the same map.
+    await A.wait_for_timeout(2000)
+    maps = [await pg.evaluate("JSON.stringify(Object.keys(opened).sort().map((k) => [k, opened[k]]))") for pg in (A, B, C)]
+    check("Opened: all three devices converge on one map", maps[0] == maps[1] == maps[2], str([len(m) for m in maps]))
+    check("Opened: no page errors", not errs, "; ".join(errs[:3]))
+    for c in (ca, cb, cc): await c.close()
+
 async def zones(b):
     """His day follows the device clock (27 Dec 2026: he flies Istanbul, Dhaka, Bangkok, Singapore 5 Jan-7 Feb).
     Dhaka and New York browsers on one throwaway ZZE2E key, real Firestore."""
@@ -1533,6 +1600,7 @@ async def main():
         await qol(b)
         await kept_pile(b)
         await zones(b)
+        await opened_shared(b)
         await shared(b)
         await b.close()
     print(f"\n{sum(results)}/{len(results)} passed")
