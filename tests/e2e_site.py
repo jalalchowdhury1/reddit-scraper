@@ -341,7 +341,10 @@ async def qol(b):
         await pg.goto(BASE); await pg.wait_for_function("allData && (readLoaded || syncBroken)", timeout=20000)
         new3 = await pg.evaluate("""(() => { const m = {}, y = prevDay(etDate()), ids = allData.monthly.map((i) => String(i.id));
             Object.keys(store.get('dr_first_seen', {})).forEach((id) => { m[id] = y; });
-            [ids[4], ids[9], ids[20]].forEach((id) => { m[id] = etDate(); }); store.set('dr_first_seen', m); return [ids[4], ids[9], ids[20]]; })()""")
+            [ids[4], ids[9], ids[20]].forEach((id) => { m[id] = etDate(); }); store.set('dr_first_seen', m);
+            if (!db) return [ids[4], ids[9], ids[20]];   // Firebase blocked here: nothing shared to match
+            flushShare();   // first-seen days are shared (27 Dec 2026): the shared copy says the same
+            return col('sync_state').doc('seen').set({ f: m }).then(() => [ids[4], ids[9], ids[20]]); })()""")
         await pg.reload(); await pg.wait_for_function("allData && (readLoaded || syncBroken)", timeout=20000); await pg.wait_for_timeout(500)
         chip = pg.locator("#feed .sub-chips [data-sub='__new']")
         txt = (await chip.inner_text()).replace("\n", " ") if await chip.count() else ""
@@ -594,12 +597,27 @@ async def shared(b):
     await D.evaluate(f"db.collection('sync_groups').doc('{k3}').collection('sync_state').doc('quiet').set({{ score: JSON.stringify({{ day: etDate(), levels: {{ [{json.dumps(big[2:])}]: 2 }}, stats: {{}}, base: 0, t: 0 }}) }})")
     et = await D.evaluate("etDate()")
     old = {"day": et, "levels": {}, "stats": {}, "base": 0, "off": {}}
-    ce, E = await device("E", k3, f"if(!sessionStorage.qs){{localStorage.setItem('dr_quiet', {json.dumps(json.dumps(old))});sessionStorage.qs=1}}")
+    # "New" is shared too: the cloud saw X before today and Y today; E saw X today and Y before.
+    X, Y, Z = [str(i["id"]) for i in api["monthly"] if i["source"].lower() != big][:3]   # not in the quieted sub
+    await D.evaluate(f"db.collection('sync_groups').doc('{k3}').collection('sync_state').doc('seen').set({{ f: {{ [{json.dumps(X)}]: 'old', [{json.dumps(Y)}]: etDate() }} }})")
+    ce, E = await device("E", k3, f"if(!sessionStorage.qs){{localStorage.setItem('dr_quiet', {json.dumps(json.dumps(old))});localStorage.setItem('dr_first_seen', {json.dumps(json.dumps({X: et, Y: 'old'}))});sessionStorage.qs=1}}")
     await load(E)
     try: await E.wait_for_function(f"shareReady && quiet.levels[{json.dumps(big[2:])}] === 2", timeout=20000)
     except Exception: pass
     check("Quiet: two scores from the same day with no time on them = the shared one wins", await E.evaluate(f"quiet.levels[{json.dumps(big[2:])}]") == 2, await E.evaluate("JSON.stringify(quiet.levels)"))
+    seen = f"JSON.stringify([firstSeen[{json.dumps(X)}], firstSeen[{json.dumps(Y)}], firstSeen[{json.dumps(Z)}]])"
+    check("New: the earlier first-seen day wins both ways; a post nobody had seen is new today", await E.evaluate(seen) == json.dumps(["old", "old", et], separators=(",", ":")), await E.evaluate(seen))
     await E.wait_for_timeout(2500)
+    cf_, F = await device("F", k3)
+    await load(F)
+    try: await F.wait_for_function("shareReady", timeout=20000)
+    except Exception: pass
+    await F.wait_for_timeout(500)
+    check("New: a brand-new device takes the shared days (not everything old)", await F.evaluate(seen) == await E.evaluate(seen), await F.evaluate(seen))
+    await F.click('[data-tab="monthly"]:visible'); await E.click('[data-tab="monthly"]:visible'); await F.wait_for_timeout(400)
+    chip = "(() => { const c = document.querySelector(\"#feed .sub-chips [data-sub='__new']\"); return c ? c.innerText.replace(/\\s+/g, ' ') : ''; })()"
+    check("New: both devices show the same New chip", await F.evaluate(chip) == await E.evaluate(chip) and (await E.evaluate(chip)).startswith("New"), f"{await E.evaluate(chip)} vs {await F.evaluate(chip)}")
+    await cf_.close()
     await E.evaluate("col('sync_state').get().then((s) => Promise.all(s.docs.map((d) => d.ref.delete())))")
     await ce.close()
     check("No JS errors (shared state)", not errs, "; ".join(errs)[:200])

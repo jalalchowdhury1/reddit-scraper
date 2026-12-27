@@ -655,7 +655,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   | `dr_qlog` | **shared** (`qlog`) | the quiet learner's shown/engaged log |
   | `dr_quiet` | **shared** (`quiet`) | quiet levels + Stop |
   | `dr_opened` | per device | "Opened" tag + "Done with X?" (engaged day goes in `qlog`) |
-  | `dr_first_seen` | per device | the "New" tag ("first seen on this device") |
+  | `dr_first_seen` | shared (`sync_state/seen`, field `f`) | the "New" tag: first seen today on ANY device; the earlier day wins, a brand-new device takes the shared days |
   | `dr_tab`, `dr_scroll`, `dr_sort_top`, `reddit_dash_show_read`, `dr_size`, `dr_theme` | per device | preferences |
   | `dr_last` | per device | the last `/api/data` copy for instant open |
 
@@ -776,7 +776,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   owner peeks without reading; only the tick / left swipe / `r` / Mark all read / the prompt's
   "Mark read" count). Opened-but-unread cards get a hollow dot + "Opened" tag (localStorage
   `dr_opened`, 21 days); coming back after 10+ s shows "Done with X? [Mark read]"; tap a blurb to
-  expand; "New" tag = first seen on this device today (`dr_first_seen`; Monthly, Yearly and
+  expand; "New" tag = first seen today on any of his devices (`dr_first_seen`, shared since 27 Dec 2026; Monthly, Yearly and
   GitHub). **GitHub tab:** GitHub's top 10 under "Trending today on GitHub", meta
   "#1 · +2,608 stars today · 87.5k stars"; no kept-unread logic (a repo that leaves trending
   just goes). **Unread posts are kept

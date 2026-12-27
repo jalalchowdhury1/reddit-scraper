@@ -901,17 +901,19 @@ function noteOpened(item) {
     setTimeout(render, 250);          // after the browser has followed the link
 }
 
-// "New" = first seen on this device today (Monthly/Yearly/GitHub; News shows "3h ago").
-let firstSeen = {};
+// "New" = first seen today on any of his devices (Monthly/Yearly/GitHub; News shows "3h ago").
+// Shared (27 Dec 2026, sync_state/seen): the earlier day wins; a brand-new device takes the shared days.
+let firstSeen = {}, seenFresh = false;
 function trackFirstSeen() {
     const saved = store.get('dr_first_seen', null);
     const firstVisit = saved === null;   // nothing is "new" on a device's first visit
+    if (firstVisit && !shareReady) seenFresh = true;   // the first shared merge decides, not this device
     const map = saved || {}, live = new Set(), today = etDate();
     ['monthly', 'yearly', 'github'].forEach((k) => (allData[k] || []).forEach((i) => {
         const id = String(i.id); live.add(id);
-        if (!(id in map)) map[id] = firstVisit ? 'old' : today;
+        if (!(id in map)) { map[id] = firstVisit ? 'old' : today; if (!seenFresh) share('seen', 'f', id, map[id]); }
     }));
-    for (const id in map) if (!live.has(id)) delete map[id];
+    for (const id in map) if (!live.has(id)) { if (map[id] !== today) share('seen', 'f', id, null); delete map[id]; }
     store.set('dr_first_seen', map);
     firstSeen = map;
 }
@@ -1238,6 +1240,19 @@ function mergeShared(docs) {
         if (e.d >= cutoff && (!c || c.d !== e.d || (c.e || '') !== (e.e || ''))) share('qlog', 'q', id, e);
     }
     store.set('dr_qlog', qlog);
+    // "New": the earlier first-seen day wins ('old' = before any day). A brand-new device takes the
+    // shared days, and what the others have not seen yet is new today.
+    const cf = (docs.seen && docs.seen.f) || {}, savedSeen = store.get('dr_first_seen', null), fs = savedSeen || {};
+    const fresh = first && seenFresh, early = (a, b) => a !== b && (a === 'old' || (b !== 'old' && a < b));
+    if (Object.keys(cf).length) {
+        for (const id in cf) if (typeof cf[id] === 'string' && (!(id in fs) || fresh || early(cf[id], fs[id]))) fs[id] = cf[id];
+        if (fresh) for (const id in fs) if (!(id in cf)) fs[id] = today;
+    }
+    const seenOut = (shareOut.seen || {}).f || {};
+    for (const id in seenOut) if (seenOut[id] !== null && id in fs) seenOut[id] = fs[id];   // a waiting write never undoes an earlier day
+    if (first) for (const id in fs) if (!(id in cf) || early(fs[id], cf[id])) share('seen', 'f', id, fs[id]);
+    if (savedSeen !== null || Object.keys(fs).length) { store.set('dr_first_seen', fs); firstSeen = fs; }
+    seenFresh = false;
     // Quiet levels: the newest scoring wins (one device scores each day, the rest take it); a tie
     // goes to the shared copy (27 Dec 2026: two devices scored the same day on the old page).
     // Stop: per sub, the newer switch wins ('' = turned back on).
