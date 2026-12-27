@@ -1,13 +1,13 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,Thysrael/Horizon,https://github.com/Thysrael/Horizon,📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达,Python,20395,2785,1578,2026-12-27T13:30:40
-2,0x0funky/agent-sprite-forge,https://github.com/0x0funky/agent-sprite-forge,"Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",Python,8561,801,770,2026-12-27T13:30:40
-3,Panniantong/Agent-Reach,https://github.com/Panniantong/Agent-Reach,"Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",Python,125902,11412,1925,2026-12-27T13:30:40
-4,sergebulaev/linkedin-skills,https://github.com/sergebulaev/linkedin-skills,"Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",Python,7631,1131,679,2026-12-27T13:30:40
-5,google/or-tools,https://github.com/google/or-tools,Google's Operations Research tools:,C++,15707,2717,645,2026-12-27T13:30:40
-6,opendatalab/MinerU,https://github.com/opendatalab/MinerU,Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.,Python,86791,7088,962,2026-12-27T13:30:40
-7,google-gemini/demolab,https://github.com/google-gemini/demolab,"Skills, prompts, and scripts used to build and reproduce Gemini model demos",JavaScript,11059,681,505,2026-12-27T13:30:40
-8,openai/whisper,https://github.com/openai/whisper,Robust Speech Recognition via Large-Scale Weak Supervision,Python,115948,14084,249,2026-12-27T13:30:40
-9,HeyPuter/everything,https://github.com/HeyPuter/everything,We're rebuilding and open-sourcing the world’s software from scratch.,JavaScript,13250,1399,1465,2026-12-27T13:30:40
-10,agegr/pi-web,https://github.com/agegr/pi-web,Web UI for the pi coding agent,TypeScript,9440,1432,196,2026-12-27T13:30:40
-11,lusor-ai/lusor,https://github.com/lusor-ai/lusor,Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.,TypeScript,1357,220,46,2026-12-27T13:30:40
-12,NVIDIA/warp,https://github.com/NVIDIA/warp,"A Python framework for GPU-accelerated simulation, robotics, and machine learning.",Python,7812,814,208,2026-12-27T13:30:40
+1,Thysrael/Horizon,https://github.com/Thysrael/Horizon,📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达,Python,20395,2785,1578,2026-12-27T13:31:07
+2,0x0funky/agent-sprite-forge,https://github.com/0x0funky/agent-sprite-forge,"Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",Python,8561,800,770,2026-12-27T13:31:07
+3,Panniantong/Agent-Reach,https://github.com/Panniantong/Agent-Reach,"Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",Python,125902,11412,1925,2026-12-27T13:31:07
+4,sergebulaev/linkedin-skills,https://github.com/sergebulaev/linkedin-skills,"Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",Python,7630,1131,679,2026-12-27T13:31:07
+5,google/or-tools,https://github.com/google/or-tools,Google's Operations Research tools:,C++,15707,2717,645,2026-12-27T13:31:07
+6,opendatalab/MinerU,https://github.com/opendatalab/MinerU,Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.,Python,86791,7088,962,2026-12-27T13:31:07
+7,google-gemini/demolab,https://github.com/google-gemini/demolab,"Skills, prompts, and scripts used to build and reproduce Gemini model demos",JavaScript,11059,681,505,2026-12-27T13:31:07
+8,openai/whisper,https://github.com/openai/whisper,Robust Speech Recognition via Large-Scale Weak Supervision,Python,115947,14084,249,2026-12-27T13:31:07
+9,HeyPuter/everything,https://github.com/HeyPuter/everything,We're rebuilding and open-sourcing the world’s software from scratch.,JavaScript,13249,1399,1465,2026-12-27T13:31:07
+10,agegr/pi-web,https://github.com/agegr/pi-web,Web UI for the pi coding agent,TypeScript,9440,1432,196,2026-12-27T13:31:07
+11,lusor-ai/lusor,https://github.com/lusor-ai/lusor,Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.,TypeScript,1355,220,46,2026-12-27T13:31:07
+12,NVIDIA/warp,https://github.com/NVIDIA/warp,"A Python framework for GPU-accelerated simulation, robotics, and machine learning.",Python,7812,814,208,2026-12-27T13:31:07
