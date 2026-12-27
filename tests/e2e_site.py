@@ -588,6 +588,20 @@ async def shared(b):
     want = max(1, math.ceil(len(subs_m[big]) * 0.25))
     check("Quiet: both devices show the same quieted Monthly list", await srcs(D) == await srcs(C)
           and sum(x.startswith(big) for x in await srcs(D)) == want, f"{sum(x.startswith(big) for x in await srcs(D))} vs {want}")
+    # His 27 Dec case: both devices scored today on the old page (no time on either score), each
+    # with its own levels. The shared copy wins the tie, or the two lists differ until tomorrow.
+    k3 = rnd()
+    await D.evaluate(f"db.collection('sync_groups').doc('{k3}').collection('sync_state').doc('quiet').set({{ score: JSON.stringify({{ day: etDate(), levels: {{ [{json.dumps(big[2:])}]: 2 }}, stats: {{}}, base: 0, t: 0 }}) }})")
+    et = await D.evaluate("etDate()")
+    old = {"day": et, "levels": {}, "stats": {}, "base": 0, "off": {}}
+    ce, E = await device("E", k3, f"if(!sessionStorage.qs){{localStorage.setItem('dr_quiet', {json.dumps(json.dumps(old))});sessionStorage.qs=1}}")
+    await load(E)
+    try: await E.wait_for_function(f"shareReady && quiet.levels[{json.dumps(big[2:])}] === 2", timeout=20000)
+    except Exception: pass
+    check("Quiet: two scores from the same day with no time on them = the shared one wins", await E.evaluate(f"quiet.levels[{json.dumps(big[2:])}]") == 2, await E.evaluate("JSON.stringify(quiet.levels)"))
+    await E.wait_for_timeout(2500)
+    await E.evaluate("col('sync_state').get().then((s) => Promise.all(s.docs.map((d) => d.ref.delete())))")
+    await ce.close()
     check("No JS errors (shared state)", not errs, "; ".join(errs)[:200])
     for pg in (A, C):   # leave the throwaway keys empty
         await pg.evaluate("col('sync_state').get().then((s) => Promise.all(s.docs.map((d) => d.ref.delete())))")

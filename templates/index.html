@@ -1238,12 +1238,13 @@ function mergeShared(docs) {
         if (e.d >= cutoff && (!c || c.d !== e.d || (c.e || '') !== (e.e || ''))) share('qlog', 'q', id, e);
     }
     store.set('dr_qlog', qlog);
-    // Quiet levels: the newest scoring wins (one device scores each day, the rest take it).
+    // Quiet levels: the newest scoring wins (one device scores each day, the rest take it); a tie
+    // goes to the shared copy (27 Dec 2026: two devices scored the same day on the old page).
     // Stop: per sub, the newer switch wins ('' = turned back on).
     const cs = docs.quiet || {}, co = cs.off || {}, was = JSON.stringify([quiet.levels, quiet.off]);
     let s = null;
     try { s = cs.score ? JSON.parse(cs.score) : null; } catch {}
-    if (s && s.levels && (s.day > quiet.day || (s.day === quiet.day && (s.t || 0) > (quiet.t || 0))))
+    if (s && s.levels && (s.day > quiet.day || (s.day === quiet.day && (s.t || 0) >= (quiet.t || 0))))
         quiet = { ...quiet, day: s.day, levels: s.levels, stats: s.stats || {}, base: s.base || 0, t: s.t || 0 };
     else if (first && quiet.day && !(s && s.day === quiet.day && (s.t || 0) === (quiet.t || 0))) share('quiet', 'score', null, quietScore());
     for (const sub in co) { const c = co[sub]; if (c && typeof c.u === 'string' && (c.t || 0) > (quiet.offAt[sub] || 0)) { quiet.off[sub] = c.u; quiet.offAt[sub] = c.t; } }
