@@ -524,6 +524,8 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
     deadline and block messages once), the stuck-profile fallback, the
     `METHOD CHECK` line, and GitHub's side (stalest first, own stamps, the RSS check line, only
     a real top list saved, and that `python core/scrape_top.py` really runs `main()`).
+- **`python3 tests/e2e_signin.py [base_url]`**: the Google sign-in button with a FAKE Firebase
+  (nothing reaches the database): anonymous until he signs in, popup, reload signed in, one line.
 - **`python3 tests/e2e_site.py [base_url]`** — 215+ real-browser checks (the 25 Oct batch's are in `robustness()`, `one_line()`, `qol()`; ~200 s; then 11 = quiet subs + Skip, 27 = top comment, Later/snooze incl. a real Firestore round trip on a throwaway sync key, Podcast this + the paywalled paste box, last 23 = paywall flag (+ Backup chip) + From your Favorites, real Firestore round trips on another throwaway key): every tab shows
   all the API's posts with the right label, the GitHub tab (API's top 10 in GitHub's order,
   "top 10 of N", GitHub's star counts, read + Undo, keys 5/6, its 24 h stale notice), real upvotes on cards, opening ≠ reading, the
@@ -607,6 +609,16 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
 - **The Firebase web config is committed in `templates/index.html`** (project `dailyreadersync`).
   A Firebase web API key is a public client identifier, not a secret; security is Firestore
   rules. Not a leak, but never add server-side secrets there.
+- **Locked to his Google sign-in (27 Dec 2026, his choice after the sync keys sat in this public
+  repo since Oct):** `firestore.rules` (pasted into the Firebase console by hand, never deployed
+  from here) lets in only his Google account's uid and the Mac's own email login
+  (`~/.config/podcast-requests/mac_login.json`, read by podcast-factory `pull_requests.py
+  id_token()`, which love.py shares), plus any signed-in browser on `ZZE2E…` test keys. A sync key
+  is just a folder name now; data stays where it was. The page restores his Google user, else
+  signs in anonymously as before (that keeps the page working until the rules are published), and
+  the footer shows "Sign in with Google" / "Signed in with Google" (`#btn-signin`, popup). The
+  health-hub Now page's Paste article box writes here too (its own Google sign-in). Rollout order:
+  client + Mac first, rules LAST; rollback = paste the previous rules back.
 
 ---
 
@@ -817,7 +829,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   doc deleted, Undo writes the old doc back as it was. New stars write `savedAt`; un-star +
   Undo (`favItem`) also restores the old doc, so the saved date survives. Stars from before
   11 Oct had no `savedAt`: `fillSavedAt()` copies Firestore's own `createTime` once (REST list
-  with the anonymous ID token, `mask.fieldPaths=id`, µs cut to ms for Safari). If that fails
+  with the signed-in user's ID token, `mask.fieldPaths=id`, µs cut to ms for Safari). If that fails
   (`savedAtFill = 'failed'`) such stars can still come up, labelled "From your Favorites".
   **Love order** (30 Oct 2026, the owner's "the ones I'd love the most right on top"): the
   Favorites tab sorts by the doc's `love` (0-100), high first; a star with no `love` yet sits on

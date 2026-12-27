@@ -1,0 +1,25 @@
+rules_version = '2';
+// Daily Reader's Firestore (project dailyreadersync), 27 Dec 2026. Only his Google sign-in and the
+// Mac mini's own login get in; a sync key is now just a folder name, so a leaked key opens nothing.
+// Not deployed from here: paste into Firebase console > Firestore > Rules by hand, LAST, after every
+// device's footer says "Signed in with Google" and the Mac's podcast run works with its own login.
+// Put the two real User UIDs (console > Authentication > Users) in place of the two names below first:
+// published as is, nobody gets in.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner() {
+      return request.auth != null && request.auth.uid in ['JALAL_GOOGLE_UID', 'MAC_MINI_UID'];
+    }
+    match /{path=**} {
+      allow read, write: if owner();
+    }
+    // The Mac's list of every podcast request (collection-group query across sync keys).
+    match /{path=**}/podcast_requests/{id} {
+      allow read: if owner();
+    }
+    // tests/e2e_site.py's throwaway ZZE2E... keys: any signed-in browser, anonymous too.
+    match /sync_groups/{key}/{rest=**} {
+      allow read, write: if request.auth != null && key.matches('ZZE2E[A-Z0-9]{1,8}');
+    }
+  }
+}
