@@ -325,7 +325,7 @@
     <main id="feed" aria-live="polite"></main>
 
     <footer id="footer">
-        <span>Sync key <strong id="sync-key"></strong><span id="sync-state"></span> · <button id="btn-link">Link another device</button></span>
+        <span>Sync key <strong id="sync-key"></strong><span id="sync-state"></span><span id="link-wrap"> · <button id="btn-link">Link another device</button></span></span>
         <span><button id="btn-signin" hidden>Sign in with Google</button></span>
         <span id="updated"></span>
         <span class="hide-mobile">Keys: <kbd>j</kbd> <kbd>k</kbd> move, <kbd>o</kbd> open, <kbd>r</kbd> read, <kbd>x</kbd> skip, <kbd>f</kbd> favorite, <kbd>l</kbd> later, <kbd>u</kbd> undo, <kbd>n</kbd> next tab</span>
@@ -423,6 +423,10 @@ function initSync() {
         b.textContent = u.isAnonymous ? 'Sign in with Google' : 'Signed in with Google';
         b.disabled = !u.isAnonymous;
         b.hidden = false;
+        document.getElementById('link-wrap').hidden = !u.isAnonymous;   // signed in: one key per account, a typed one could not last
+        return u.isAnonymous ? false : adoptMainKey();
+    }).then((moving) => {
+        if (moving) return;   // reloading onto the account's main key
         migrateLocalToCloud();
         col('favorites').onSnapshot((snap) => {
             cloudFavorites = [];
@@ -466,7 +470,49 @@ function initSync() {
             refreshQuiet();   // once a day: needs the read list
             pruneSnoozed();
         }, syncFailed);
+        // Shared list state: only the server's copy is merged (Firestore's on-device copy holds
+        // nothing localStorage doesn't). The first one: this device's entries the cloud lacks go up.
+        col('sync_state').onSnapshot({ includeMetadataChanges: true }, (snap) => {
+            if (snap.metadata.fromCache) return;
+            const docs = {};
+            snap.forEach((d) => { docs[d.id] = d.data() || {}; });
+            mergeShared(docs);
+            syncOk();
+        }, syncFailed);
     }).catch(syncFailed);
+}
+
+// One key per account (27 Dec 2026, his "i don't have to worry about syncing"): signed in with
+// Google, every device moves to the account's main key, sync_config/main {key}, written from the
+// Mac (the page only reads it). This browser's own favorites, ticks and snoozes are copied there
+// first: only ids the main key lacks, nothing deleted from the old key. Missing, unreadable or not
+// a key = stay on this key, as before. After the reload the keys match, so it runs once.
+function adoptMainKey() {
+    return db.collection('sync_config').doc('main').get().then((d) => {
+        const k = d.exists ? (d.data() || {}).key : null;
+        if (typeof k !== 'string' || !/^[A-Z0-9]{6}$/.test(k) || k === syncKey) return false;
+        return copyKey(syncKey, k).then(() => {
+            try { localStorage.setItem('dailyReaderSyncKey', k); localStorage.removeItem('dr_prev_key'); } catch {}
+            if (store.raw('dailyReaderSyncKey') !== k) return false;   // can't save it: a reload would loop
+            location.reload();
+            return true;
+        });
+    }).catch((e) => { console.warn('Main key check failed:', e); return false; });
+}
+function copyKey(from, to) {
+    const group = (k, name) => db.collection('sync_groups').doc(k).collection(name);
+    return Promise.all(['favorites', 'read_posts', 'snoozed'].map((name) => Promise.all([group(from, name).get(), group(to, name).get()]).then(([mine, main]) => {
+        const have = new Set(), add = [];
+        main.forEach((d) => have.add(d.id));
+        mine.forEach((d) => { if (!have.has(d.id)) add.push(d); });
+        const commits = [];
+        for (let i = 0; i < add.length; i += 400) {   // a batch holds 500 writes at most
+            const b = db.batch();
+            add.slice(i, i + 400).forEach((d) => b.set(group(to, name).doc(d.id), d.data()));
+            commits.push(b.commit());
+        }
+        return Promise.all(commits);
+    })));
 }
 
 // Instant open (25 Oct 2026): the read list as last seen, so the saved copy painted at
@@ -907,11 +953,11 @@ function trackKept() {
             const e = tab[id];
             if (here.has(id)) continue;
             // Live in the other tab now, its sub was removed, or a quiet fill-in: forget it here.
-            if (!e || !e.item || live.has(id) || !subOk(e.item) || e.fill) { delete tab[id]; continue; }
-            if (!e.gone) e.gone = today;   // the first load without it
+            if (!e || !e.item || live.has(id) || !subOk(e.item) || e.fill) { if (e && e.gone) share(keptDoc(id), k, id, null); delete tab[id]; continue; }
+            if (!e.gone) { e.gone = today; e.t = Date.now(); share(keptDoc(id), k, id, keptEntry(e)); }   // the first load without it
             const readAt = Date.parse(cloudReadAt[id] || '');   // NaN (unknown) never prunes
             const readLongAgo = readLoaded && cloudReadPosts.has(id) && readAt < Date.now() - READ_GRACE_DAYS * 864e5;
-            if (e.gone < cutoff || readLongAgo) delete tab[id];
+            if (e.gone < cutoff || readLongAgo) { delete tab[id]; share(keptDoc(id), k, id, null); }
         }
         map[k] = tab;
     });
@@ -993,6 +1039,7 @@ let qlog = store.get('dr_qlog', {});            // id -> { s: sub, d: day shown,
 let quiet = store.get('dr_quiet', null);        // { day, levels: {sub: 1|2}, stats: {sub: {n, l}}, base, off: {sub: until} }
 if (!quiet || typeof quiet !== 'object' || !quiet.levels) quiet = { day: '', levels: {}, stats: {}, base: 0, off: {} };
 if (!quiet.off) quiet.off = {};
+if (!quiet.offAt) quiet.offAt = {};   // sub -> ms of his last Stop / back on (the newer one wins across devices)
 let showQuieted = false;
 let quietedOut = { monthly: [], yearly: [] };
 const dayDiff = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
@@ -1066,18 +1113,19 @@ function logShown() {
         const fs = firstSeen[id];
         const e = (kept[tab] || {})[id];
         qlog[id] = { s: sub, d: /^\d{4}-/.test(fs || '') ? fs : (e && e.gone) || today };
+        share('qlog', 'q', id, qlog[id]);
     }));
-    for (const id in qlog) if (!qlog[id] || !(qlog[id].d >= cutoff)) delete qlog[id];
+    for (const id in qlog) if (!qlog[id] || !(qlog[id].d >= cutoff)) { delete qlog[id]; share('qlog', 'q', id, null); }
     store.set('dr_qlog', qlog);
 }
 function noteEngaged(item) {   // opened or favorited
     const e = qlog[String(item.id)];
-    if (e && !e.e) { e.e = etDate(); store.set('dr_qlog', qlog); }
+    if (e && !e.e) { e.e = etDate(); store.set('dr_qlog', qlog); share('qlog', 'q', String(item.id), e); }
 }
 // Once a day (Eastern), when the synced read list is in: re-score every sub.
 function scoreQuiet(force = false) {
     const today = etDate();
-    if (!readServer || !rawData || snapshotOn || (!force && quiet.day === today)) return false;
+    if (!readServer || !shareReady || !rawData || snapshotOn || (!force && quiet.day === today)) return false;
     const perSec = {};
     for (const t of Object.values(cloudReadAt)) if (t) perSec[t.slice(0, 19)] = (perSec[t.slice(0, 19)] || 0) + 1;
     const stats = {};
@@ -1110,8 +1158,9 @@ function scoreQuiet(force = false) {
     }
     for (const sub in quiet.off) if (quiet.off[sub] < today) delete quiet.off[sub];
     const changed = JSON.stringify(levels) !== JSON.stringify(quiet.levels);
-    quiet = { day: today, levels, stats, base, off: quiet.off };
+    quiet = { day: today, levels, stats, base, off: quiet.off, offAt: quiet.offAt, t: Date.now() };
     store.set('dr_quiet', quiet);
+    share('quiet', 'score', null, quietScore());
     return changed;
 }
 function refreshQuiet(force = false) {
@@ -1120,14 +1169,96 @@ function refreshQuiet(force = false) {
     render();
 }
 function stopQuiet(sub) {
-    quiet.off[sub] = addDays(etDate(), QUIET_OFF_DAYS);
-    store.set('dr_quiet', quiet);
+    quiet.off[sub] = addDays(etDate(), QUIET_OFF_DAYS); quiet.offAt[sub] = Date.now();
+    store.set('dr_quiet', quiet); share('quiet', 'off', sub, { u: quiet.off[sub], t: quiet.offAt[sub] });
     applyQuiet(); trackFirstSeen(); trackKept(); logShown();
     render();
     toast(`${subName(sub)} is back to normal for ${QUIET_OFF_DAYS} days`, () => {
-        delete quiet.off[sub]; store.set('dr_quiet', quiet); applyQuiet(); trackKept(); render();
+        quiet.off[sub] = ''; quiet.offAt[sub] = Date.now(); store.set('dr_quiet', quiet); share('quiet', 'off', sub, { u: '', t: quiet.offAt[sub] });
+        applyQuiet(); trackKept(); render();
     });
 }
+// ============================================================================
+// SHARED LIST STATE (27 Dec 2026): what decides WHICH posts a tab shows is the same on every
+// device on a key: the kept posts ("Still unread from earlier lists") and the quiet learner (its
+// shown log, the day's levels, Stop). sync_groups/{key}/sync_state: kept0..kept7 (kept posts that
+// left the list, spread by id so no doc nears Firestore's 1 MiB), qlog, quiet. Merged entry by
+// entry, never as a whole, so two devices offline at once both keep their changes. localStorage
+// stays the instant/offline copy; changes go up together 2 s later (or when the page is left).
+// ============================================================================
+const KEPT_DOCS = 8;
+const keptDoc = (id) => 'kept' + [...id].reduce((h, c) => h + c.charCodeAt(0), 0) % KEPT_DOCS;
+let shareOut = {}, shareTimer = null, shareReady = false;   // doc -> field -> (key ->) value; null = delete
+function share(doc, field, key, value) {
+    const d = shareOut[doc] || (shareOut[doc] = {});
+    if (key === null) d[field] = value; else (d[field] = d[field] || {})[key] = value;
+    clearTimeout(shareTimer); shareTimer = setTimeout(flushShare, 2000);
+}
+function flushShare() {   // waits for the first merge: the key and the login are settled by then
+    const out = shareOut;
+    if (!shareReady || !Object.keys(out).length) return;
+    clearTimeout(shareTimer); shareOut = {};
+    const del = firebase.firestore.FieldValue.delete(), b = db.batch();
+    for (const doc in out) {
+        for (const f in out[doc]) { const v = out[doc][f]; if (v && typeof v === 'object') for (const k in v) if (v[k] === null) v[k] = del; }
+        b.set(col('sync_state').doc(doc), out[doc], { merge: true });
+    }
+    b.commit().catch(syncFailed);
+}
+const keptEntry = (e) => ({ item: e.item, gone: e.gone, t: e.t || 0 });
+function mergeShared(docs) {
+    const first = !shareReady, today = etDate();
+    // Kept posts: the union; the same post on two devices = the newer copy. One on this device's list stays as it is.
+    const map = store.get('dr_kept', null) || {}, cloudKept = { monthly: {}, yearly: {} };
+    for (const doc in docs) if (doc.startsWith('kept')) ['monthly', 'yearly'].forEach((tab) => Object.assign(cloudKept[tab], docs[doc][tab] || {}));
+    ['monthly', 'yearly'].forEach((tab) => {
+        if (!map[tab] || typeof map[tab] !== 'object') map[tab] = {};
+        for (const id in cloudKept[tab]) {
+            const c = cloudKept[tab][id], e = map[tab][id];
+            if (!c || !c.item || !c.gone || (e && (!e.gone || (e.t || 0) >= (c.t || 0)))) continue;
+            map[tab][id] = keptEntry(c);
+        }
+        if (first) for (const id in map[tab]) {
+            const e = map[tab][id], c = cloudKept[tab][id];
+            if (e && e.item && e.gone && !e.fill && !(c && (c.t || 0) >= (e.t || 0))) share(keptDoc(id), tab, id, keptEntry(e));
+        }
+    });
+    store.set('dr_kept', map); kept = map;
+    // Quiet log: first shown = the earlier day, engaged = the earlier day too.
+    const cq = (docs.qlog && docs.qlog.q) || {}, cutoff = addDays(today, -(QUIET_WINDOW + QUIET_MATURE + 5));
+    for (const id in cq) {
+        const c = cq[id], e = qlog[id];
+        if (!c || !c.s || !(c.d >= cutoff)) { share('qlog', 'q', id, null); continue; }
+        if (!e) { qlog[id] = { ...c }; continue; }
+        if (c.d < e.d) e.d = c.d;
+        if (c.e && (!e.e || c.e < e.e)) e.e = c.e;
+    }
+    if (first) for (const id in qlog) {
+        const c = cq[id], e = qlog[id];
+        if (e.d >= cutoff && (!c || c.d !== e.d || (c.e || '') !== (e.e || ''))) share('qlog', 'q', id, e);
+    }
+    store.set('dr_qlog', qlog);
+    // Quiet levels: the newest scoring wins (one device scores each day, the rest take it).
+    // Stop: per sub, the newer switch wins ('' = turned back on).
+    const cs = docs.quiet || {}, co = cs.off || {}, was = JSON.stringify([quiet.levels, quiet.off]);
+    let s = null;
+    try { s = cs.score ? JSON.parse(cs.score) : null; } catch {}
+    if (s && s.levels && (s.day > quiet.day || (s.day === quiet.day && (s.t || 0) > (quiet.t || 0))))
+        quiet = { ...quiet, day: s.day, levels: s.levels, stats: s.stats || {}, base: s.base || 0, t: s.t || 0 };
+    else if (first && quiet.day && !(s && s.day === quiet.day && (s.t || 0) === (quiet.t || 0))) share('quiet', 'score', null, quietScore());
+    for (const sub in co) { const c = co[sub]; if (c && typeof c.u === 'string' && (c.t || 0) > (quiet.offAt[sub] || 0)) { quiet.off[sub] = c.u; quiet.offAt[sub] = c.t; } }
+    if (first) for (const sub in quiet.off) if (!co[sub] || (quiet.offAt[sub] || 0) > (co[sub].t || 0)) share('quiet', 'off', sub, { u: quiet.off[sub], t: quiet.offAt[sub] || 0 });
+    store.set('dr_quiet', quiet);
+    shareReady = true;
+    if (rawData && !snapshotOn) {
+        if (JSON.stringify([quiet.levels, quiet.off]) !== was) { applyQuiet(); trackFirstSeen(); trackKept(); logShown(); }
+        else trackKept();   // what is stale here goes from the cloud too
+    }
+    if (first) refreshQuiet();   // scoring waited for the shared log
+    flushShare();
+    render();
+}
+const quietScore = () => JSON.stringify({ day: quiet.day, levels: quiet.levels, stats: quiet.stats, base: quiet.base, t: quiet.t || 0 });
 const quietedFor = (tab) => (quietedOut[tab] || []).filter((i) => !snoozed[String(i.id)] && (!activeSub(tab) || subKey(i) === activeSub(tab)));
 function quietWhyHTML(tab) {
     const subs = [...new Set(quietedFor(tab).map(subKey))];
@@ -2208,7 +2339,7 @@ function refreshIfStale(restoreScroll) {
     loadData(restoreScroll).finally(() => { refreshing = false; });
 }
 document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') { leftPage(); if (!viewCleared) scrollPos[currentTab] = window.scrollY; store.set('dr_scroll', scrollPos); return; }
+    if (document.visibilityState === 'hidden') { leftPage(); flushShare(); if (!viewCleared) scrollPos[currentTab] = window.scrollY; store.set('dr_scroll', scrollPos); return; }
     backOnPage();
     render();   // a snooze that came due while the app was in the background
     refreshIfStale(true);

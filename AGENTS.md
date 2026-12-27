@@ -528,8 +528,12 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
     `METHOD CHECK` line, and GitHub's side (stalest first, own stamps, the RSS check line, only
     a real top list saved, and that `python core/scrape_top.py` really runs `main()`).
 - **`python3 tests/e2e_signin.py [base_url]`**: the Google sign-in button with a FAKE Firebase
-  (nothing reaches the database): anonymous until he signs in, popup, reload signed in, one line.
-- **`python3 tests/e2e_site.py [base_url]`** — 215+ real-browser checks (the 25 Oct batch's are in `robustness()`, `one_line()`, `qol()`; ~200 s; then 11 = quiet subs + Skip, 27 = top comment, Later/snooze incl. a real Firestore round trip on a throwaway sync key, Podcast this + the paywalled paste box, last 23 = paywall flag (+ Backup chip) + From your Favorites, real Firestore round trips on another throwaway key): every tab shows
+  (nothing reaches the database): anonymous until he signs in, popup, reload signed in, one line;
+  the main key (`sync_config/main`): never read when anonymous, missing/invalid/same = nothing,
+  differs = old data copied (400-write batches, nothing overwritten or deleted), ONE reload, no loop
+  (also when the key can't be saved), Link hidden only when signed in. `SHOTS=<dir>/` = where its
+  390 px and 1440 px footer screenshots go.
+- **`python3 tests/e2e_site.py [base_url]`** — 230+ real-browser checks (last 9 = `shared()`: two browsers per throwaway ZZE2E key, kept posts + Stop changed on both while offline and both kept, a tick costs no shared write, quiet levels taken by a new device; the 25 Oct batch's are in `robustness()`, `one_line()`, `qol()`; ~200 s; then 11 = quiet subs + Skip, 27 = top comment, Later/snooze incl. a real Firestore round trip on a throwaway sync key, Podcast this + the paywalled paste box, last 23 = paywall flag (+ Backup chip) + From your Favorites, real Firestore round trips on another throwaway key): every tab shows
   all the API's posts with the right label, the GitHub tab (API's top 10 in GitHub's order,
   "top 10 of N", GitHub's star counts, read + Undo, keys 5/6, its 24 h stale notice), real upvotes on cards, opening ≠ reading, the
   "Done with X?" prompt, undo, keys, stale notices (News 36 h, Reddit 48 h), footer stamps,
@@ -622,6 +626,45 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   the footer shows "Sign in with Google" / "Signed in with Google" (`#btn-signin`, popup). The
   health-hub Now page's Paste article box writes here too (its own Google sign-in). Rollout order:
   client + Mac first, rules LAST; rollback = paste the previous rules back.
+- **One key per account + shared list state (27 Dec 2026, his "i don't have to worry about
+  syncing"):** signed in with Google (not anonymous), the page reads `sync_config/main` `{key}`
+  (written from the Mac, never by the page; never put the real key in this repo). A valid key
+  (`^[A-Z0-9]{6}$`) that differs from this browser's: copy this browser's `favorites`, `read_posts`,
+  `snoozed` into it (only ids the main key lacks, batches of 400, nothing deleted from the old key),
+  save it, drop `dr_prev_key`, reload ONCE (after the reload the keys match; a browser that can't
+  save the key doesn't reload). Missing, unreadable, invalid or anonymous = nothing, as before.
+  Signed in, "Link another device" (`#link-wrap`) is hidden; the key text stays.
+  What decides WHICH posts show is shared too: `sync_groups/{key}/sync_state/` `kept0`..`kept7`
+  (`{monthly|yearly: {id: {item, gone, t}}}`, only posts that LEFT the list, by id bucket so a doc
+  stays far under 1 MiB: ~1.4 KB a post), `qlog` (`{q: {id: {s, d, e}}}`), `quiet` (`score` = JSON
+  of the day's levels + `t`, `off: {sub: {u, t}}`, `u: ''` = turned back on). Merged entry by entry,
+  never as a whole: kept = union, the newer `t` wins; qlog = union, the earlier `d`/`e` wins; score =
+  the newest day/time wins (scoring waits for the first merge, so one device scores a day and the
+  others take it); Stop = per sub, the newer `t` wins. Only server snapshots are merged; the first
+  one uploads what this device has and the cloud lacks. Changes go up in one batch 2 s later (or on
+  leaving the page), and only after that first merge. Prunes delete the cloud entry too.
+  localStorage keys:
+
+  | Key | Kind | Why |
+  |---|---|---|
+  | `dailyReaderSyncKey` | the key itself | per browser; signed in = the account's main key |
+  | `dr_prev_key` | per device | one Undo after a typed switch |
+  | `dr_snoozed`, `dr_read_cache` | cached copy of synced data | `snoozed`, `read_posts` (per key) |
+  | `favorites`, `reddit_dash_read` | pre-Firebase leftovers | moved to the cloud, then removed |
+  | `dr_kept` | **shared** (`kept*`) | "Still unread from earlier lists" |
+  | `dr_qlog` | **shared** (`qlog`) | the quiet learner's shown/engaged log |
+  | `dr_quiet` | **shared** (`quiet`) | quiet levels + Stop |
+  | `dr_opened` | per device | "Opened" tag + "Done with X?" (engaged day goes in `qlog`) |
+  | `dr_first_seen` | per device | the "New" tag ("first seen on this device") |
+  | `dr_tab`, `dr_scroll`, `dr_sort_top`, `reddit_dash_show_read`, `dr_size`, `dr_theme` | per device | preferences |
+  | `dr_last` | per device | the last `/api/data` copy for instant open |
+
+  Cost: a cold load before = reads of every doc in `favorites` + `snoozed` + `podcast_requests` +
+  `read_posts`, 0 writes. After = the same + at most 10 (`sync_state`) + 1 (`sync_config/main`,
+  signed in only); writes 0 on an unchanged list, else one batch (`qlog` + the `kept*` docs a
+  leaving post lands in, + `quiet` once a day). A tick: 1 write before and after (checked:
+  `shared()` in `tests/e2e_site.py`). An open/favorite/Later of a post not yet engaged: +1 (`qlog`).
+  Each `sync_state` doc another device changes = 1 read on every open device.
 
 ---
 
@@ -780,7 +823,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   (`updated.reddit_oldest`, falling back to `updated.reddit`) is 48 h+ old ("Some Reddit lists
   last refreshed …", or "The Mac mini last refreshed …" when even the newest is); GitHub when `updated.github` is 24 h+ old (4
   missed runs). Footer: when AM Reads, News, Reddit and GitHub last landed (phones: one "Updated <newest> ⌄", tap for each; see the 25 Oct batch section). Sync write failures show a toast + "(offline)". Firebase layout:
-  `sync_groups/{key}/favorites` + `read_posts` + `snoozed` + `podcast_requests`.
+  `sync_groups/{key}/favorites` + `read_posts` + `snoozed` + `podcast_requests` + `sync_state` (kept + quiet, see §4), `sync_config/main` (the account's key).
   **Top comment** (10 Oct 2026): Reddit cards show `top_comment` under the blurb, ONE faint line
   (minimal pass, 17 Oct 2026: the owner found 2 lines too wordy), tap for all (`expanded` key `c:<id>`).
   **Card footer** (same pass): meta + Later/Podcast/Paywall share one `.foot` row as quiet text

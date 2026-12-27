@@ -502,9 +502,100 @@ async def qol(b):
                   abs(late["y"] - 1200) <= 2 and late["yStamped"], str(late))
         await ctx.close()
 
+async def shared(b):
+    """Kept posts and the quiet learner are the same on every device on a key (27 Dec 2026): real
+    Firestore, throwaway ZZE2E keys, two browsers per key (A/B: kept + Stop, C/D: quiet levels)."""
+    import random, string, math
+    rnd = lambda: "ZZE2E" + "".join(random.choices(string.ascii_uppercase + string.digits, k=3))
+    actx = await b.new_context()
+    api = await (await actx.request.get(BASE + "/api/data")).json()
+    await actx.close()
+    X, Y = str(api["monthly"][0]["id"]), str(api["monthly"][1]["id"])
+    drops, errs = {}, []
+    async def device(name, key, seed=""):
+        ctx = await b.new_context(service_workers="block", **PHONE)
+        await ctx.add_init_script(f"localStorage.setItem('dailyReaderSyncKey', '{key}');" + seed)
+        async def h(route):
+            r = await route.fetch(); d = await r.json()
+            d["monthly"] = [i for i in d["monthly"] if str(i["id"]) not in drops.get(name, ())]
+            await route.fulfill(response=r, json=d)
+        await ctx.route("**/api/data", h)
+        pg = await ctx.new_page()
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        return ctx, pg
+    async def load(pg, online=True):
+        await pg.goto(BASE, wait_until="load")
+        await pg.wait_for_function("allData && readLoaded && shareReady" if online else "allData && lastLoad", timeout=30000)
+        await pg.wait_for_timeout(500)
+    kept_of = lambda pg: pg.evaluate("carried('monthly').map((i) => String(i.id)).sort()")
+    offline = lambda u: "firestore.googleapis.com" in u
+    k1 = rnd()
+    (ca, A), (cb, B) = await device("A", k1), await device("B", k1)
+    drops.update(A={Y}, B={X})   # A never sees Y on its list, B never sees X
+    await load(A); await load(B)
+    subs = await A.evaluate("[...new Set(allData.monthly.map(subKey))].slice(0, 2)")
+    # Both offline at once, each changes something: A's list loses X, B's loses Y; each stops a different sub.
+    for c in (ca, cb): await c.route(offline, lambda r: r.abort())
+    drops.update(A={X, Y}, B={X, Y})
+    await load(A, False); await load(B, False)
+    await A.evaluate(f"stopQuiet({json.dumps(subs[0])})"); await B.evaluate(f"stopQuiet({json.dumps(subs[1])})")
+    check("Offline: each device keeps only its own change", await kept_of(A) == [X] and await kept_of(B) == [Y],
+          f"A {await kept_of(A)} B {await kept_of(B)}")
+    for c in (ca, cb): await c.unroute(offline)
+    await load(A); await load(B)
+    both = sorted([X, Y])
+    try: await A.wait_for_function(f"carried('monthly').length === 2 && quiet.off[{json.dumps(subs[1])}]", timeout=20000)
+    except Exception: pass
+    check("Back online: both kept posts on BOTH devices (nothing wiped)", await kept_of(A) == both and await kept_of(B) == both,
+          f"A {await kept_of(A)} B {await kept_of(B)}")
+    offs = "%s.map((s) => !!quiet.off[s])" % json.dumps(subs)
+    check("Back online: both Stop switches on BOTH devices", await A.evaluate(offs) == [True, True] and await B.evaluate(offs) == [True, True],
+          f"A {await A.evaluate(offs)} B {await B.evaluate(offs)}")
+    # A tick on B reaches A (already synced), and costs nothing extra in the shared state.
+    await B.evaluate("window.__shares = []; const s0 = share; share = (...a) => { __shares.push(a.slice(0, 3).join(' ') + ' @' + new Error().stack.split('\\n')[2].trim()); s0(...a); }; 0")   # (an expression ending in a function would be called by Playwright)
+    await B.evaluate(f"setRead([{json.dumps(X)}], true)"); await B.wait_for_timeout(2500)
+    check("A tick writes nothing to the shared state", await B.evaluate("__shares") == [], str(await B.evaluate("__shares")))
+    await A.wait_for_function(f"!carried('monthly').some((i) => String(i.id) === {json.dumps(X)})", timeout=20000)
+    check("Reading a kept post on one device clears it on the other", await kept_of(A) == [Y], str(await kept_of(A)))
+    # Undo of Stop on A reaches B (the newer switch wins, the older Stop does not come back).
+    await A.evaluate(f"quiet.off[{json.dumps(subs[0])}] = ''; quiet.offAt[{json.dumps(subs[0])}] = Date.now(); share('quiet', 'off', {json.dumps(subs[0])}, {{ u: '', t: quiet.offAt[{json.dumps(subs[0])}] }})")
+    try: await B.wait_for_function(f"quiet.off[{json.dumps(subs[0])}] === ''", timeout=20000)
+    except Exception: pass
+    await load(B)
+    check("Stop undone on one device stays undone on the other, after a reload too", await B.evaluate(f"quiet.off[{json.dumps(subs[0])}]") == "",
+          repr(await B.evaluate(f"quiet.off[{json.dumps(subs[0])}]")))
+    await A.evaluate(f"setRead([{json.dumps(X)}], false)"); await A.wait_for_timeout(1500)
+    # Quiet levels: C learned a sub sits unread; D (a new device, empty log) shows the same quieted list.
+    subs_m = {}
+    for i in api["monthly"]: subs_m.setdefault(i["source"].lower(), []).append(i)
+    big = max(subs_m, key=lambda k: len(subs_m[k]))
+    d6 = (datetime.now(timezone.utc).date() - timedelta(days=6)).isoformat()
+    qlog = {i["id"]: {"s": i["source"][2:].lower(), "d": d6, **({} if i["source"].lower() == big else {"e": d6})}
+            for tab in ("monthly", "yearly") for i in api[tab]}
+    k2 = rnd()
+    cc, C = await device("C", k2, f"if(!sessionStorage.qs){{localStorage.setItem('dr_qlog', {json.dumps(json.dumps(qlog))});sessionStorage.qs=1}}")
+    await load(C)
+    await C.wait_for_function(f"quiet.levels[{json.dumps(big[2:])}] === 2", timeout=20000)
+    await C.wait_for_timeout(3000)   # the 2 s write delay
+    cd, D = await device("D", k2)
+    await load(D)
+    try: await D.wait_for_function(f"quiet.levels[{json.dumps(big[2:])}] === 2", timeout=20000)
+    except Exception: pass
+    st = "JSON.stringify([quiet.day, quiet.levels, Object.keys(qlog).sort()])"
+    check("Quiet: a new device takes the same levels and shown log", await D.evaluate(st) == await C.evaluate(st), (await D.evaluate(st))[:120])
+    srcs = lambda pg: pg.eval_on_selector_all("#feed > .item .src .name", "els => els.map(e => e.textContent.toLowerCase())")
+    await D.click('[data-tab="monthly"]:visible'); await C.click('[data-tab="monthly"]:visible'); await D.wait_for_timeout(400)
+    want = max(1, math.ceil(len(subs_m[big]) * 0.25))
+    check("Quiet: both devices show the same quieted Monthly list", await srcs(D) == await srcs(C)
+          and sum(x.startswith(big) for x in await srcs(D)) == want, f"{sum(x.startswith(big) for x in await srcs(D))} vs {want}")
+    check("No JS errors (shared state)", not errs, "; ".join(errs)[:200])
+    for pg in (A, C):   # leave the throwaway keys empty
+        await pg.evaluate("col('sync_state').get().then((s) => Promise.all(s.docs.map((d) => d.ref.delete())))")
+    for c in (ca, cb, cc, cd): await c.close()
+
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(headless=True)
+        b = await p.chromium.launch(headless=True, args=["--disable-features=MacAppCodeSignClone"])
         # Every test browser gets a "ZZ…" sync key: the Mac's podcast puller ignores those, so a
         # request a test leaves behind can never land in the real podcast queue (10 Oct 2026).
         _new_context = b.new_context
@@ -1260,6 +1351,7 @@ async def main():
         await robustness(b)
         await one_line(b)
         await qol(b)
+        await shared(b)
         await b.close()
     print(f"\n{sum(results)}/{len(results)} passed")
     sys.exit(0 if all(results) else 1)

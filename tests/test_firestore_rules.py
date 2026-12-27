@@ -19,3 +19,12 @@ def test_owner_is_two_fixed_uids_not_any_login():
 def test_the_test_sandbox_is_only_zze2e_keys():
     assert re.search(r"match /sync_groups/\{key\}/\{rest=\*\*\} \{\s*allow read, write: if request\.auth != null "
                      r"&& key\.matches\('ZZE2E\[A-Z0-9\]\{1,8\}'\);", RULES)
+
+
+def test_the_page_uses_only_covered_paths():
+    """The page's top-level collections: sync_groups (owner + the ZZE2E sandbox, its sync_state too) and
+    sync_config, which only the owner can reach and the page only reads (27 Dec 2026, one key per account)."""
+    page = (Path(__file__).resolve().parent.parent / "templates" / "index.html").read_text()
+    assert set(re.findall(r"db\.collection\('(\w+)'\)", page)) == {"sync_groups", "sync_config"}
+    assert re.findall(r"sync_config'\)\.doc\('main'\)\.\w+", page) == ["sync_config').doc('main').get"]   # read, never written
+    assert "match /{path=**} {\n      allow read, write: if owner();" in RULES   # sync_config: owner only
