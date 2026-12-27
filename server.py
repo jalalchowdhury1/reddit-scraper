@@ -612,7 +612,7 @@ def status():
 # ---------- /api/freshness: what the SCREEN serves, contract v1 (2 Oct 2026) ----------
 # fleet-health judges it (probe "freshness"). Built from get_data(), the exact answer
 # the page renders, never from a writer's own "I ran" stamp. Ages in hours only.
-REDDIT_MAX_AGE_H = 52   # Mac every 12 h; dead Mac -> GitHub backup after 36 h, 6 lists / 3 h
+REDDIT_MAX_AGE_H = 52   # Mac every 12 h; no backup since RSS ended (17 Nov 2026): a dead Mac goes red here
 NEWS_MAX_AGE_H = 38     # 03:00 UTC + 09:00 retry; worst seen 32.5 h (25-26 Sep), + GHA lag
 GITHUB_MAX_AGE_H = 18   # every 6 h + morning kicks; worst seen 8.9 h
 # AM Reads (3 Oct 2026): graded against the SOURCE, not Ritholtz's calendar. The producer

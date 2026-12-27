@@ -27,7 +27,7 @@ lives in the browser and in Firebase.
 | Robot | When | Writes |
 |---|---|---|
 | **Mac mini** launchd `com.jalal.reddit-browser` → `mac/reddit-browser.sh` → `core/scrape_reddit_browser.py` | 07:35 + 19:35 local | `data/r_<sub>[_yearly]/posts.csv` with **real upvotes**, `data/reddit_browser.json` |
-| GitHub `.github/workflows/reddit_backup.yml` | every 3 h (`:17`) | Reddit **only for lists the Mac hasn't saved in 36 h** (RSS, 6 per run, stalest first), `data/reddit_github.json` |
+| GitHub `.github/workflows/reddit_backup.yml` | **retired 17 Nov 2026** (Reddit ended RSS; workflow disabled) | nothing. A dead Mac = the site keeps the last lists + a stale notice + fleet red |
 | GitHub `.github/workflows/daily_scrape.yml` | 03:00 UTC, retry 09:00 UTC | News, AM Reads, SatPost (no Reddit since 26 Sep 2026) |
 | GitHub `.github/workflows/am_reads.yml` | AWS One Clock 07:00 / 08:30 / 10:00 ET (+ Mac kick); GH backstop 15:30 UTC only (2 Oct) | AM Reads + SatPost again (Ritholtz posts ~6:30 AM ET) |
 | GitHub `.github/workflows/github_trending.yml` | every 6 h (`:41`, really fires 1-2×/day) + Mac kick 07:00 / 08:30 / 10:00 / 19:00 / 01:00 ET (`mac/morning-kick.sh`; no gap over 12 h, tab limit 18 h) | `data/github_trending/repos.csv` (github.com/trending, today) |
@@ -38,8 +38,7 @@ lives in the browser and in Firebase.
 Mac mini, 07:35 + 19:35 (real headless browser; Reddit blocks GitHub's IPs)
    └─ core/scrape_reddit_browser.py → data/r_<sub>[_yearly]/posts.csv + data/reddit_browser.json
    └─ git add -f … && commit && push           (its own clone, 3-try rebase loop)
-GitHub Actions, every 3 h (reddit_backup.yml)
-   └─ core/scrape_top.py --max-lists 6 → Reddit backup: lists the Mac missed for 36 h (RSS, no upvotes)
+GitHub Actions reddit_backup.yml: RETIRED 17 Nov 2026 (Reddit ended RSS; disabled, writes nothing)
 GitHub Actions, 03:00 UTC (+ 09:00 retry)
    └─ core/scrape_ritholtz.py   → data/ritholtz/articles.csv   (only today's list, no repeats)
    └─ core/scrape_googlenews.py → data/googlenews/articles.csv (append + dedup)
@@ -67,7 +66,7 @@ the **AM Reads** tab (`AM READS` / `WEEKEND READS` vs `SATPOST` in each item's m
 | Script | Runs on | Source | Output | Write mode |
 |---|---|---|---|---|
 | `core/scrape_reddit_browser.py` | **Mac mini** (launchd) | headless Chromium: top page → top.json → RSS | `data/r_<sub>/posts.csv`, `data/r_<sub>_yearly/posts.csv`, `data/reddit_browser.json` | **overwrite** per list, only when a method passed every check |
-| `core/scrape_top.py` | GitHub (every 3 h) | Reddit RSS → JSON | same Reddit files, `data/reddit_github.json` | **overwrite**, only lists the Mac left stale for 36 h |
+| `core/scrape_top.py` | nobody: retired 17 Nov 2026 (was GitHub, every 3 h) | Reddit RSS → JSON | same Reddit files, `data/reddit_github.json` | **overwrite**, only lists the Mac left stale for 36 h |
 | `core/scrape_ritholtz.py` | GitHub (daily + am_reads) | ritholtz.com AM Reads / Weekend Reads | `data/ritholtz/articles.csv` (+ `seen.json`) | **overwrite**, only when the post changed |
 | `core/scrape_googlenews.py` | GitHub (daily) | Google News RSS (Bangladesh) | `data/googlenews/articles.csv` | **append + dedup** on `(article_id, category)` |
 | `core/scrape_trung.py` | GitHub (daily + am_reads) | readtrung.com Substack RSS (SatPost) | `data/trung/articles.csv` | **overwrite** |
@@ -98,7 +97,7 @@ owner. Don't suggest it again.**
 | 2 | `json`: `top.json?raw_json=1` through the same browser (`via_json`) | Mac | real upvotes + text | a page layout change (no `shreddit-post`, no `score`) |
 | 3 | `rss`: `top/.rss` through the same browser (`via_rss`) | Mac | text, **no upvotes** (site shows the rank) | JSON gone too |
 | 4 | a fresh throwaway profile | Mac | retries 1-3 | a profile that won't open, or one Reddit blocks (4 page misses in a row) |
-| 5 | GitHub RSS (`reddit_backup.yml`) | GitHub | text, no upvotes | the Mac down, or its IP blocked, for 36 h+ |
+| 5 | GitHub RSS (`reddit_backup.yml`), OFF since 17 Nov 2026 | GitHub | text, no upvotes | the Mac down, or its IP blocked, for 36 h+ |
 
 **17 Nov 2026: Reddit ended RSS** (every `.rss` url 404s: this Mac, a fresh profile AND GitHub). Jalal OK'd dropping it: rungs 3 and 5 are OFF (`METHODS = ("page", "json")`; `reddit_backup.yml` disabled, its fleet row retired), so the ladder is page → json → fresh profile. `--probe` / `--method rss` still try rss, to see if it ever comes back. Top comments read each post's page (`top_comments.read_post_page`), not RSS. Never point anything at a `.rss` url again without a probe showing it answers.
 
@@ -245,7 +244,7 @@ tail -f ~/Library/Logs/reddit-browser.log
 can keep GitHub's RSS copy of a list under the Mac's fresh stamp. It lasts until the next Mac run
 (≤12 h), and RSS rows are honest (rank, no fake upvotes).
 
-### 2c. `core/scrape_top.py` — GitHub's Reddit backup (`reddit_backup.yml`, every 3 h)
+### 2c. `core/scrape_top.py` — GitHub's Reddit backup (`reddit_backup.yml`), RETIRED 17 Nov 2026 (workflow disabled; kept for reference)
 
 What reaches Reddit from GitHub's IPs (tested from a runner on 26 Sep 2026): **RSS only**, and
 only until rate-limited (first call 200, later ones 429). JSON is 403 (plain or via a browser),
@@ -497,7 +496,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
 ```
 
 ### Tests
-- **`.venv/bin/python -m pytest tests -q`** — 179 tests (2 skip), under a minute, no network (`tests/test_frames.py`: the pandas stand-in, §3; its 2 pandas-parity fuzz tests skip unless pandas 2.x is installed, e.g. the owner's pandas-3 venv; CI runs them; `tests/test_top_comments.py`: the comment picker, spoilers, hidden scores, cache/prune/backoff rules, the server attaching them):
+- **`.venv/bin/python -m pytest tests -q`** — 197 tests (2 skip), under a minute, no network (`tests/test_frames.py`: the pandas stand-in, §3; its 2 pandas-parity fuzz tests skip unless pandas 2.x is installed, e.g. the owner's pandas-3 venv; CI runs them; `tests/test_top_comments.py`: the comment picker, spoilers, hidden scores, cache/prune/backoff rules, the server attaching them):
   - `tests/test_am_reads.py`: AM Reads cleanup/dedup helpers.
   - `tests/test_feeds.py`: RSS parsing + honest scores, the News retry (503/404), the live API's
     honesty/no-repeats rules on the committed data, the Mac scraper's rows and CSV round trip,
@@ -567,7 +566,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   `"tracked_subs": 12`, then run `tests/e2e_site.py` against the live URL.
 
 ### CI: the scrape workflows
-- `reddit_backup.yml` (every 3 h at :17): §2c. Python 3.10, `concurrency: reddit-backup`,
+- `reddit_backup.yml`: **retired 17 Nov 2026** (Reddit ended RSS; workflow disabled); was every 3 h at :17, §2c. Python 3.10, `concurrency: reddit-backup`,
   timeout 20 min. Public repo, so the minutes are free.
 - `daily_scrape.yml`: Python 3.10, `pip install -r requirements-scraper.txt`, runs the three
   GitHub-side feed scrapers (Reddit moved to `reddit_backup.yml` on 26 Sep 2026, so News never
@@ -838,7 +837,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
 - `.github/workflows/deploy.yml` — the ONLY auto-deploy: code pushes → Vercel deploy hook (§4 Deploy).
 - `core/scrape_reddit_browser.py` — the real Reddit source (Mac mini).
 - `mac/reddit-browser.sh` + `mac/com.jalal.reddit-browser.plist` — its launchd job.
-- `core/scrape_top.py` — GitHub's Reddit backup (RSS → JSON, batched, every 3 h).
+- `core/scrape_top.py` — GitHub's Reddit backup (RSS → JSON), retired 17 Nov 2026 (workflow disabled).
 - `core/scrape_ritholtz.py`, `core/scrape_googlenews.py`, `core/scrape_trung.py` — the other feeds.
 - `core/scrape_github_trending.py` — the GitHub tab (§2f).
 - `vercel.json` — deploy config.
@@ -860,15 +859,15 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
 ## 8. Health checks and runbook
 
 **Who watches it:** fleet-health (`~/PycharmProjects/github-notion-sync/fleet_health.py`, runs on
-the Mac at 05:00 + 06:30) has five rows for this repo:
+the Mac at 05:00 + 06:30) has four live rows for this repo (the fifth retired 17 Nov 2026):
 
 | Row | Probe | Red when |
 |---|---|---|
 | `reddit-scraper (daily data)` | GitHub run of `daily_scrape.yml` | no run in 36 h, or no `DATA PUSHED` / guard line |
 | `reddit-browser (Mac 07:35/19:35 Reddit lists)` | last block of `~/Library/Logs/reddit-browser.log` | last `== … start` over 26 h old, or that block lacks `REDDIT PUSHED: N files` / `NO REDDIT CHANGES (scraper exit 0)` |
 | `reddit-browser (live site: every Reddit list fresh)` | live `/api/status` | the OLDEST `reddit_lists[].checked` is over 36 h old (the third missed run in a row). Fleet converts these UTC `…Z` stamps to local time since 2026-09-26; before that they read 4–5 h too young |
-| `reddit-browser (backup methods: page, json, rss all work)` | last block of the same log | the block lacks `METHOD CHECK: page ok · json (?:ok\|FAILED) · rss ok` (json retired 14 Oct, not graded; name kept so the row's history stays): the Mac is running on a backup, or a backup stopped working. The rows above stay green in both cases |
-| `reddit-backup (GitHub RSS every 3 h)` | GitHub run of `reddit_backup.yml` | no run in 8 h, or neither `GITHUB REDDIT CHECK: rss ok` nor `REDDIT BACKUP: refreshed <1+>` |
+| `reddit-browser (backup methods: page, json, rss all work)` | last block of the same log | the block lacks `METHOD CHECK: page ok · json (?:ok\|FAILED)` (json not graded since 14 Oct; rss no longer checked since 17 Nov; name kept: Watch keys on it): the Mac is running on a backup, or a backup stopped working. The rows above stay green in both cases |
+| `reddit-backup (GitHub RSS every 3 h)` | RETIRED 17 Nov 2026 with the workflow | (row removed from fleet-health) |
 
 **Is it healthy right now?** (3 commands)
 ```bash
@@ -887,20 +886,18 @@ launchctl print gui/$(id -u)/com.jalal.reddit-browser | grep -E 'state|last exit
   gets the Mac's IP rate-limited for a while (JSON 403, RSS 429), which looks like a block.
 - **`METHOD CHECK: page FAILING`** with lists saved `via json`: the page layout changed. The site
   still has real upvotes; fix `READ_POSTS_JS` / `via_page` (compare with `--probe`).
-  **`json FAILED`**: expected since 12 Oct (403 from this Mac), not graded. **`rss FAILED`**: that backup broke; the site is fine today, fix it before
-  the day it's needed. Every list `via rss` = both page and JSON are down: ranks, no upvotes.
+  **`json FAILED`**: expected since 12 Oct (403 from this Mac), not graded. rss is no longer checked (Reddit ended RSS, 17 Nov 2026).
 - **`the page failed 4 lists in a row` / `failed every method`**: Reddit is blocking this Mac
-  (after the fresh profile too). Wait for the next run; GitHub's RSS backup (another IP) takes
-  over lists that go 36 h stale. To look yourself add `--visible` to the probe. Never point it at
+  (after the fresh profile too). Wait for the next run. There is no backup since 17 Nov 2026 (RSS
+  ended): the site keeps the last lists, shows the stale notice after 48 h, and fleet goes red. To look yourself add `--visible` to the probe. Never point it at
   a personal Chrome profile.
 - **`profile won't open` / `fresh throwaway profile`** every run: the job's profile is damaged.
   `mv ~/.local/share/reddit-browser/profile ~/.local/share/reddit-browser/profile.bad`; the next
   run makes a new one (it only holds Reddit's cookie).
 - **`playwright INSTALL FAILED`**: `/opt/homebrew/bin/python3 -m pip install --break-system-packages playwright`
   by hand and read its error.
-- **`GITHUB REDDIT CHECK: rss FAILED`** (fleet row `reddit-backup`): GitHub's IPs lost RSS too.
-  The Mac is unaffected; if it recurs for days, GitHub has no way into Reddit left, and the
-  only cover for a dead Mac is the stale warning on the site.
+- **`GITHUB REDDIT CHECK`**: gone with `reddit_backup.yml` (retired 17 Nov 2026). The only cover
+  for a dead Mac is the stale warning on the site.
 - **`browser missing`**: handled automatically (it installs Chromium). If the install fails:
   `/opt/homebrew/bin/python3 -m playwright install chromium`.
 - **`ANOTHER RUN IS ACTIVE`** on every run: a lock from a crashed run is taken over after 40 min
@@ -908,7 +905,7 @@ launchctl print gui/$(id -u)/com.jalal.reddit-browser | grep -E 'state|last exit
 - **`PUSH FAILED after 3 tries`**: GitHub was down or rejected the push. The next run redoes the
   whole list from a fresh reset; nothing to clean up.
 - **Site shows "#3 this month" instead of upvotes on some cards**: those lists came from an RSS
-  rung: the Mac's (`/api/status` → `via: rss`) or GitHub's (the Mac hasn't saved them in 36 h;
+  rung, which no run uses since 17 Nov 2026: an old CSV still served (`/api/status` → `via`,
   `reddit_missing` and the oldest `saved` stamps say which). `checked` newer than `saved` = the
   Mac reaches the list but it is all videos, or short with no method proving it complete:
   nothing is broken.
