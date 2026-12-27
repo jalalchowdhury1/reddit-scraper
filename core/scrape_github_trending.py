@@ -105,11 +105,13 @@ def save(rows: list, path: str = OUTPUT_FILE) -> bool:
     order and is under REFRESH_H old: star counts alone then wait (27 Dec 2026: 264
     data commits in 30 days, 40 of them a changed list). False = file left alone."""
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
-    if os.path.exists(path):
+    try:  # an unreadable saved file is simply rewritten
         old = pd.read_csv(path)
         age_h = (pd.Timestamp(now) - pd.Timestamp(old["scraped_at"].max())).total_seconds() / 3600
         if list(old["repo"]) == [r["repo"] for r in rows] and age_h < REFRESH_H:
             return False
+    except Exception:
+        pass
     df = pd.DataFrame([{**r, "scraped_at": now} for r in rows], columns=COLUMNS)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     df.to_csv(path, index=False)

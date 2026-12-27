@@ -242,3 +242,13 @@ def test_mac_kicks_trending_with_no_gap_over_12h():
     mins = sorted(kicks)
     gaps = [b - a for a, b in zip(mins, mins[1:])] + [mins[0] + 1440 - mins[-1]]
     assert max(gaps) <= 12 * 60, f"Trending kick gap {max(gaps) / 60:.1f} h > 12 h: {mins}"
+
+
+def test_unreadable_saved_file_is_rewritten(tmp_path):
+    """A broken saved file must not stop the scrape for good (27 Dec 2026)."""
+    from core import scrape_github_trending as g
+    path = str(tmp_path / "t.csv")
+    open(path, "w").write("")
+    rows = [{c: "x" for c in g.COLUMNS if c != "scraped_at"}]
+    assert g.save(rows, path) is True
+    assert "x" in open(path).read()
