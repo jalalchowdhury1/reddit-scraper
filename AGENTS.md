@@ -533,7 +533,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   differs = old data copied (400-write batches, nothing overwritten or deleted), ONE reload, no loop
   (also when the key can't be saved), Link hidden only when signed in. `SHOTS=<dir>/` = where its
   390 px and 1440 px footer screenshots go.
-- **`python3 tests/e2e_site.py [base_url]`** — 230+ real-browser checks (`kept_pile()`: 25 kept posts fold to the 20 most upvoted + "Show 5 more", chips/search/eye/Mark 25 read reach the rest; last 9 = `shared()`: two browsers per throwaway ZZE2E key, kept posts + Stop changed on both while offline and both kept, a tick costs no shared write, quiet levels taken by a new device; the 25 Oct batch's are in `robustness()`, `one_line()`, `qol()`; ~200 s; then 11 = quiet subs + Skip, 27 = top comment, Later/snooze incl. a real Firestore round trip on a throwaway sync key, Podcast this + the paywalled paste box, last 23 = paywall flag (+ Backup chip) + From your Favorites, real Firestore round trips on another throwaway key): every tab shows
+- **`python3 tests/e2e_site.py [base_url]`** — 230+ real-browser checks (`zones()`: Dhaka + New York browsers on one key: Dhaka day, tick `day`, no re-score, no re-send, streak flying east and west; `kept_pile()`: 25 kept posts fold to the 20 most upvoted + "Show 5 more", chips/search/eye/Mark 25 read reach the rest; last 9 = `shared()`: two browsers per throwaway ZZE2E key, kept posts + Stop changed on both while offline and both kept, a tick costs no shared write, quiet levels taken by a new device; the 25 Oct batch's are in `robustness()`, `one_line()`, `qol()`; ~200 s; then 11 = quiet subs + Skip, 27 = top comment, Later/snooze incl. a real Firestore round trip on a throwaway sync key, Podcast this + the paywalled paste box, last 23 = paywall flag (+ Backup chip) + From your Favorites, real Firestore round trips on another throwaway key): every tab shows
   all the API's posts with the right label, the GitHub tab (API's top 10 in GitHub's order,
   "top 10 of N", GitHub's star counts, read + Undo, keys 5/6, its 24 h stale notice), real upvotes on cards, opening ≠ reading, the
   "Done with X?" prompt, undo, keys, stale notices (News 36 h, Reddit 48 h), footer stamps,
@@ -754,8 +754,16 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   new", "You're offline. Showing the last saved copy." (sw.js tags its cached `/api/data` with
   `X-Offline-Copy: 1`) or "Couldn't refresh". **Today line** under the date: "N cleared today ·
   K-day streak" / "Clear one to keep your K-day streak" (K >= 2), from the synced read ticks'
-  `readAt` per Eastern day (`countReadDays`, run per read-list change and in `setRead`, not per
-  render: thousands of ticks). **Order switch** atop Monthly/Yearly: "Mixed" (default, the
+  day (`countReadDays`, run per read-list change and in `setRead`, not per
+  render: thousands of ticks). **His day = the device's own clock** (27 Dec 2026, `myDate`; he flies
+  Istanbul, Dhaka, Bangkok, Singapore 5 Jan-7 Feb 2027): cleared today, streak, New, quiet score day,
+  kept `gone`, first-seen, Favorites resurfacing. `etDate` (Eastern) is only for dates the server
+  wrote (AM Reads, the "Earlier list" day). Each tick stores `day` = the day he lived it on the
+  ticking device (`readDay`; older ticks fall back to `readAt` on this device's clock), so flying
+  east or west never moves a tick to another day and a daily reader keeps the streak (`zones()`
+  checks both). Two zones on one key: the quiet score's later day wins (`scoreQuiet` skips while
+  `quiet.day >= today`), first-seen's earlier day wins, and a first merge never re-sends kept or
+  shown-log entries within 2 days of expiring (a device behind would put back what one ahead dropped). **Order switch** atop Monthly/Yearly: "Mixed" (default, the
   server's tier order) | "Most upvotes" (the SAME 50 re-sorted high to low by the parsed
   "23.3k" strings, `upvoteNum`; no upvotes = last; stable, so ties keep the mix order); one
   setting for both tabs, per device (`dr_sort_top`). It must never change WHICH posts are
@@ -766,7 +774,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   Per tab, this session only (`subFilter`, a reload shows All), and a sub that leaves the list
   switches itself off. When a filtered sub is all read, "All caught up" keeps the chips so
   there's a way back. **Cleared today list**: the "N cleared today" part of the today line is
-  a button → every item ticked read today (Eastern, any device) newest first, found via
+  a button → every item ticked read today (his day, any device) newest first, found via
   `findItem` (all 5 lists + kept + favorites; "+ N more that are no longer in any list" for the
   rest). Its tick = mark unread (Undo works). Closed by Done, Escape, any tab, or search;
   its scroll never overwrites the tab's saved scroll. Progress row ("50 of 50 left · top 50 of
@@ -803,7 +811,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   i.e. Mark all read), or *neutral* = left out (ticked read in those 3 days, never opened: the
   owner ticks mostly to get rid of posts, 9 Oct 2026). **Skip** = the thumbs-down on Reddit
   cards (key `x`): marks read like the tick, but the Firestore read doc gets `skip: true`
-  (`cloudSkip`), so it syncs and counts against the sub on every device. Once a day (Eastern, when
+  (`cloudSkip`), so it syncs and counts against the sub on every device. Once a day (his day, when
   the read list is in: `scoreQuiet`, so the list never reshuffles mid-read) each sub with 8+
   matured posts in the last 30 days gets a level: **2** if it lingers ≥95%, or ≥80% and 15+ pts
   over the all-subs rate; **1** if ≥85%, or ≥60% and 10+ pts over; a quieted sub stays at 1 until
@@ -866,7 +874,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   chip while the podcast paste box shows (it has its own Option 3 link). Client-side list
   only: the Mac's real paywall check runs after "Podcast this", not before. If the owner
   subscribes to a site, drop it from `PAYWALLED`.
-  **From your Favorites** (11 Oct 2026): once a day (Eastern) one favorite saved 7+ days ago
+  **From your Favorites** (11 Oct 2026): once a day (his day) one favorite saved 7+ days ago
   (`RESURFACE_MIN_DAYS`) sits at the top of every tab (not search / cleared list): "You saved
   this N days ago. Still good?" + Keep / Let go (+ the paywall chip). It's a `<section
   class="resurface" data-fav>`, NOT a feed card: no swipe, tick, j/k, counts or badge; the click

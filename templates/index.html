@@ -379,6 +379,7 @@ const store = {
 let cloudFavorites = [];
 let cloudReadPosts = new Set();
 let cloudReadAt = {};   // id -> ISO time it was marked read
+let cloudReadDay = {};   // id -> his day it was marked read, on the ticking device's clock (ticks from before 27 Dec 2026 have none)
 let cloudSkip = new Set();   // ids marked read with Skip ("didn't read, get rid of it")
 // Snooze (10 Oct 2026): sync_groups/{key}/snoozed/{item id} = { until, tab, item, at }.
 // The item's own copy is stored, so an AM Read snoozed till tomorrow comes back
@@ -460,9 +461,9 @@ function initSync() {
             if (readLoaded && !snap.docChanges().length && (readServer || !fromServer)) return;
             if (fromServer) readServer = true;
             cloudReadPosts = new Set();
-            cloudReadAt = {};
+            cloudReadAt = {}; cloudReadDay = {};
             cloudSkip = new Set();
-            snap.forEach((d) => { const v = d.data() || {}; cloudReadPosts.add(d.id); cloudReadAt[d.id] = v.readAt || ''; if (v.skip) cloudSkip.add(d.id); });
+            snap.forEach((d) => { const v = d.data() || {}; cloudReadPosts.add(d.id); cloudReadAt[d.id] = v.readAt || ''; if (v.day) cloudReadDay[d.id] = v.day; if (v.skip) cloudSkip.add(d.id); });
             countReadDays();
             readLoaded = true;
             cacheRead();
@@ -518,7 +519,7 @@ function copyKey(from, to) {
 
 // Instant open (25 Oct 2026): the read list as last seen, so the saved copy painted at
 // boot never shows read cards as unread. Used only until the live list arrives.
-function cacheRead() { store.set('dr_read_cache', { key: syncKey, at: cloudReadAt }); }
+function cacheRead() { store.set('dr_read_cache', { key: syncKey, at: cloudReadAt, day: cloudReadDay }); }
 
 // Say so when ticks can't reach the cloud, instead of letting them vanish on reload.
 let syncBroken = false;
@@ -541,7 +542,7 @@ function migrateLocalToCloud() {
     const localRead = store.get('reddit_dash_read', []);
     if (localRead.length) {
         const b = db.batch();
-        localRead.forEach((id) => b.set(col('read_posts').doc(String(id)), { readAt: new Date().toISOString() }));
+        localRead.forEach((id) => b.set(col('read_posts').doc(String(id)), { readAt: new Date().toISOString(), day: myDate() }));
         b.commit().then(() => { try { localStorage.removeItem('reddit_dash_read'); } catch {} });
     }
 }
@@ -554,13 +555,13 @@ function setRead(ids, value, skip = false) {
     const b = batch();
     ids.forEach((id) => {
         const ref = col('read_posts').doc(String(id));
-        const at = new Date().toISOString();
+        const at = new Date().toISOString(), day = myDate();
         if (value) {
-            cloudReadPosts.add(String(id)); cloudReadAt[String(id)] = at;
+            cloudReadPosts.add(String(id)); cloudReadAt[String(id)] = at; cloudReadDay[String(id)] = day;
             if (skip) cloudSkip.add(String(id)); else cloudSkip.delete(String(id));
-            b.set(ref, skip ? { readAt: at, skip: true } : { readAt: at });
+            b.set(ref, skip ? { readAt: at, day, skip: true } : { readAt: at, day });
         }
-        else { cloudReadPosts.delete(String(id)); cloudSkip.delete(String(id)); delete cloudReadAt[String(id)]; b.delete(ref); }
+        else { cloudReadPosts.delete(String(id)); cloudSkip.delete(String(id)); delete cloudReadAt[String(id)]; delete cloudReadDay[String(id)]; b.delete(ref); }
     });
     countReadDays();   // the "cleared today" line updates now, not when the cloud echoes back
     b.commit().catch(syncFailed);
@@ -761,13 +762,13 @@ const RESURFACE_GAP_DAYS = 60;
 let favLoaded = false;
 let savedAtFill = 'todo';   // todo | running | done | failed: favorites saved before 11 Oct have no savedAt
 const daysAgo = (iso) => Math.floor((Date.now() - Date.parse(iso)) / 864e5);
-const etShift = (days) => etDate(new Date(Date.now() + days * 864e5));
+const dayShift = (days) => myDate(new Date(Date.now() + days * 864e5));
 function resurfacePick() {
     if (!favLoaded || !cloudFavorites.length || savedAtFill === 'todo' || savedAtFill === 'running') return null;
-    const today = etDate();
+    const today = myDate();
     const todays = cloudFavorites.find((f) => f.resurfacedOn === today);
     if (todays) return todays.answeredOn === today ? null : todays;
-    const cutoff = etShift(-RESURFACE_GAP_DAYS);
+    const cutoff = dayShift(-RESURFACE_GAP_DAYS);
     const ok = cloudFavorites.filter((f) => (f.url || f.title)
         && (f.savedAt ? daysAgo(f.savedAt) >= RESURFACE_MIN_DAYS : savedAtFill === 'failed')
         && (!f.resurfacedOn || f.resurfacedOn <= cutoff));
@@ -800,7 +801,7 @@ function resurfaceAnswer(safeId, keep) {
     const ref = col('favorites').doc(safeId), prev = { ...f };
     buzz();
     if (keep) {
-        f.answeredOn = etDate();
+        f.answeredOn = myDate();
         ref.set({ answeredOn: f.answeredOn, keptAt: new Date().toISOString() }, { merge: true }).catch(syncFailed);
         render();
         toast('Kept. It comes round again in a couple of months', () => {
@@ -909,7 +910,7 @@ function trackFirstSeen() {
     const saved = store.get('dr_first_seen', null);
     const firstVisit = saved === null;   // nothing is "new" on a device's first visit
     if (firstVisit && !shareReady) seenFresh = true;   // the first shared merge decides, not this device
-    const map = saved || {}, live = new Set(), today = etDate();
+    const map = saved || {}, live = new Set(), today = myDate();
     ['monthly', 'yearly', 'github'].forEach((k) => (allData[k] || []).forEach((i) => {
         const id = String(i.id); live.add(id);
         if (!(id in map)) { map[id] = firstVisit ? 'old' : today; if (!seenFresh) share('seen', 'f', id, map[id]); }
@@ -918,7 +919,7 @@ function trackFirstSeen() {
     store.set('dr_first_seen', map);
     firstSeen = map;
 }
-const isNew = (item) => firstSeen[String(item.id)] === etDate();
+const isNew = (item) => firstSeen[String(item.id)] === myDate();
 
 // "Still unread from earlier lists" (26 Sep 2026: keep unread posts until read).
 // The tier mix reshuffles the Monthly/Yearly top 50 on every scrape (~8 and ~3
@@ -944,7 +945,7 @@ function subOk(item) {
 function trackKept() {
     const saved = store.get('dr_kept', null);
     const map = saved && typeof saved === 'object' ? saved : {};
-    const today = etDate(), cutoff = etDate(new Date(Date.now() - KEEP_DAYS * 864e5));
+    const today = myDate(), cutoff = myDate(new Date(Date.now() - KEEP_DAYS * 864e5));
     const live = liveIds();
     ['monthly', 'yearly'].forEach((k) => {
         const tab = map[k] && typeof map[k] === 'object' ? map[k] : {};
@@ -983,33 +984,29 @@ function carried(tab, withRead = showRead) {
 // ticks (their readAt), so it counts every device. A streak day = a day with at
 // least one item marked read (Mark all read counts). Counted once per read-list
 // change, not per render: the list can hold thousands of ticks.
-let readByDay = {};   // 'YYYY-MM-DD' (Eastern) -> items marked read that day
-const etDayOfHour = {};   // 'YYYY-MM-DDTHH' (UTC, as toISOString writes it) -> Eastern day; ET offsets are whole hours
-function etDayOf(t) {   // readAt ISO string -> Eastern 'YYYY-MM-DD', or null (unknown time)
-    if (typeof t !== 'string' || !t) return null;
-    const hour = t.slice(0, 13);
-    let d = etDayOfHour[hour];
-    if (d === undefined) {
-        const ms = Date.parse(t);
-        d = etDayOfHour[hour] = isNaN(ms) ? null : etDate(new Date(ms));
-    }
-    return d;
+// A tick's day is the day he lived on the device that ticked it (`day`), so flying east or west never
+// moves an old tick to another day; ticks from before 27 Dec 2026 fall back to this device's clock.
+let readByDay = {};   // 'YYYY-MM-DD' -> items marked read that day
+function readDay(id) {   // -> 'YYYY-MM-DD', or null (unknown time)
+    if (cloudReadDay[id]) return cloudReadDay[id];
+    const ms = Date.parse(cloudReadAt[id] || '');
+    return isNaN(ms) ? null : myDate(new Date(ms));
 }
 function countReadDays() {
     readByDay = {};
-    for (const t of Object.values(cloudReadAt)) {
-        const d = etDayOf(t);
+    for (const id in cloudReadAt) {
+        const d = readDay(id);
         if (d) readByDay[d] = (readByDay[d] || 0) + 1;
     }
 }
 function streakCount() {   // days in a row with a tick, counting today only once it has one
-    const today = etDate();
+    const today = myDate();
     let day = readByDay[today] ? today : prevDay(today), streak = 0;
     while (readByDay[day]) { streak++; day = prevDay(day); }
     return streak;
 }
 function streakHTML() {
-    const n = readByDay[etDate()] || 0, streak = streakCount();
+    const n = readByDay[myDate()] || 0, streak = streakCount();
     const parts = [];
     if (n) parts.push(`<button class="streak-link" id="btn-cleared" aria-label="Show the ${n} items cleared today">${n} cleared today <i class="ph ph-caret-right" aria-hidden="true"></i></button>`);
     // Phones: the 4 header icons leave ~180 px, so the short form ("🔥 14-day", "Keep your 14-day streak").
@@ -1050,7 +1047,7 @@ const dayDiff = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(
 const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 function quietLevel(sub) {
-    if (quiet.off[sub] && quiet.off[sub] >= etDate()) return 0;
+    if (quiet.off[sub] && quiet.off[sub] >= myDate()) return 0;
     return quiet.levels[sub] || 0;
 }
 // The bar = the sub's own top threads in this feed. Level 1 keeps the top half of
@@ -1110,7 +1107,7 @@ function applyQuiet() {
 }
 // Log what this device showed (after applyQuiet: a quieted post was never shown).
 function logShown() {
-    const today = etDate(), cutoff = addDays(today, -(QUIET_WINDOW + QUIET_MATURE + 5));
+    const today = myDate(), cutoff = addDays(today, -(QUIET_WINDOW + QUIET_MATURE + 5));
     ['monthly', 'yearly'].forEach((tab) => [...((allData && allData[tab]) || []), ...carried(tab, true)].forEach((i) => {
         const id = String(i.id), sub = subKey(i);
         if (!sub || qlog[id]) return;
@@ -1124,12 +1121,13 @@ function logShown() {
 }
 function noteEngaged(item) {   // opened or favorited
     const e = qlog[String(item.id)];
-    if (e && !e.e) { e.e = etDate(); store.set('dr_qlog', qlog); share('qlog', 'q', String(item.id), e); }
+    if (e && !e.e) { e.e = myDate(); store.set('dr_qlog', qlog); share('qlog', 'q', String(item.id), e); }
 }
-// Once a day (Eastern), when the synced read list is in: re-score every sub.
+// Once a day (his device's day), when the synced read list is in: re-score every sub. A device whose day is
+// behind (another time zone) takes the shared score for a later day as it is: >=, not ===.
 function scoreQuiet(force = false) {
-    const today = etDate();
-    if (!readServer || !shareReady || !rawData || snapshotOn || (!force && quiet.day === today)) return false;
+    const today = myDate();
+    if (!readServer || !shareReady || !rawData || snapshotOn || (!force && quiet.day >= today)) return false;
     const perSec = {};
     for (const t of Object.values(cloudReadAt)) if (t) perSec[t.slice(0, 19)] = (perSec[t.slice(0, 19)] || 0) + 1;
     const stats = {};
@@ -1140,7 +1138,7 @@ function scoreQuiet(force = false) {
         const age = dayDiff(e.d, today);
         if (age < QUIET_MATURE || age > QUIET_WINDOW + QUIET_MATURE) continue;
         const limit = addDays(e.d, QUIET_MATURE);
-        const t = cloudReadAt[id], rd = etDayOf(t);
+        const t = cloudReadAt[id], rd = readDay(id);
         const sweep = t && perSec[t.slice(0, 19)] >= 4;
         const skipped = cloudSkip.has(id), opened = e.e && e.e <= limit;
         if (!skipped && !opened && rd && rd <= limit && !sweep) continue;   // a plain tick: neutral
@@ -1173,7 +1171,7 @@ function refreshQuiet(force = false) {
     render();
 }
 function stopQuiet(sub) {
-    quiet.off[sub] = addDays(etDate(), QUIET_OFF_DAYS); quiet.offAt[sub] = Date.now();
+    quiet.off[sub] = addDays(myDate(), QUIET_OFF_DAYS); quiet.offAt[sub] = Date.now();
     store.set('dr_quiet', quiet); share('quiet', 'off', sub, { u: quiet.off[sub], t: quiet.offAt[sub] });
     applyQuiet(); trackFirstSeen(); trackKept(); logShown();
     render();
@@ -1215,9 +1213,12 @@ const keptEntry = (e) => ({ item: e.item, gone: e.gone, t: e.t || 0 });
 // his MacBook showed one more PersonalFinance post than his Mac mini).
 const newerKept = (a, b) => (a.t || 0) > (b.t || 0) || ((a.t || 0) === (b.t || 0) && upvoteNum(a.item) > upvoteNum(b.item));
 function mergeShared(docs) {
-    const first = !shareReady, today = etDate();
+    const first = !shareReady, today = myDate();
     // Kept posts: the union; the same post on two devices = the newer copy. One on this device's list stays as it is.
     const map = store.get('dr_kept', null) || {}, cloudKept = { monthly: {}, yearly: {} };
+    // Re-sends skip what is within 2 days of expiring: a device whose day is behind (another time zone,
+    // up to 2 days) would put back what a device ahead just dropped.
+    const keptEdge = addDays(myDate(new Date(Date.now() - KEEP_DAYS * 864e5)), 2);
     for (const doc in docs) if (doc.startsWith('kept')) ['monthly', 'yearly'].forEach((tab) => Object.assign(cloudKept[tab], docs[doc][tab] || {}));
     ['monthly', 'yearly'].forEach((tab) => {
         if (!map[tab] || typeof map[tab] !== 'object') map[tab] = {};
@@ -1228,7 +1229,7 @@ function mergeShared(docs) {
         }
         if (first) for (const id in map[tab]) {
             const e = map[tab][id], c = cloudKept[tab][id];
-            if (e && e.item && e.gone && !e.fill && !(c && c.item && !newerKept(e, c))) share(keptDoc(id), tab, id, keptEntry(e));
+            if (e && e.item && e.gone >= keptEdge && !e.fill && !(c && c.item && !newerKept(e, c))) share(keptDoc(id), tab, id, keptEntry(e));
         }
     });
     store.set('dr_kept', map); kept = map;
@@ -1243,7 +1244,7 @@ function mergeShared(docs) {
     }
     if (first) for (const id in qlog) {
         const c = cq[id], e = qlog[id];
-        if (e.d >= cutoff && (!c || c.d !== e.d || (c.e || '') !== (e.e || ''))) share('qlog', 'q', id, e);
+        if (e.d >= addDays(cutoff, 2) && (!c || c.d !== e.d || (c.e || '') !== (e.e || ''))) share('qlog', 'q', id, e);
     }
     store.set('dr_qlog', qlog);
     // "New": the earlier first-seen day wins ('old' = before any day). A brand-new device takes the
@@ -1301,7 +1302,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const safeUrl = (u) => /^https?:\/\//i.test(u || '') ? u : '#';
 const domainOf = (u) => { try { return new URL(u).hostname.replace(/^(www|m|amp)\./, ''); } catch { return ''; } };
 const ET_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });   // one formatter: building one per call is slow
-const etDate = (d = new Date()) => ET_DAY.format(d);
+const etDate = (d = new Date()) => ET_DAY.format(d);   // Eastern: only for dates the server wrote (AM Reads, scrape days)
+// His day (27 Dec 2026: he flies Istanbul, Dhaka, Bangkok, Singapore 5 Jan-7 Feb): this device's own clock.
+const myDate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const prevDay = (iso) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 const etWeekday = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' });
 
@@ -1587,7 +1590,7 @@ const expanded = new Set();   // ids whose blurb is tapped open
 function render() {
     renderTabs();
     const feed = document.getElementById('feed');
-    const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+    const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     document.getElementById('today').textContent = today;
     document.getElementById('streak').innerHTML = streakHTML();
     document.getElementById('btn-showread').classList.toggle('on', showRead);
@@ -1663,7 +1666,7 @@ function render() {
     } else if (total > 0 && shown.length === 0 && woke.length) {
         html = isReddit(currentTab) ? sortRowHTML() + subChipsHTML(currentTab) + quietHTML(quietList) : '';   // woken items are painted above; keep the way back to All
     } else if (total > 0 && shown.length === 0) {
-        const doneToday = readByDay[etDate()] || 0, sub = activeSub(currentTab);
+        const doneToday = readByDay[myDate()] || 0, sub = activeSub(currentTab);
         // Filtered to one sub: keep the chips so there's a way back to All (and no Next).
         const next = !sub && nextTab(), streak = streakCount();
         const head = !sub && !todayLeft() ? `Done for today${streak >= 2 ? ` · ${streak}-day streak` : ''}` : 'All caught up';
@@ -1785,11 +1788,11 @@ function paintFeed(html) {
     paintFocus(false);
 }
 
-// "Cleared today": every item marked read today (Eastern), newest first, on any
+// "Cleared today": every item marked read today (his day), newest first, on any
 // device. The tick on a card here marks it unread again. Any tab closes it.
 function renderCleared() {
-    const today = etDate();
-    const ids = Object.entries(cloudReadAt).filter(([, t]) => etDayOf(t) === today)
+    const today = myDate();
+    const ids = Object.entries(cloudReadAt).filter(([id]) => readDay(id) === today)
         .sort((a, b) => Date.parse(b[1]) - Date.parse(a[1])).map(([id]) => id);
     const tabOf = {};
     TABS.forEach((t) => {
@@ -2364,12 +2367,12 @@ async function loadData(restoreScroll = true) {
 // A desktop tab that just stays on screen never goes 'hidden' (15 Oct 2026: it
 // showed Wednesday's GitHub list on Thursday), so window focus and a 5-min
 // check while visible re-fetch too. Those keep the scroll where it is.
-let lastDay = etDate();
-function stale() { return Date.now() - lastLoad > 20 * 60e3 || etDate() !== lastDay; }
+let lastDay = myDate();
+function stale() { return Date.now() - lastLoad > 20 * 60e3 || myDate() !== lastDay; }
 let refreshing = false;   // focus + visibilitychange fire together: fetch once
 function refreshIfStale(restoreScroll) {
     if (refreshing || document.visibilityState !== 'visible' || !stale()) return;
-    refreshing = true; lastDay = etDate(); amShowOlder = false;
+    refreshing = true; lastDay = myDate(); amShowOlder = false;
     loadData(restoreScroll).finally(() => { refreshing = false; });
 }
 document.addEventListener('visibilitychange', () => {
@@ -2389,7 +2392,7 @@ function bootFromCopy() {
     if (!c || !c.data || !Array.isArray(c.data.monthly) || !Array.isArray(c.data.news)) return;
     const r = store.get('dr_read_cache', null);
     if (r && r.key === syncKey && r.at && typeof r.at === 'object') {
-        cloudReadAt = r.at; cloudReadPosts = new Set(Object.keys(r.at)); readCached = true; countReadDays();
+        cloudReadAt = r.at; cloudReadDay = r.day || {}; cloudReadPosts = new Set(Object.keys(r.at)); readCached = true; countReadDays();
     }
     firstSeen = store.get('dr_first_seen', {}) || {};
     kept = store.get('dr_kept', null) || kept;

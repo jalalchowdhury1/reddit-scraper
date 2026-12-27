@@ -505,6 +505,79 @@ async def qol(b):
                   abs(late["y"] - 1200) <= 2 and late["yStamped"], str(late))
         await ctx.close()
 
+async def zones(b):
+    """His day follows the device clock (27 Dec 2026: he flies Istanbul, Dhaka, Bangkok, Singapore 5 Jan-7 Feb).
+    Dhaka and New York browsers on one throwaway ZZE2E key, real Firestore."""
+    import random, string
+    key = "ZZE2E" + "".join(random.choices(string.ascii_uppercase + string.digits, k=3))
+    errs = []
+    async def device(tz, seed=""):
+        ctx = await b.new_context(service_workers="block", timezone_id=tz, **PHONE)
+        await ctx.add_init_script(f"localStorage.setItem('dailyReaderSyncKey', '{key}');" + seed)
+        pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+        await pg.goto(BASE, wait_until="load")
+        await pg.wait_for_function("allData && readLoaded && readServer && shareReady", timeout=30000)
+        await pg.wait_for_timeout(500)
+        return ctx, pg
+    cd, D = await device("Asia/Dhaka")
+    at = "new Date('2026-12-27T20:00:00Z')"   # 3 PM in New York, 2 AM next day in Dhaka
+    dz = await D.evaluate(f"[myDate({at}), etDate({at}), myDate(), document.querySelector('.date, h1') && document.querySelector('.date, h1').innerText]")
+    dhaka_today = str(datetime.now(ZoneInfo("Asia/Dhaka")).date())
+    check("Zones (Dhaka): his day is Dhaka's, server dates stay Eastern", dz[0] == "2026-12-28" and dz[1] == "2026-12-27" and dz[2] == dhaka_today, str(dz))
+    # A tick carries the day he lived it; New York reads that day back.
+    x = await D.evaluate("String(allData.monthly[0].id)")
+    await D.evaluate(f"setRead([{json.dumps(x)}], true)"); await D.wait_for_timeout(2500)
+    doc = await D.evaluate(f"col('read_posts').doc({json.dumps(x)}).get({{ source: 'server' }}).then((d) => d.data())")
+    check("Zones: a tick stores his Dhaka day", doc.get("day") == dhaka_today and bool(doc.get("readAt")), str(doc))
+    # The shared quiet score is for a later day than New York's today: New York takes it, never re-scores it.
+    ny_today = str(datetime.now(ZoneInfo("America/New_York")).date())
+    later = str((datetime.now(ZoneInfo("America/New_York")) + timedelta(days=1)).date())
+    await D.evaluate(f"""col('sync_state').doc('quiet').set({{ score: JSON.stringify({{ day: '{later}', levels: {{ zzsub: 2 }}, stats: {{}}, base: 0, t: 4242 }}) }}, {{ merge: true }})""")
+    await D.wait_for_timeout(1500)
+    # New York has two leftovers: a kept post and a shown-log entry within 2 days of expiring (a device ahead dropped them),
+    # and two fresh ones. Only the fresh ones go back up on its first merge.
+    item = await D.evaluate("allData.monthly[1]")
+    await cd.close()   # Dhaka off, so nothing it does hides what New York sends
+    edge, fresh = str((datetime.now(ZoneInfo("America/New_York")) - timedelta(days=30)).date()), ny_today
+    qedge = str((datetime.now(ZoneInfo("America/New_York")) - timedelta(days=38)).date())
+    kseed = {"monthly": {"zzedge": {"item": {**item, "id": "zzedge"}, "gone": edge, "t": 1}, "zzfresh": {"item": {**item, "id": "zzfresh"}, "gone": fresh, "t": 1}}, "yearly": {}}
+    qseed = {"zzqedge": {"s": "zzsub", "d": qedge}, "zzqfresh": {"s": "zzsub", "d": fresh}}
+    cn, N = await device("America/New_York", f"if(!sessionStorage.z){{localStorage.setItem('dr_kept', {json.dumps(json.dumps(kseed))});localStorage.setItem('dr_qlog', {json.dumps(json.dumps(qseed))});sessionStorage.z=1}}")
+    await N.wait_for_timeout(3000)
+    q = await N.evaluate("[quiet.day, quiet.t]")
+    cloud = await N.evaluate("""Promise.all(['quiet', 'qlog', 'kept0', 'kept1', 'kept2', 'kept3', 'kept4', 'kept5', 'kept6', 'kept7'].map((d) => col('sync_state').doc(d).get({ source: 'server' })))
+        .then((s) => s.map((d) => d.data() || {}))""")
+    sc = json.loads(cloud[0].get("score", "{}"))
+    check("Zones: New York (a day behind) takes Dhaka's later quiet score and never re-scores it",
+          q == [later, 4242] and sc.get("day") == later and sc.get("t") == 4242, f"{q} {sc.get('day')} {sc.get('t')}")
+    up_k = {i for d in cloud[2:] for i in (d.get("monthly") or {})}
+    up_q = set((cloud[1].get("q") or {}))
+    check("Zones: New York's first merge re-sends fresh leftovers, not ones within 2 days of expiring (no ping-pong with a device ahead)",
+          "zzfresh" in up_k and "zzedge" not in up_k and "zzqfresh" in up_q and "zzqedge" not in up_q, f"{sorted(up_k)} {sorted(up_q)}")
+    check("Zones (New York): Dhaka's tick keeps its Dhaka day", await N.evaluate(f"readDay({json.dumps(x)})") == dhaka_today)
+    # Streak across a trip. A daily reader ticks once every day he lives, at 8 AM local.
+    async def streak(pg, ticks, now):
+        return await pg.evaluate(f"""(() => {{ const saved = [cloudReadAt, cloudReadDay], T = {json.dumps(ticks)}, out = [];
+            for (const withDay of [true, false]) {{ cloudReadAt = {{}}; cloudReadDay = {{}};
+                T.forEach(([iso, day], n) => {{ cloudReadAt['zzs' + n] = iso; if (withDay) cloudReadDay['zzs' + n] = day; }});
+                countReadDays(); out.push(streakCount()); }}
+            [cloudReadAt, cloudReadDay] = saved; countReadDays(); return out; }})()""")
+    def lived(tz, days, hour):
+        return [[datetime(2027, m, d, hour, tzinfo=ZoneInfo(tz)).astimezone(ZoneInfo("UTC")).isoformat().replace("+00:00", ".000Z"), f"2027-{m:02d}-{d:02d}"] for m, d in days]
+    # West: Singapore 31 Jan-6 Feb (8 AM there = 7 PM the evening before in New York), flies home 6 Feb, reads 7 Feb in New York.
+    await N.clock.set_fixed_time(datetime(2027, 2, 7, 9, tzinfo=ZoneInfo("America/New_York")))
+    west = await streak(N, lived("Asia/Singapore", [(1, 31)] + [(2, d) for d in range(1, 7)], 8) + lived("America/New_York", [(2, 7)], 8), None)
+    check("Zones: flying west (Singapore home to New York) a daily reader keeps an 8-day streak (old ticks without a day would show 1)",
+          west == [8, 1], str(west))
+    # East: New York 1-4 Jan at 8 PM, Istanbul 5 Jan at 8 PM, Dhaka 6-7 Jan at 8 AM; the Dhaka phone on 7 Jan.
+    cd, D = await device("Asia/Dhaka")
+    await D.clock.set_fixed_time(datetime(2027, 1, 7, 9, tzinfo=ZoneInfo("Asia/Dhaka")))
+    east = await streak(D, lived("America/New_York", [(1, d) for d in range(1, 5)], 20) + lived("Europe/Istanbul", [(1, 5)], 20) + lived("Asia/Dhaka", [(1, 6), (1, 7)], 8), None)
+    check("Zones: flying east (New York to Istanbul to Dhaka) a daily reader keeps a 7-day streak (old ticks without a day would show 6)",
+          east == [7, 6], str(east))
+    check("Zones: no page errors", not errs, "; ".join(errs[:3]))
+    await cd.close(); await cn.close()
+
 async def kept_pile(b):
     """The kept pile (27 Dec 2026: 108 of his 133 unread were kept): past 20, the 20 with the most upvotes
     show in the list's order, the rest wait behind "Show N more" (this load only). Counts keep all of them.
@@ -1436,7 +1509,7 @@ async def main():
         await pg.wait_for_timeout(500)
         check("Favorites: Keep is saved (no card after a reload, nothing else picked today)", await pg.locator(card).count() == 0)
         # Next day: yesterday's pick waits its 60 days; the next oldest (10 days) comes up.
-        await pg.evaluate(f"col('favorites').doc({json.dumps(seed[0])}).update({{ resurfacedOn: etShift(-1), answeredOn: etShift(-1) }})")
+        await pg.evaluate(f"col('favorites').doc({json.dumps(seed[0])}).update({{ resurfacedOn: dayShift(-1), answeredOn: dayShift(-1) }})")
         await pg.wait_for_selector(card, timeout=10000)
         txt = await pg.inner_text(card)
         check("Favorites: next day brings the next one (too-new ones never)", "10 days ago" in txt and "Resurface test b" in txt, txt[:80])
@@ -1459,6 +1532,7 @@ async def main():
         await one_line(b)
         await qol(b)
         await kept_pile(b)
+        await zones(b)
         await shared(b)
         await b.close()
     print(f"\n{sum(results)}/{len(results)} passed")
