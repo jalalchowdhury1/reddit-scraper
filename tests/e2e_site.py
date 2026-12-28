@@ -572,14 +572,21 @@ async def read_less(b):
     c4, P4 = await device(cache)
     again = await counted(P4)
     check(f"Read less: after that full read the copy is current again ({again[0]} docs next open)", again[0] <= 5 and await state(P4) == ref, str(again))
+    # A page left open: the stale refresh runs the same count check, so an old Undo elsewhere reaches it without a reload.
+    await S.evaluate("setRead(['zzr151'], false)"); await S.wait_for_timeout(2000)
+    ref = await state(S)
+    had = await P4.evaluate("cloudReadPosts.has('zzr151')")
+    await P4.evaluate("recountRead()"); await P4.wait_for_timeout(5000)
+    check("Read less: a page left open drops an old tick undone elsewhere at its next stale refresh",
+          had and await state(P4) == ref and await P4.evaluate("!cloudReadPosts.has('zzr151') && String(refreshIfStale).includes('recountRead()')"), f"{had}")
     await c4.close()
     # 5. The count call fails, or the copy is for another key: the whole list, as before.
     c5, P5 = await device(cache, no_count=True)
     nc = await counted(P5)
-    check(f"Read less: count fails -> the whole list ({nc[0]} docs), nothing lost", nc[0] >= 299 and await state(P5) == ref, str(nc))
+    check(f"Read less: count fails -> the whole list ({nc[0]} docs), nothing lost", nc[0] >= 298 and await state(P5) == ref, str(nc))
     await c5.close()
     c6, P6 = await device({**cache, "key": "ZZE2EOTH"})
-    check("Read less: a copy for another key is not used", (await counted(P6))[0] >= 299 and await state(P6) == ref)
+    check("Read less: a copy for another key is not used", (await counted(P6))[0] >= 298 and await state(P6) == ref)
     await c6.close()
     check("Read less: no page errors", not errs, "; ".join(errs[:3]))
     await cs.close()
@@ -703,6 +710,15 @@ async def opened_shared(b):
     if os.environ.get("SHOTS"):
         await C.evaluate(f"toast('Done with “' + findItem({json.dumps(Z)}).title.slice(0, 46) + '…”?', () => {{}}, 'Mark read', 9000)")
         await C.screenshot(path=f"{os.environ['SHOTS']}/opened-prompt-1440.png")
+    # A hidden tab (the Mac in the background) holds the question until he is back on it.
+    await B.evaluate("Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true })")
+    await A.evaluate(f"noteOpened(findItem({json.dumps(V)}))"); await A.wait_for_timeout(5000)
+    held = await prompt(B)
+    await B.evaluate("delete document.visibilityState; document.dispatchEvent(new Event('visibilitychange'))"); await B.wait_for_timeout(500)
+    v_title = await B.evaluate(f"findItem({json.dumps(V)}).title")
+    msg = await prompt(B)
+    check("Opened: a hidden tab holds the question and asks when he is back on it", held == "" and v_title[:20] in msg, f"{held!r} / {msg}")
+    await B.evaluate("hideToast()")
     # Live, both ways: each of the three devices ends with the same map.
     await A.wait_for_timeout(2000)
     maps = [await pg.evaluate("JSON.stringify(Object.keys(opened).sort().map((k) => [k, opened[k]]))") for pg in (A, B, C)]
@@ -780,6 +796,17 @@ async def zones(b):
     east = await streak(D, lived("America/New_York", [(1, d) for d in range(1, 5)], 20) + lived("Europe/Istanbul", [(1, 5)], 20) + lived("Asia/Dhaka", [(1, 6), (1, 7)], 8), None)
     check("Zones: flying east (New York to Istanbul to Dhaka) a daily reader keeps a 7-day streak (old ticks without a day would show 6)",
           east == [7, 6], str(east))
+    # Ticks from before this shipped have no day. All were made at home, so they stay Eastern on the Dhaka phone:
+    # 1 Jan 8 AM, 2 Jan 9 PM, 3 Jan 8 AM in New York (on the Dhaka clock 2 Jan would be empty and the streak cut to 5).
+    home = lived("America/New_York", [(1, 1)], 8) + lived("America/New_York", [(1, 2)], 21) + lived("America/New_York", [(1, 3)], 8)
+    trip = lived("America/New_York", [(1, 4)], 20) + lived("Europe/Istanbul", [(1, 5)], 20) + lived("Asia/Dhaka", [(1, 6), (1, 7)], 8)
+    mixed = await D.evaluate(f"""(() => {{ const saved = [cloudReadAt, cloudReadDay]; cloudReadAt = {{}}; cloudReadDay = {{}};
+        {json.dumps(home)}.forEach(([iso], n) => {{ cloudReadAt['zzh' + n] = iso; }});
+        {json.dumps(trip)}.forEach(([iso, day], n) => {{ cloudReadAt['zzt' + n] = iso; cloudReadDay['zzt' + n] = day; }});
+        countReadDays(); const out = [streakCount(), ['zzh0', 'zzh1', 'zzh2'].map(readDay)];
+        [cloudReadAt, cloudReadDay] = saved; countReadDays(); return out; }})()""")
+    check("Zones (Dhaka): ticks made at home before this shipped keep their Eastern days, so the streak stays 7 (on the Dhaka clock: 5)",
+          mixed == [7, ["2027-01-01", "2027-01-02", "2027-01-03"]], str(mixed))
     check("Zones: no page errors", not errs, "; ".join(errs[:3]))
     await cd.close(); await cn.close()
 

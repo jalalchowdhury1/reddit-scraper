@@ -778,7 +778,7 @@ python3 core/scrape_reddit_browser.py --only LifeProTips --visible   # needs Pla
   Istanbul, Dhaka, Bangkok, Singapore 5 Jan-7 Feb 2027): cleared today, streak, New, quiet score day,
   kept `gone`, first-seen, Favorites resurfacing. `etDate` (Eastern) is only for dates the server
   wrote (AM Reads, the "Earlier list" day). Each tick stores `day` = the day he lived it on the
-  ticking device (`readDay`; older ticks fall back to `readAt` on this device's clock), so flying
+  ticking device (`readDay`; older ticks have none and are Eastern on every device: all were made at home), so flying
   east or west never moves a tick to another day and a daily reader keeps the streak (`zones()`
   checks both). Two zones on one key: the quiet score's later day wins (`scoreQuiet` skips while
   `quiet.day >= today`), first-seen's earlier day wins, and a first merge never re-sends kept or
