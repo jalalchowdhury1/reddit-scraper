@@ -455,27 +455,8 @@ function initSync() {
             syncOk();
             render();
         }, syncFailed);
-        // The first snapshot can be Firestore's on-device copy (persistence): it paints ticks,
-        // but quiet scoring waits for the server's (metadata changes on, so that one arrives
-        // even when nothing changed; a write's ack alone is skipped).
-        col('read_posts').onSnapshot({ includeMetadataChanges: true }, (snap) => {
-            const fromServer = !snap.metadata.fromCache;
-            if (fromServer) markSynced();
-            if (readLoaded && !snap.docChanges().length && (readServer || !fromServer)) return;
-            if (fromServer) readServer = true;
-            cloudReadPosts = new Set();
-            cloudReadAt = {}; cloudReadDay = {};
-            cloudSkip = new Set();
-            snap.forEach((d) => { const v = d.data() || {}; cloudReadPosts.add(d.id); cloudReadAt[d.id] = v.readAt || ''; if (v.day) cloudReadDay[d.id] = v.day; if (v.skip) cloudSkip.add(d.id); });
-            countReadDays();
-            readLoaded = true;
-            cacheRead();
-            syncOk();
-            render();
-            askOpenedElsewhere();
-            refreshQuiet();   // once a day: needs the read list
-            pruneSnoozed();
-        }, syncFailed);
+        const c = store.get('dr_read_cache', null);
+        if (c && c.key === syncKey && c.at && typeof c.at === 'object' && c.synced > 0) listenNewRead(c); else listenAllRead();
         // Shared list state: only the server's copy is merged (Firestore's on-device copy holds
         // nothing localStorage doesn't). The first one: this device's entries the cloud lacks go up.
         col('sync_state').onSnapshot({ includeMetadataChanges: true }, (snap) => {
@@ -524,7 +505,96 @@ function copyKey(from, to) {
 
 // Instant open (25 Oct 2026): the read list as last seen, so the saved copy painted at
 // boot never shows read cards as unread. Used only until the live list arrives.
-function cacheRead() { store.set('dr_read_cache', { key: syncKey, at: cloudReadAt, day: cloudReadDay }); }
+function cacheRead() { store.set('dr_read_cache', { key: syncKey, at: cloudReadAt, day: cloudReadDay, skip: [...cloudSkip], synced: readSyncedAt }); }
+// Read ticks: never deleted, so the list only grows (2,541 on his key, 27 Dec 2026), and a cold listener
+// re-reads every one of them on each open. With a cached copy from an earlier visit (dr_read_cache,
+// `synced` = when the server last confirmed it) only ticks from 10 min before that are listened to;
+// then the server's count (REST, ~1 read) must equal the copy's, else ONE full read replaces it
+// (an Undo on another device of an older tick). No copy, another key, or the count fails: the
+// whole list, as before.
+let readUnsub = () => {}, readSyncedAt = 0;
+function applyRead(id, v) {
+    cloudReadPosts.add(id); cloudReadAt[id] = v.readAt || '';
+    if (v.day) cloudReadDay[id] = v.day; else delete cloudReadDay[id];
+    if (v.skip) cloudSkip.add(id); else cloudSkip.delete(id);
+}
+function dropRead(id) { cloudReadPosts.delete(id); delete cloudReadAt[id]; delete cloudReadDay[id]; cloudSkip.delete(id); }
+function clearRead() { cloudReadPosts = new Set(); cloudReadAt = {}; cloudReadDay = {}; cloudSkip = new Set(); }
+function readChanged() {
+    countReadDays();
+    readLoaded = true;
+    cacheRead();
+    syncOk();
+    render();
+    askOpenedElsewhere();
+    refreshQuiet();   // once a day: needs the read list
+    pruneSnoozed();
+}
+// The first snapshot can be Firestore's on-device copy (persistence): it paints ticks,
+// but quiet scoring waits for the server's (metadata changes on, so that one arrives
+// even when nothing changed; a write's ack alone is skipped).
+function listenAllRead() {
+    readUnsub();
+    readUnsub = col('read_posts').onSnapshot({ includeMetadataChanges: true }, (snap) => {
+        const fromServer = !snap.metadata.fromCache;
+        if (fromServer) markSynced();
+        if (readLoaded && !snap.docChanges().length && (readServer || !fromServer)) return;
+        if (fromServer) { readServer = true; readSyncedAt = Date.now(); }
+        clearRead();
+        snap.forEach((d) => applyRead(d.id, d.data() || {}));
+        readChanged();
+    }, syncFailed);
+}
+function listenNewRead(c) {
+    const since = new Date(c.synced - 10 * 60e3).toISOString();
+    if (!readCached) { cloudReadAt = c.at; cloudReadDay = c.day || {}; cloudReadPosts = new Set(Object.keys(c.at)); }
+    cloudSkip = new Set(Array.isArray(c.skip) ? c.skip : []);
+    readSyncedAt = c.synced;
+    readChanged();   // the copy paints at once (offline too); quiet scoring still waits for the server
+    let first = true;
+    readUnsub = col('read_posts').where('readAt', '>=', since).onSnapshot({ includeMetadataChanges: true }, (snap) => {
+        const fromServer = !snap.metadata.fromCache;
+        if (fromServer) markSynced();
+        if (fromServer && first) {   // the server's whole window: a copied tick in it that is gone was undone
+            first = false;
+            const live = new Set();
+            snap.forEach((d) => { live.add(d.id); applyRead(d.id, d.data() || {}); });
+            for (const id in cloudReadAt) if (cloudReadAt[id] >= since && !live.has(id)) dropRead(id);
+            readChanged();
+            countRead().then((n) => {
+                if (n !== Object.keys(cloudReadAt).length) return fullReadOnce();
+                readServer = true; readSyncedAt = Date.now(); readChanged();
+            }).catch(listenAllRead);
+            return;
+        }
+        const ch = snap.docChanges();
+        if (!ch.length) return;
+        ch.forEach((x) => {
+            if (x.type !== 'removed') return applyRead(x.doc.id, x.doc.data() || {});
+            // Left the window: undone (gone) or, with a clock 10+ min behind, re-ticked earlier. Ask the server
+            // which, so a read post never shows unread (this device's own Undo already dropped it).
+            if (cloudReadPosts.has(x.doc.id)) x.doc.ref.get({ source: 'server' }).then((d) => { if (d.exists) applyRead(d.id, d.data() || {}); else dropRead(d.id); readChanged(); }, () => {});
+        });
+        if (fromServer && readServer) readSyncedAt = Date.now();
+        readChanged();
+    }, listenAllRead);
+}
+function fullReadOnce() {
+    return col('read_posts').get({ source: 'server' }).then((snap) => {
+        clearRead();
+        snap.forEach((d) => applyRead(d.id, d.data() || {}));
+        readServer = true; readSyncedAt = Date.now(); readChanged();
+    });
+}
+async function countRead() {   // the server's number of ticks: one aggregation (~1 read per 1,000)
+    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/sync_groups/${syncKey}:runAggregationQuery`, {
+        method: 'POST', headers: { Authorization: `Bearer ${await auth.currentUser.getIdToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: 'read_posts' }] }, aggregations: [{ alias: 'n', count: {} }] } }),
+    });
+    const n = Number(((((await r.json())[0] || {}).result || {}).aggregateFields || {}).n?.integerValue);
+    if (!r.ok || !Number.isInteger(n)) throw new Error('count ' + r.status);
+    return n;
+}
 
 // Say so when ticks can't reach the cloud, instead of letting them vanish on reload.
 let syncBroken = false;
@@ -2458,7 +2528,7 @@ function bootFromCopy() {
     if (!c || !c.data || !Array.isArray(c.data.monthly) || !Array.isArray(c.data.news)) return;
     const r = store.get('dr_read_cache', null);
     if (r && r.key === syncKey && r.at && typeof r.at === 'object') {
-        cloudReadAt = r.at; cloudReadDay = r.day || {}; cloudReadPosts = new Set(Object.keys(r.at)); readCached = true; countReadDays();
+        cloudReadAt = r.at; cloudReadDay = r.day || {}; cloudReadPosts = new Set(Object.keys(r.at)); cloudSkip = new Set(Array.isArray(r.skip) ? r.skip : []); readCached = true; countReadDays();
     }
     firstSeen = store.get('dr_first_seen', {}) || {};
     kept = store.get('dr_kept', null) || kept;

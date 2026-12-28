@@ -24,7 +24,7 @@ const docSnap = (p, d = db()) => ({ id: p.split('/').pop(), exists: p in d, data
 const colSnap = (p) => { const d = db(); const ds = Object.keys(d).filter((k) => k.startsWith(p + '/') && !k.slice(p.length + 1).includes('/')).map((k) => docSnap(k, d));
   return { forEach: (f) => ds.forEach(f), docChanges: () => [], metadata: { fromCache: false } }; };
 const write = (p, v, o) => { const d = db(); d[p] = o && o.merge ? Object.assign(d[p] || {}, v) : v; save(d); };
-const ref = (p) => ({ path: p, collection: (n) => ref(p ? p + '/' + n : n), doc: (n) => ref(p + '/' + n),
+const ref = (p) => ({ path: p, collection: (n) => ref(p ? p + '/' + n : n), doc: (n) => ref(p + '/' + n), where: () => ref(p),
   onSnapshot: (...a) => { a.find((x) => typeof x === 'function')(isCol(p) ? colSnap(p) : docSnap(p)); return () => {}; },
   get: async () => { calls.push('get:' + p); return isCol(p) ? colSnap(p) : docSnap(p); },
   set: async (v, o) => write(p, v, o), update: async (v) => write(p, v, { merge: true }), delete: async () => { const d = db(); delete d[p]; save(d); } });

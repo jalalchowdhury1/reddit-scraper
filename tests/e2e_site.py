@@ -505,6 +505,85 @@ async def qol(b):
                   abs(late["y"] - 1200) <= 2 and late["yStamped"], str(late))
         await ctx.close()
 
+async def read_less(b):
+    """Read less on every open (27 Dec 2026): with a cached read list (dr_read_cache, `synced`), a cold open listens only
+    to ticks from 10 min before that, checks the server's count (REST aggregation), and does ONE full read when it differs.
+    Docs delivered are COUNTED in the page (every read_posts docChange and get), not estimated. Real Firestore, ZZE2E key."""
+    import random, string
+    key = "ZZE2E" + "".join(random.choices(string.ascii_uppercase + string.digits, k=3))
+    errs = []
+    COUNT = """;(() => { const n = window.__reads = { docs: 0, aggs: 0 }, mine = (s) => s.docChanges().filter((c) => c.doc.ref.path.includes('/read_posts/')).length;
+        const Q = firebase.firestore.Query.prototype, D = firebase.firestore.DocumentReference.prototype;
+        const on = Q.onSnapshot; Q.onSnapshot = function (...a) { const i = a.findIndex((x) => typeof x === 'function'), f = a[i]; a[i] = (s) => { n.docs += mine(s); return f(s); }; return on.apply(this, a); };
+        const get = Q.get; Q.get = function (...a) { return get.apply(this, a).then((s) => { n.docs += mine(s); return s; }); };
+        const dget = D.get; D.get = function (...a) { return dget.apply(this, a).then((s) => { if (s.ref.path.includes('/read_posts/')) n.docs += 1; return s; }); };
+        const f = window.fetch; window.fetch = function (u, ...a) { if (String(u).includes(':runAggregationQuery')) n.aggs += 1; return f.call(this, u, ...a); }; })();"""
+    async def device(cache=None, key_=None, no_count=False, **vp):
+        ctx = await b.new_context(service_workers="block", **(vp or PHONE))
+        async def patch(route):
+            r = await route.fetch(); await route.fulfill(response=r, body=(await r.text()) + COUNT)
+        await ctx.route("**/firebase-firestore-compat.js", patch)
+        if no_count: await ctx.route("**/*:runAggregationQuery", lambda r: r.abort())
+        seed = f"localStorage.setItem('dailyReaderSyncKey', '{key_ or key}');"
+        if cache: seed += f"if(!sessionStorage.rc){{localStorage.setItem('dr_read_cache', {json.dumps(json.dumps(cache))});sessionStorage.rc=1}}"
+        await ctx.add_init_script(seed)
+        pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
+        await pg.goto(BASE, wait_until="load")
+        await pg.wait_for_function("allData && readServer && shareReady", timeout=60000)
+        await pg.wait_for_timeout(2500)
+        return ctx, pg
+    state = lambda pg: pg.evaluate("[cloudReadPosts.size, JSON.stringify(readByDay), streakHTML(), [...cloudSkip].sort().join()]")
+    counted = lambda pg: pg.evaluate("[__reads.docs, __reads.aggs]")
+    cs, S = await device()
+    # ~300 ticks over the last 19 days (every 90 min), each with its day; every 10th a skip.
+    await S.evaluate("""(() => { const b = db.batch();
+        for (let k = 0; k < 300; k++) { const at = new Date(Date.now() - (k + 1) * 90 * 60e3);
+            b.set(col('read_posts').doc('zzr' + k), { readAt: at.toISOString(), day: myDate(at), ...(k % 10 ? {} : { skip: true }) }); }
+        return b.commit(); })()""")
+    await S.wait_for_timeout(2000)
+    ref = await state(S)
+    # 1. No copy on this device (as before): the whole list.
+    c1, P1 = await device()
+    full, st1 = await counted(P1), await state(P1)
+    cache = await P1.evaluate("store.get('dr_read_cache')")
+    check(f"Read less: no copy = the whole list as before ({full[0]} docs delivered, {full[1]} count calls)", full[0] >= 300 and full[1] == 0 and st1 == ref, f"{full} {st1[0]}")
+    await c1.close()
+    # 2. With the copy: only the new window + one count; same ticks, streak, cleared today, skips.
+    c2, P2 = await device(cache)
+    delta, st2 = await counted(P2), await state(P2)
+    check(f"Read less: with the copy, a cold open gets {delta[0]} docs + {delta[1]} count call (was {full[0]}), same ticks, days, streak and skips",
+          delta[0] <= 5 and delta[1] == 1 and st2 == ref, f"{delta} {st2[0]}")
+    # 3. A tick on another device reaches it live; an Undo of that tick too.
+    await S.evaluate("setRead(['zzlive'], true)"); await P2.wait_for_timeout(4000)
+    live_in = await P2.evaluate("cloudReadPosts.has('zzlive') && readDay('zzlive') === myDate()")
+    await S.evaluate("setRead(['zzlive'], false)"); await P2.wait_for_timeout(4000)
+    check("Read less: a tick on another device arrives live, and its Undo too", live_in and not await P2.evaluate("cloudReadPosts.has('zzlive')"))
+    cache = await P2.evaluate("store.get('dr_read_cache')")
+    await c2.close()
+    # 4. Undo of an OLD tick on another device (outside the window): the count differs -> one full read, then it is unread.
+    await S.evaluate("setRead(['zzr150'], false)"); await S.wait_for_timeout(2000)
+    ref = await state(S)
+    c3, P3 = await device(cache)
+    redo, st3 = await counted(P3), await state(P3)
+    check(f"Read less: an Undo of an old tick elsewhere shows at the next open (count differed: one full read, {redo[0]} docs)",
+          st3 == ref and not await P3.evaluate("cloudReadPosts.has('zzr150')") and redo[1] == 1 and redo[0] >= 299, f"{redo} {st3[0]} vs {ref[0]}")
+    cache = await P3.evaluate("store.get('dr_read_cache')")
+    await c3.close()
+    c4, P4 = await device(cache)
+    again = await counted(P4)
+    check(f"Read less: after that full read the copy is current again ({again[0]} docs next open)", again[0] <= 5 and await state(P4) == ref, str(again))
+    await c4.close()
+    # 5. The count call fails, or the copy is for another key: the whole list, as before.
+    c5, P5 = await device(cache, no_count=True)
+    nc = await counted(P5)
+    check(f"Read less: count fails -> the whole list ({nc[0]} docs), nothing lost", nc[0] >= 299 and await state(P5) == ref, str(nc))
+    await c5.close()
+    c6, P6 = await device({**cache, "key": "ZZE2EOTH"})
+    check("Read less: a copy for another key is not used", (await counted(P6))[0] >= 299 and await state(P6) == ref)
+    await c6.close()
+    check("Read less: no page errors", not errs, "; ".join(errs[:3]))
+    await cs.close()
+
 async def devices(b):
     """Footer sync line (27 Dec 2026): "Synced 5:00 PM · N devices"; each browser checks in to sync_state/devices
     (id -> {n, at}) at most once an hour, 30 days unseen = dropped; tap = one line per device. Real Firestore."""
@@ -1661,6 +1740,7 @@ async def main():
         await zones(b)
         await opened_shared(b)
         await devices(b)
+        await read_less(b)
         await shared(b)
         await b.close()
     print(f"\n{sum(results)}/{len(results)} passed")
