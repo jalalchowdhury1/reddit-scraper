@@ -1,12 +1,7 @@
 {
  "note": "Each Reddit post's top comment, read by the Mac mini's browser job (core/top_comments.py). body '' = no usable comment yet.",
- "updated": "2026-12-28T12:42:49Z",
+ "updated": "2026-12-29T00:43:16Z",
  "posts": {
-  "1pxvh8f": {
-   "body": "The meme doesn't even make sense. Body positivity is about saying that a person is still a person, regardless of their weight. They are entitled to the same dignity and respect that all people are entitled to. Overweight people, according to body positivity, are allowed to be in public places like beaches and swimming pools. They are even, gasp, allowed to eat in public! But the folks opposed to…",
-   "ups": null,
-   "at": "2026-11-06T00:43:14Z"
-  },
   "1pyifrp": {
    "body": "You'll also get a lot of questions from other guests. Real life hack: jingle your keys. Keepers wear their work keys on a belt loop usually, and jingle as they walk.",
    "ups": null,
@@ -622,6 +617,11 @@
    "ups": null,
    "at": "2026-10-22T23:42:00Z"
   },
+  "1rh354m": {
+   "body": "Is it just me who is disturbed by how many upvotes the post (not the linked comment) has. And all the redociling being done in the comments? I’m not a parent nor am I a teacher. I can see how parent emails can get exhausting, but am I crazy for thinking it was an entirely normal email to explain how their child responds ? Edit: yea I meant ridiculing",
+   "ups": null,
+   "at": "2026-12-29T00:42:24Z"
+  },
   "1rh83cp": {
    "body": "I’ve always understood that Jonathan Nolan is the writer brother.",
    "ups": null,
@@ -717,11 +717,6 @@
    "ups": null,
    "at": "2026-12-25T12:41:18Z"
   },
-  "1rpv8mt": {
-   "body": "i usually do it just so i don't start my day straight into my workload. i use it for crafting or disconnecting so that i can have a clear(ish) mind and not feel stressed from the start.",
-   "ups": null,
-   "at": "2026-12-28T12:42:42Z"
-  },
   "1rqu19o": {
    "body": "Credit reporting systems are country-specific. Hong Kong’s credit bureaus (like TransUnion HK) don’t report to US bureaus (Equifax, Experian, TransUnion US). They are separate entities despite some shared branding. Can they sue you? Technically yes, but practically it’s very difficult. To collect a judgment against someone in the US, a Hong Kong bank would need to: Win a judgment in a Hong Kong…",
    "ups": null,
@@ -796,11 +791,6 @@
    "body": "Yes, once in a while any of those things can happen. But to have it all occur simultaneously and to me specifically... About the same chance of getting struck by lightning.",
    "ups": null,
    "at": "2026-10-28T23:42:44Z"
-  },
-  "1rve3k4": {
-   "body": "Sometimes life removes what you thought you needed to make space for what you actually deserve",
-   "ups": null,
-   "at": "2026-12-25T12:41:40Z"
   },
   "1rwfk0d": {
    "body": "Hard to say when you only look at 6 movies.",
@@ -2787,60 +2777,10 @@
    "ups": null,
    "at": "2026-12-01T12:42:21Z"
   },
-  "1y7lomn": {
-   "body": "To let the tech know what is inside the tube. There's different chemicals to either preserve the blood the right way for a test, or to start texting with the blood for the test. Or to tell them how to store the sample. Or to tell the lab later what to do (centrifuge, etc). https://mlabs.umich.edu/sites/default/files/2020-01/file/prc_-_order_draw_multiple.pdf",
-   "ups": null,
-   "at": "2026-12-28T00:42:13Z"
-  },
-  "1y7ntzw": {
-   "body": "Neat now I can help out friends that actually clothes shop Wait, let's ask them if they can order it and ship it to ya Now just need to find a friend",
-   "ups": null,
-   "at": "2026-11-29T00:41:08Z"
-  },
-  "1y7o7ev": {
-   "body": "The sudden switch from being always on time to never being prepared is the part that stands out, that's not a laziness thing, that's a \"something changed\" thing and depression aftermath fits it. Concrete trick for the bag/food problem: buy two of everything cheap and just leave one set permanently in your work bag, snacks included, so the prep is already done and there's nothing left to postpone.…",
-   "ups": null,
-   "at": "2026-11-29T12:41:19Z"
-  },
-  "1y7p5mh": {
-   "body": "Cool, but you might have gotten better results if you specified which way he was supposed to be facing. Right now, you're averaging drawings of bulbasaur viewed at completely different angles.",
-   "ups": null,
-   "at": "2026-12-07T12:40:07Z"
-  },
-  "1y7p79b": {
-   "body": "This just makes me realize how huge the world is, and how little of it we end up interacting with in our day-to-day lives.",
-   "ups": null,
-   "at": "2026-11-29T12:41:15Z"
-  },
-  "1y7qp6q": {
-   "body": "I don’t understand the premise. You want to “make art” without the motivation. Making art in and of itself is the motivation to make art. Maybe “making art” isn’t for you.",
-   "ups": null,
-   "at": "2026-12-22T12:41:49Z"
-  },
-  "1y7smgv": {
-   "body": "most of what you listed is status chasing, and that part automates well without a dev team. a small bot that reads the tools where updates live, pings the owner when something goes quiet and drops one daily summary in slack covers a lot of it. i build these kinds of ai agents, which tools does your status actually live in?",
-   "ups": null,
-   "at": "2026-12-27T00:41:34Z"
-  },
-  "1y7v24i": {
-   "body": "Jealousy is a bitch.",
-   "ups": null,
-   "at": "2026-12-21T00:41:09Z"
-  },
-  "1y7whje": {
-   "body": "Since it’s from a shareholder report I understand the marketing aspect but boy do I hate the y axis. “Upper upscale” and “upper mid scale” like hats that",
-   "ups": null,
-   "at": "2026-12-03T12:42:03Z"
-  },
   "1y7xx0q": {
    "body": "Water boils at 100° Celsius at atmospheric pressure. At high pressures water boils at a higher temperature, so your food is in a 110 to 120 Celcius bath rather than a 100°C bath so more more heat goes into the food. It's also why you can't open one until it depressureizes otherwise you get a boom.",
    "ups": null,
    "at": "2026-12-02T00:41:34Z"
-  },
-  "1y7zyg3": {
-   "body": "Highly recommend Canva, you can do this for free on your own. Look up an example of a doctors note or ER release slip and make something up. Easy enough to grab the local hospitals' logo on google, too. Just make it small in the top corner so its not grainy (thats a giveaway). Keep it simple, don't over think the note. Most examples I saw are super basic, lot of white space",
-   "ups": null,
-   "at": "2026-12-26T12:41:02Z"
   },
   "1y816j3": {
    "body": "Check out the wiki for the order of operations. What benefit is there to worrying about what not having a Roth IRA for the past 9 years? Open one today and focus on the future.",
@@ -2887,6 +2827,11 @@
    "ups": null,
    "at": "2026-12-19T12:41:50Z"
   },
+  "1y8hfis": {
+   "body": "absolutely! i think the all-or-nothing approach to discipline is exactly why so many people get stuck in the cycle of quitting and starting over. whether it's cutting out sweets or reducing screen time expecting yourself to completely change overnight can easily backfire i like to compare discipline to building muscle. you wouldn't walk into a gym for the first time and expect yourself to lift…",
+   "ups": null,
+   "at": "2026-12-29T00:40:41Z"
+  },
   "1y8l5cm": {
    "body": "When your own family thinks you're nothing more than overstocked livestock to pay someone to get rid of... You can take all the rape, shit out all the babies, do all the domestic slavery, and still, in 2026, there are people who think women are trash that needs to be thrown out. We don't need more documentaries. We need laws. Why not jail the father that forces his girl-child into a lifetime of…",
    "ups": null,
@@ -2901,11 +2846,6 @@
    "body": "I am currently dying of metastatic (stage 4) inflammatory breast cancer, I probably have about a year left; I’ve been on 7-8 (can’t remember) different treatment lines in less than 3 years, my cancer just keeps bulldozing through them so quickly. Every article like this one that I read makes me more and more hopeful. Not that I think anything that could save me will be developed and released in…",
    "ups": null,
    "at": "2026-12-01T00:42:30Z"
-  },
-  "1y8nncx": {
-   "body": "GDP growth is exponential but global gold production is not, creating a comparative shortage of gold and inflating its price.",
-   "ups": null,
-   "at": "2026-12-05T00:41:29Z"
   },
   "1y8okgj": {
    "body": "If your muscles are tense, you’re more likely to end up feeling the shot more and being sore later. “take a deep breath” is then telling you to relax because they sense you are nervous.",
@@ -2951,11 +2891,6 @@
    "body": "Thinking about your family can give you purpose., but dont make guilt your motivation. Build habits and small daily goals that keep you moving even on days when motivation is low.",
    "ups": null,
    "at": "2026-12-18T00:41:44Z"
-  },
-  "1y8ypvn": {
-   "body": "Going to a totally different country and experiencing the beauty of the land, people and culture is one of the single best things a person can do to expand their worldview and fight fascism. You should go on the trip unless you are likely to get physically assaulted or trafficked. Read up on what not to eat or drink (hand-cut/handled ice, bulk water/water-based drinks and raw veggies are usually…",
-   "ups": null,
-   "at": "2026-12-27T00:41:44Z"
   },
   "1y8ysc6": {
    "body": "A lot of the answers here haven’t really addressed what ADHD is so it’s not as intuitively obvious why stimulants work differently in neurodiverse brains when compared with neurotypical brains. ADHD is fundamentally a problem of dysregulation between “signal” and “noise”. People with ADHD can’t focus on the signal because there’s too much other noise. Giving stimulants such as adderall raises…",
@@ -3022,6 +2957,11 @@
    "ups": null,
    "at": "2026-12-02T00:42:47Z"
   },
+  "1y9qot5": {
+   "body": "First, turn off notifications for almost everything. Keep only the important one (only one), like WhatsApp for a specific person. You’ll realise how little you actually miss. Next, use an app blocker to stop yourself from mindlessly opening social media, even when you pick up your phone for something else like plain google search. That alone can cut your screen time significantly. But the real…",
+   "ups": null,
+   "at": "2026-12-29T00:42:40Z"
+  },
   "1y9sffi": {
    "body": "They still give out plastic bags where you are?",
    "ups": null,
@@ -3071,11 +3011,6 @@
    "body": "If you're 5'11\" or 6'1\" and you tell people you're 6'0\" I think that's fine. It's a rounding error. I don't know what the rest of these guys are doing.",
    "ups": null,
    "at": "2026-12-05T00:42:52Z"
-  },
-  "1ya5syr": {
-   "body": "This ISN'T the sub for you. You are going to be hanmerged here, I can already see it. Come on now, we all know that you didn't \"message your ex for advice, because it didn't\"feel right\"\". You messaged your ex to let you them know that you had a new b/f! r/relationships",
-   "ups": null,
-   "at": "2026-12-27T12:42:47Z"
   },
   "1ya5tbp": {
    "body": "List them exactly as that. Ex record 1: came with free insert. Est value $35. Record 2: Came with free autograph from store xyz. EST value: $40. Record 3. Creased corner. Est value $15 EBay listings are not credible sources of value. Even eBay “sold” lists aren’t credible as value is so subjective and dependent on many factors. You want to get him back? If you don’t have your own lawyer keep…",
@@ -3216,11 +3151,6 @@
    "body": "I entered the PATH in 2017. Still stuck in here. Pls tell my family I love them.",
    "ups": null,
    "at": "2026-12-03T12:42:17Z"
-  },
-  "1yb4lov": {
-   "body": "My number 1 most important tip for you is to understand that averaging 15% on investments is impossible. Some years the stock market goes up by 30%, some years it goes down by 50%. It's effectively random, but it averages something like 8-10% depending on how you count. Nobody can consistently do better than that. Sure, every year some people win bets on the stock market and make more than that…",
-   "ups": null,
-   "at": "2026-12-28T12:42:36Z"
   },
   "1yb7k7c": {
    "body": "If you haven't seen this classic then you are in for a treat and it will give you several great ideas. https://www.reddit.com/r/greentext/s/6xBymCCPtS",
@@ -3402,6 +3332,11 @@
    "ups": null,
    "at": "2026-12-06T00:41:16Z"
   },
+  "1ycvfni": {
+   "body": "What IS the Human Development Index ? There’s absolutely no information to compliment this map, seems like a karma farm post.",
+   "ups": null,
+   "at": "2026-12-29T00:41:44Z"
+  },
   "1ycvv5l": {
    "body": "Behind the Bastards tangentially covered dowsing because of the ideomotor effect and how it informed the entire dowsing scam, and there's good discussion of not just the mechanics but the social and cult dynamics surrounding it. That ideomotor effect that was prominent in dowsing scams became a psuedoscientific cult which paved the way for Gopher which was a fake golf ball detector turned into a…",
    "ups": null,
@@ -3431,11 +3366,6 @@
    "body": "Since this chart only covers the 21 most common icons, I also animated a full 2D breakdown of all 49 standardized ISO-2575 dashboard symbols — including what happens mechanically behind each one and when it's safe to keep driving: https://youtu.be/a3ZVB2qqx_M?si=7DDM4nm9kPRvdxBP",
    "ups": null,
    "at": "2026-12-05T12:43:50Z"
-  },
-  "1yd627f": {
-   "body": "As a recently retired primary care doctor, fuck your employer for putting us both in this bullshit situation.",
-   "ups": null,
-   "at": "2026-12-26T12:41:21Z"
   },
   "1yd64xb": {
    "body": "That's an interesting topic, and a good write-up. I found it funny his example of best prevention of drug smuggling is hiring prison guards to do the work when the main reason any prison has drugs in it is because of the guards.",
@@ -3581,11 +3511,6 @@
    "body": "Cool how you can see the classic 4 month sleep regression!",
    "ups": null,
    "at": "2026-12-21T12:40:24Z"
-  },
-  "1yf0y1z": {
-   "body": "This isn’t a guide. Just a list",
-   "ups": null,
-   "at": "2026-12-28T00:40:58Z"
   },
   "1yf1mvw": {
    "body": "Did you think it would get cheaper? Edit: A Stamp is a voucher redeemable for a service. The increased cost of the stamp represents the increased cost of the service. Comparing it to something manufactured makes ZERO sense. It's not like stamps would get cheaper if they just produced more, or made them cheaper to produce.",
@@ -3766,11 +3691,6 @@
    "body": "Short answer - preservatives. The chemicals that make the meat last longer in the package and keep their flavor and texture don't always do nice things when you eat them.",
    "ups": null,
    "at": "2026-12-11T00:42:23Z"
-  },
-  "1ygiv7f": {
-   "body": "It's normal for different 401(k) plans to offer different investment options, and this is just a special case of that. Can an employer legally force the liquidation of individual stock positions held within an existing 401(k) BrokerageLink account as part of a recordkeeper transition? Yes. Would voluntarily terminating employment make me eligible for a distribution and direct rollover before the…",
-   "ups": null,
-   "at": "2026-12-28T12:41:40Z"
   },
   "1ygk8hs": {
    "body": "I've said for years the endgame of any \"trans\"-centered legislation is the removal of sports entirely from public schools (preferably after many expensive lawsuits) to further erode school budgets. Sports provide a healthy activity where children grow is a myriad of ways while meeting new people with different backgrounds and perspectives. It is incredibly enriching and empowering. For our…",
@@ -4076,6 +3996,11 @@
    "ups": null,
    "at": "2026-12-14T00:41:06Z"
   },
+  "1yj56w0": {
+   "body": "GM alone being nearly half of all cars in 1976 is nuts. What a generational fumble.",
+   "ups": null,
+   "at": "2026-12-29T00:40:15Z"
+  },
   "1yj7lsh": {
    "body": "Jesus, a wall of text about whether buying noise cancelling headphones is a morally defensible choice. I'd say your problem is overthinking, not noise. Buy the stupid headphones.",
    "ups": null,
@@ -4085,11 +4010,6 @@
    "body": "This is the behavior of a sociopath.",
    "ups": null,
    "at": "2026-12-16T12:42:49Z"
-  },
-  "1yja0uz": {
-   "body": "I'm surprised they'd even let you exchange it. It kind of seems like this would be standard policy and \"buyer beware\". If you do seal it and return it as unopened, you're going to screw the person (pun intended) that gets your used, defective product, because it was put back to stock.",
-   "ups": null,
-   "at": "2026-12-27T12:42:35Z"
   },
   "1yjaqq8": {
    "body": "Orchestrate a covered reason for canceling.",
@@ -4115,6 +4035,11 @@
    "body": "They get enough money pumped into them by investors who believe they'll eventually become profitable and make (much more than) their money back.",
    "ups": null,
    "at": "2026-12-17T00:42:39Z"
+  },
+  "1yjg5pm": {
+   "body": "I luv u U luv me Condoms block my energy",
+   "ups": null,
+   "at": "2026-12-29T00:40:10Z"
   },
   "1yjgxl2": {
    "body": "It can go off, fairly easily. Boil the water and allow it to cool, THEN store it. Then you won't have containers filled with biofilms.",
@@ -4256,11 +4181,6 @@
    "ups": null,
    "at": "2026-12-17T00:41:39Z"
   },
-  "1ykon6s": {
-   "body": "Whenever I hear that a movie was so scary people started walking out of it I roll my eyes. Sounds like a bunch of PR. They just realized they could save a lot of money.",
-   "ups": null,
-   "at": "2026-12-21T00:41:47Z"
-  },
   "1ykp9qx": {
    "body": "I want to retire early and I’m not interested in climbing the corporate ladder. I don’t have any side hustles but exploring but I do I want to start saving more aggressively for retirement and start maxing the contribution limits after property fund. You're not going to retire early on a $120k salary, and certainly not with only $174k in total savings at 39. Unless you really like ramen. An $8k…",
    "ups": null,
@@ -4315,6 +4235,11 @@
    "ups": null,
    "at": "2026-12-16T00:41:20Z"
   },
+  "1yl8lf2": {
+   "body": "People often use 3.5% or 4% as the amount you can safely withdraw from your 401k each year in retirement. So a 5k/month pension would be something like a 1.5-1.7 million dollar balance in a 401k, at retirement age. Though with a pension your heirs don't typically get the \"leftovers\" so the pension's value is lower.",
+   "ups": null,
+   "at": "2026-12-29T00:40:23Z"
+  },
   "1yl9d25": {
    "body": "The answer is basically yes to what you believe the advantages are. Now we can wait for someone to post a wall of text to say the same thing but longer. And someone else to come in and tell me I'm being needlessly reductive.",
    "ups": null,
@@ -4350,11 +4275,6 @@
    "ups": null,
    "at": "2026-12-28T00:40:32Z"
   },
-  "1yljezj": {
-   "body": "Check to see if they ban your phone or the network you're on. Might need a new phone or some people do factory resets",
-   "ups": null,
-   "at": "2026-12-27T00:42:13Z"
-  },
   "1yljnkn": {
    "body": "It's not easy to grow coral too! He's creating a new hybrid more resistant to global warming. He's doing the impossible. Showing us the way!",
    "ups": null,
@@ -4375,11 +4295,6 @@
    "ups": null,
    "at": "2026-12-16T12:40:53Z"
   },
-  "1ylpzkm": {
-   "body": "\"I did it outside the app.\" Yeah, there's a reason platforms for these types of things exist, and it's to cut down on exactly this shit. It was complicated? What?",
-   "ups": null,
-   "at": "2026-12-27T00:41:38Z"
-  },
   "1ylrgmn": {
    "body": "When your headspace is ready to move out of the depressive funk, try to reframe your thought process. Try to focus on things you can change. Reflecting on the past in order to make better decisions moving forward is fine. Letting your head wallow in the past and agonizing over things you cannot change does not provide anything actionable other than assure depression. The past is the past. You…",
    "ups": null,
@@ -4399,11 +4314,6 @@
    "body": "Or in chrome added to the list of sites to block java that usually works lol",
    "ups": null,
    "at": "2026-12-18T00:43:06Z"
-  },
-  "1yly5bu": {
-   "body": "Why TF would ANY sensible person take vital medication off a kid?",
-   "ups": null,
-   "at": "2026-12-27T12:42:29Z"
   },
   "1yly7ns": {
    "body": "The real LPT: if you are seriously preparing to get married you should be able to talk about rings openly with each other. Including what kind of stone, what shape, what cut, do they want lab or natural or moissanite or none of the above? Perhaps they are passionate about emerald or ruby or tanzanite. Visit a jeweler together and explore some options, then go back to that jeweler by yourself to…",
@@ -4540,11 +4450,6 @@
    "ups": null,
    "at": "2026-12-19T00:43:07Z"
   },
-  "1yndlft": {
-   "body": "Why don't you get Wise or Revolut which offers you an EUR account and you can open a wallet within for GBP with its own British sort code and account number without the need to have an British address? The checks you mentioned are periodic KYC checks anyways and all banks do that. You can keep your old address as long as the posts can be delivered and you have control over it or else you're going…",
-   "ups": null,
-   "at": "2026-12-24T12:43:26Z"
-  },
   "1yneuci": {
    "body": "For context: I have an MBA from a well-known US school, and I have experienced how the business world works post-MBA. My first advice is, don't get an MBA if it means going into debt. The classroom learning is a complete waste of your time and money, and the \"MBA brand\" is devalued with each passing year. Much more important is to have concrete technical skills, proven by measurable…",
    "ups": null,
@@ -4574,11 +4479,6 @@
    "body": "Is it just me, or is this a word salad that's far too abstracted to be useful?",
    "ups": null,
    "at": "2026-12-26T12:40:29Z"
-  },
-  "1yni139": {
-   "body": "Waiter: That's nothing sir, there's a spider on the bread.",
-   "ups": null,
-   "at": "2026-12-27T12:42:16Z"
   },
   "1ynlt86": {
    "body": "It would be more accurate to say Star Wars was a return to space adventure and romantic optimism. It drew heavily on space adventures of previous decades, especially Flash Gordon and Buck Rogers, and a long tradition of pulp sci-fi in written and comic forms. Also, Star Trek was already right there, and it was definitely not dystopian. I think it's not so much that sci-fi in the '70s was dark and…",
@@ -4629,11 +4529,6 @@
    "body": "a gem doesn't consider polishing to be improvement, much less perfection, those are judgements only men make of themselves and one other",
    "ups": null,
    "at": "2026-12-20T00:42:35Z"
-  },
-  "1yo9m5l": {
-   "body": "I don't see that being cheap or free",
-   "ups": null,
-   "at": "2026-12-25T12:41:48Z"
   },
   "1yoacs1": {
    "body": "I read a chapter (or two if I'm at a really good part) before work and once I'm done I'm ready to get to work. This took a while to get into the habit of doing, but it worked 😁",
@@ -4720,6 +4615,11 @@
    "ups": null,
    "at": "2026-12-28T00:41:49Z"
   },
+  "1yp3f63": {
+   "body": "Nothing is wrong with you. Every fucking body has experienced this. I was a freelancer and felt the same. Then in one of Taleb’s book I read that most prolific writers were the ones who had a non-writer job. I quit freelance, applied to a full-time job, and magically became more productive and less frustrated. Must be something to do with scarcity economics: less time => more valuable.",
+   "ups": null,
+   "at": "2026-12-29T00:40:48Z"
+  },
   "1yp3fcl": {
    "body": "Thanks. I’ll be doing the same.",
    "ups": null,
@@ -4790,15 +4690,15 @@
    "ups": null,
    "at": "2026-12-25T00:43:47Z"
   },
+  "1ypt0kc": {
+   "body": "What other money do they have? Any jobs? You only mentioned 10k, but the entire financial picture is important to make a smart decision.",
+   "ups": null,
+   "at": "2026-12-29T00:40:30Z"
+  },
   "1ypuaky": {
    "body": "You'll be fine. What you're doing is completely within the realm of normal.",
    "ups": null,
    "at": "2026-12-22T00:43:47Z"
-  },
-  "1ypxxvh": {
-   "body": "So that’s why the Phanatic looks like some kind of mutant",
-   "ups": null,
-   "at": "2026-12-27T12:42:06Z"
   },
   "1ypznmb": {
    "body": "college is a job. your courses and homework could easily take 40 hours a week. or more. this is your primary job. just do college. ok, you’re done with your class work and your studying for the day. eat. and get enough sleep. you learn better once you’ve slept. are you on top of your courses, well fed, and have you gotten enough sleep? now you can add stuff back in. but wait there’s more…",
@@ -4899,16 +4799,6 @@
    "ups": null,
    "at": "2026-12-24T12:42:35Z"
   },
-  "1yqu3iz": {
-   "body": "ask them?",
-   "ups": null,
-   "at": "2026-12-27T00:41:50Z"
-  },
-  "1yquecn": {
-   "body": "Get a carbon monoxide detector ASAP.",
-   "ups": null,
-   "at": "2026-12-28T12:42:05Z"
-  },
   "1yqxium": {
    "body": "Damn website doesn't load. What about quality of life after losing half a brain?",
    "ups": null,
@@ -4959,6 +4849,11 @@
    "ups": null,
    "at": "2026-12-26T00:42:28Z"
   },
+  "1yr64nx": {
+   "body": "My phone screens calls...asking caller their name and reason for calling. The phone then produces a text msg of the voicemail for me.",
+   "ups": null,
+   "at": "2026-12-29T00:41:14Z"
+  },
   "1yr6lzm": {
    "body": "A guide teaches you how to do something. An infographic conveys data in visual form. This is not a guide.",
    "ups": null,
@@ -4999,6 +4894,11 @@
    "ups": null,
    "at": "2026-12-26T12:42:10Z"
   },
+  "1yra1o8": {
+   "body": "I'm trying this on my wife.",
+   "ups": null,
+   "at": "2026-12-29T00:42:31Z"
+  },
   "1yrbuv2": {
    "body": "How much sleep are you getting? And is it consistent? What’s your diet like? People say it all the time, but sleep is like horrifyingly impactful on concentration and memory. I also think some of that is normal. Human beings have maybe 6 hours of focused work in them, the rest is for meals, family, and physical stuff",
    "ups": null,
@@ -5029,15 +4929,15 @@
    "ups": null,
    "at": "2026-12-24T12:41:23Z"
   },
-  "1yrjgl5": {
-   "body": "You read the wiki. You especially read the section on windfalls. $510,000 as a lump sum is a life-changing amount, but not so much that you can be careless. That is not “live on passive income” wealth. In some places it’s not even buy a house wealth.",
-   "ups": null,
-   "at": "2026-12-27T12:41:34Z"
-  },
   "1yrlljl": {
    "body": "Set a goal to reach 80% done fast and save the remaining 20 for the details and perfection when you have time. Eventually, you find you don't have time to finish the last 20% and your 80% gets faster and better",
    "ups": null,
    "at": "2026-12-26T12:42:18Z"
+  },
+  "1yrmj5y": {
+   "body": "Ask her for money",
+   "ups": null,
+   "at": "2026-12-29T00:42:50Z"
   },
   "1yrp8yj": {
    "body": "The countess in this story also paid a botanist, William Paterson, to hunt new plants in southern Africa. He brought back the first giraffe skin ever seen in England which the countess gave to the famous surgeon John Hunter, but when it was stuffed it was too tall for the house so he hacked off its legs and stood the rest in his entrance hall",
@@ -5048,6 +4948,11 @@
    "body": "Go to a doctor. It could be as simple as vitamin deficiency. They’ll want lab work. I’ve had chronic fatigue and it took a lot of trial and error to sort-of resolve. The other extreme in sleep disorders, hormone/thyroid imbalances, etc. exercise and steady sleep habits are very helpful. Best wishes - it’s frustrating to be tired all the time.",
    "ups": null,
    "at": "2026-12-24T12:40:41Z"
+  },
+  "1yrrt78": {
+   "body": "Visit to the aquarium or petting zoo",
+   "ups": null,
+   "at": "2026-12-29T00:42:20Z"
   },
   "1yrs21q": {
    "body": "Wow, this is impressive! And scary..",
@@ -5073,6 +4978,16 @@
    "body": "The flags are Japan, Mongolia, USA, Ukraine, Bulgaria (2008), Georgia (2018), and Estonia (2012) (in order of frequency).",
    "ups": null,
    "at": "2026-12-28T12:41:50Z"
+  },
+  "1yrwqkk": {
+   "body": "Buy a plastic bag of potatoes and leave them under the sink. They will learn what a real bad stink is in a couple of months.",
+   "ups": null,
+   "at": "2026-12-29T00:43:10Z"
+  },
+  "1yrwtqx": {
+   "body": "What are the circumstances around this? Like, did you leave it behind or do you suspect a worker stole it? And what were you requesting as part of your “recovery efforts”?",
+   "ups": null,
+   "at": "2026-12-29T00:42:35Z"
   },
   "1yrxwlo": {
    "body": "There's no difference, but at the highest levels of the game it is considered classy and respectful to resign when you know that the game is effectively lost. No point wasting everyone's time and getting humiliated in the process.",
@@ -5149,11 +5064,6 @@
    "ups": null,
    "at": "2026-12-25T12:42:41Z"
   },
-  "1ysm49v": {
-   "body": "If you are in the US they would have sent you a court summons with a copy of the lawsuit, followed by a court ruling if you don’t show up, and also given your employer plenty of notice. This type of thing doesn’t just happen. It’s possible with bankruptcy to reverse the garnishment but that won’t happen quickly. My guess would be the courts made every best effort to find you. Do you not have a…",
-   "ups": null,
-   "at": "2026-12-27T12:41:15Z"
-  },
   "1ysn1xb": {
    "body": "Imagine you're about to take the world's longest road trip. You're sitting in your car at the beginning of a road that goes on forever. Every mile has a numbered mile marker, but there's only a gas station when that number is a prime number. So there are gas stations at miles 2, 3, 5, 7, 11, 13, 17, and so on. Every gas station represents a prime number. Sometimes you'll see several gas stations…",
    "ups": null,
@@ -5209,6 +5119,11 @@
    "ups": null,
    "at": "2026-12-26T00:41:04Z"
   },
+  "1yt1shb": {
+   "body": "Commenting caus lowk in the same boat!",
+   "ups": null,
+   "at": "2026-12-29T00:41:56Z"
+  },
   "1yt3emt": {
    "body": "I wanted the bananas to be fresh, so I went to the grocery store the night before the run. Bananas don't need to be fresh. They need to be ripe. No way would a grocery store have 400 bananas that would be ready to eat the next day.",
    "ups": null,
@@ -5223,6 +5138,11 @@
    "body": "Toys can be mass-produced and benefits from economies of scale. Hospitals, meanwhile, pretty much hit the upper limit of how many patients a set amount of nurses and doctors can treat. You can't give heart surgery on an automated assembly line. This is why physical goods are getting cheaper while things that can't be mass produced are not. Also healthcare has a useless middle man that employs…",
    "ups": null,
    "at": "2026-12-26T12:40:52Z"
+  },
+  "1ytb45j": {
+   "body": "She received a work visa, with her employer sponsoring it.",
+   "ups": null,
+   "at": "2026-12-29T00:42:08Z"
   },
   "1ytd399": {
    "body": "Nobody said \"bee-ings\" yet?",
@@ -5263,6 +5183,11 @@
    "body": "This is mainly due to the fact that satellites were not as common in the 17th century",
    "ups": null,
    "at": "2026-12-28T12:41:30Z"
+  },
+  "1ytpd0k": {
+   "body": "Do they ever sleep? Everytime you leave your apartment, turn on just your sub woofer leaving it cranked, till you return.",
+   "ups": null,
+   "at": "2026-12-29T00:41:33Z"
   },
   "1ytxr6n": {
    "body": "You’re still really young. The path is the same as always. 401k match, Roth IRA, HSA, max 401k, and always do at least a little something in taxable brokerage. Have 3-6 months emergency funds in SGOV, the rest buy VOO on auto weekly basis. Sell only to pay for urgent things. People have setbacks. Some of them are understandable, some of them are regrettable. Stand back up, brush yourself off, and…",
@@ -5319,6 +5244,11 @@
    "ups": null,
    "at": "2026-12-28T12:41:59Z"
   },
+  "1yuhkqy": {
+   "body": "Big old subwoofer and Blue Monday on loop when her kids should sleep.",
+   "ups": null,
+   "at": "2026-12-29T00:41:38Z"
+  },
   "1yujlpz": {
    "body": "You can be a millionaire and wipe yourself out gambling. Cut the gambling out completely first, then figure out the rest.",
    "ups": null,
@@ -5329,10 +5259,25 @@
    "ups": null,
    "at": "2026-12-28T12:41:23Z"
   },
+  "1yuqyqc": {
+   "body": "Health department report on unlicensed kitchen",
+   "ups": null,
+   "at": "2026-12-29T00:40:37Z"
+  },
   "1yusrsf": {
    "body": "Title inflation is real. Senior is mid level now, just the plain title is junior, lead is old senior, principle is old lead. Or at least that's what it looks like now",
    "ups": null,
    "at": "2026-12-28T12:41:09Z"
+  },
+  "1yutnde": {
+   "body": "I would record them when they are being loud and replay at top volume every time she comes over.",
+   "ups": null,
+   "at": "2026-12-29T00:41:26Z"
+  },
+  "1yutra9": {
+   "body": "Get 'sick', get paperwork. I'm sure someone has an idea for that around here.",
+   "ups": null,
+   "at": "2026-12-29T00:41:51Z"
   },
   "1yutzs0": {
    "body": "If you’re someone who relies on visual cues to retrace your steps, I’d recommend finding said item before moving anything around.",
@@ -5344,10 +5289,60 @@
    "ups": null,
    "at": "2026-12-28T12:41:03Z"
   },
-  "1yuxkxs": {
-   "body": "I used to have flat feet until I went barefoot. Lol. Took about 6 months wearing barefoot shoes for that to change. Now I have a huge arch.",
+  "1yuznu6": {
+   "body": "There’s a reason that Lee Kuan Yew, the founding father of Singapore, credited the air conditioner for making economic development possible in the tropics.",
    "ups": null,
-   "at": "2026-12-28T12:40:49Z"
+   "at": "2026-12-29T00:42:16Z"
+  },
+  "1yv21c4": {
+   "body": "reading this at 2am and realizing my whole day was just step noe to five on repeat, bbet my therapist would love this one",
+   "ups": null,
+   "at": "2026-12-29T00:42:46Z"
+  },
+  "1yv3jum": {
+   "body": "Bad advice. Be the good example you want to see in the world, but don't be shy about defending your ideals",
+   "ups": null,
+   "at": "2026-12-29T00:42:01Z"
+  },
+  "1yv5lbh": {
+   "body": "I liked bicentennial man. Didn't think he was bad in it considering he was a robot for darn near all of it.",
+   "ups": null,
+   "at": "2026-12-29T00:41:06Z"
+  },
+  "1yv6s1e": {
+   "body": "Does you plan offer an in network facility and surgeon who can do the job? If not, I would tell them their network is not adequate and they need to engage your surgeon or another qualified surgeon with a single case agreement for in network benefits. Contact case managers at the health plan and the hospital.",
+   "ups": null,
+   "at": "2026-12-29T00:41:01Z"
+  },
+  "1yv7kwi": {
+   "body": "Population disappearing in the Americas after 1500 is haunting.",
+   "ups": null,
+   "at": "2026-12-29T00:41:21Z"
+  },
+  "1yvboqf": {
+   "body": "So roof leaks. Catch in bucket. Thanks.",
+   "ups": null,
+   "at": "2026-12-29T00:40:56Z"
+  },
+  "1yvgrvp": {
+   "body": "What helps me is to stop one level earlier than feels natural. Instead of mapping the whole path, ask: \"What would have to be true right before the goal?\" Then repeat that question only 3-4 times. That gives you milestones, not a huge task list. From there, pick the earliest milestone and ask what you can do this week with what you already have. The plan gets clearer once you're moving, because…",
+   "ups": null,
+   "at": "2026-12-29T00:42:56Z"
+  },
+  "1yvq683": {
+   "body": "Two general theories: Snowball and Avalanche Snowball: pay off the smallest amount first, then move to the next smallest. Can be very psychologically motivating Avalanche: Less exciting but more mathematically optimal. Pay off the highest interest first, then move to the next highest. Under either method you should be paying the minimum on everything but the \"target\" debt, and putting everything…",
+   "ups": null,
+   "at": "2026-12-29T00:43:04Z"
+  },
+  "1yvrh4d": {
+   "body": "What about at the smallest US firms?",
+   "ups": null,
+   "at": "2026-12-29T00:40:52Z"
+  },
+  "1yvsa00": {
+   "body": "With books I handled this issue in a different way. I no longer lend books, I give them away. The only books I've ever lent out were ones I loved and had already enjoyed many times myself. Giving the gift of reading is better than worrying about getting it back.",
+   "ups": null,
+   "at": "2026-12-29T00:41:10Z"
   }
  }
 }
