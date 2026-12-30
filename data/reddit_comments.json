@@ -1,6 +1,6 @@
 {
  "note": "Each Reddit post's top comment, read by the Mac mini's browser job (core/top_comments.py). body '' = no usable comment yet.",
- "updated": "2026-12-30T00:43:01Z",
+ "updated": "2026-12-30T12:41:40Z",
  "posts": {
   "1pzxhqx": {
    "body": "Gene symbols like SEPT1 and MARCH1 were automatically turned into dates (e.g., “Sep-01,” “Mar-01”) when opened in Excel. These mistakes showed up in supplementary data and even peer-reviewed papers. To stop the damage, the HUGO Gene Nomenclature Committee officially renamed the affected genes (e.g., SEPT1 to SEPTIN1, MARCH1 to MARCHF1). A prior study found that around 20% of genomics papers with…",
@@ -267,6 +267,11 @@
    "ups": null,
    "at": "2026-11-24T00:42:42Z"
   },
+  "1qjz3ln": {
+   "body": "Bonus fun fact: unlike White and Pink noise, Brown noise is not called Brown after the color brown, but after Robert Brown, who documented the erratic motion for multiple types of inanimate particles in water Edit: Typo",
+   "ups": null,
+   "at": "2026-12-30T12:40:00Z"
+  },
   "1qlmr3d": {
    "body": "I'll tell you a secret. You don't actually come back feeling refreshed. You come back with an understanding that there's something you would rather be spending your time doing.",
    "ups": null,
@@ -441,11 +446,6 @@
    "body": "It speaks to the quality of choreography and set dressing that when we watched, we were able to pick up on a lot of this without understanding anything being sung.",
    "ups": null,
    "at": "2026-11-07T12:41:55Z"
-  },
-  "1r038sa": {
-   "body": "Those aren’t glute bridges .",
-   "ups": null,
-   "at": "2026-12-20T12:41:49Z"
   },
   "1r082o2": {
    "body": "Hello and welcome to r/LifeProTips! Please help us decide if this post is a good fit for the subreddit by upvoting or downvoting this comment. If you think that this is great advice to improve your life, please upvote. If you think this doesn't help you in any way, please downvote. If you don't care, leave it for the others to decide.",
@@ -1181,11 +1181,6 @@
    "body": "Income earned by students under 18 is not counted. Either your mom doesn't know this or she is trying to get help because bills are tight.",
    "ups": null,
    "at": "2026-10-23T23:42:13Z"
-  },
-  "1t3qiiy": {
-   "body": "I love that half of this can be summed up with 'they're sapient beings that have to interact with the world themselves too' 😑 Great sign for the world",
-   "ups": null,
-   "at": "2026-12-16T12:42:42Z"
   },
   "1t3w8rq": {
    "body": "If I were Eminem at that moment I would remain seated.",
@@ -2102,11 +2097,6 @@
    "ups": null,
    "at": "2026-12-15T00:40:18Z"
   },
-  "1w4tsyj": {
-   "body": "For those that don't know, California property tax taxes you based on the value you BOUGHT the property at. It's not based on the current market value that is reassessed every year. So if you bought a Californian house for $100,000 and then 20 years later that same house is now worth $2 million, you are still only paying the tax based on the $100,000. This is dumbed down version of it, there is a…",
-   "ups": null,
-   "at": "2026-12-30T00:41:33Z"
-  },
   "1w4ueu6": {
    "body": "Don't flat out ask for their best or lowest price. That turns off a lot of dealers, because they'll think you're wasting time. Instead, ask for out-the-door pricing with a line item breakdown.",
    "ups": null,
@@ -2767,41 +2757,6 @@
    "ups": null,
    "at": "2026-12-02T00:41:34Z"
   },
-  "1y8uudq": {
-   "body": "you're having delusions and the thing bothering you is that you're not getting enough done. the to do list is not the emergency here",
-   "ups": null,
-   "at": "2026-12-05T12:42:48Z"
-  },
-  "1y8xqj5": {
-   "body": "If it's happening that often, the issue is probably you.",
-   "ups": null,
-   "at": "2026-12-11T00:42:10Z"
-  },
-  "1y8y0t8": {
-   "body": "Thinking about your family can give you purpose., but dont make guilt your motivation. Build habits and small daily goals that keep you moving even on days when motivation is low.",
-   "ups": null,
-   "at": "2026-12-18T00:41:44Z"
-  },
-  "1y8ysc6": {
-   "body": "A lot of the answers here haven’t really addressed what ADHD is so it’s not as intuitively obvious why stimulants work differently in neurodiverse brains when compared with neurotypical brains. ADHD is fundamentally a problem of dysregulation between “signal” and “noise”. People with ADHD can’t focus on the signal because there’s too much other noise. Giving stimulants such as adderall raises…",
-   "ups": null,
-   "at": "2026-12-01T00:40:52Z"
-  },
-  "1y93mya": {
-   "body": "Break every hour. I wear a fitness band which vibrates if I havent moved in an hour. The break is for your body and your mind so physically take a break from sitting. No scrolling through breaks.",
-   "ups": null,
-   "at": "2026-12-18T12:43:09Z"
-  },
-  "1y9433q": {
-   "body": "This is common in a lot of collector circles, albeit usually without the full force of a government behind it. For example, one year Upper Deck obtained the license rights from the Major League Baseball players' union but not the teams; legally, this meant they could make trading cards of the players, but they couldn't be pictured in uniform or with any team logos. They printed them anyway, the…",
-   "ups": null,
-   "at": "2026-12-02T00:41:24Z"
-  },
-  "1y96zcb": {
-   "body": "Low-sodium salt has been around for a long time!",
-   "ups": null,
-   "at": "2026-12-05T00:40:57Z"
-  },
   "1y97auo": {
    "body": "The space between the ball and the edges of the tube is so small that while ink can technically pass through that gap, it cannot flow out - the surface tension of the ink is too high. So, the ball touches some ink, which sticks to it, carries it through the gap outside the pen, and then there’s wet sticky ink on the other side now. But the other side of the pen has air, so the ink pulls itself…",
    "ups": null,
@@ -2987,10 +2942,10 @@
    "ups": null,
    "at": "2026-12-23T12:43:28Z"
   },
-  "1yagi7w": {
-   "body": "A basic doctors not does not cut it. Will need to be a comprehensive this guy can't fly because of illness doctor's note which will be hard to get.",
+  "1yafg6w": {
+   "body": "the scale check that always gets me: one second on that clock is about 52.000 years, so a whole human life is around 1.5 milliseconds. thats shorter than a camera flash. everything any of us will ever do happens inside that flash",
    "ups": null,
-   "at": "2026-12-22T12:42:16Z"
+   "at": "2026-12-30T12:40:08Z"
   },
   "1yaki1q": {
    "body": "What's funny is the \"natural sponges\" you see in stores aren't sponges. They're a type of Chinese okra that's allowed to grow big because the bigger okra of any type gets, the more fiberous it is. So it's harvested and then processed to remove everything but the fiber structure.",
@@ -3056,11 +3011,6 @@
    "body": "I entered the PATH in 2017. Still stuck in here. Pls tell my family I love them.",
    "ups": null,
    "at": "2026-12-03T12:42:17Z"
-  },
-  "1yb4ce7": {
-   "body": "What you are missing is that once the reference is set, a medallion is placed in the middle of the chain at a known 5 yard increment line. That way, there's no ambiguity when they have to move the chains.",
-   "ups": null,
-   "at": "2026-12-30T00:41:42Z"
   },
   "1yb4lov": {
    "body": "My number 1 most important tip for you is to understand that averaging 15% on investments is impossible. Some years the stock market goes up by 30%, some years it goes down by 50%. It's effectively random, but it averages something like 8-10% depending on how you count. Nobody can consistently do better than that. Sure, every year some people win bets on the stock market and make more than that…",
@@ -3167,11 +3117,6 @@
    "ups": null,
    "at": "2026-12-06T12:41:22Z"
   },
-  "1yc7o2t": {
-   "body": "Cool guy dude! Tho in your analogy I'd think server is the kitchen, not the waiter. An API request(function assigned to action, eg. button click) is the waiter that calls the server(kitchen) to request data, server sends appropriate response data (order) back.",
-   "ups": null,
-   "at": "2026-12-05T00:41:53Z"
-  },
   "1yc9rwp": {
    "body": "IT without prior work experience will be dicey since AI is gradually taking over the field. In your shoes I would be looking at healthcare careers such as imaging tech or respiratory tech. Those certifications will be a stepstone to a 4-yr degree later, with a concomitant salary raise.",
    "ups": null,
@@ -3262,11 +3207,6 @@
    "ups": null,
    "at": "2026-12-28T00:42:33Z"
   },
-  "1ycx8zm": {
-   "body": "It's incredible that Moore's law has continued to hold true for such long time. But it can't be go on forever. Eventually you'll run into the problem that you can't make a transistor that is smaller than an atom.",
-   "ups": null,
-   "at": "2026-12-06T12:42:25Z"
-  },
   "1ycy9t0": {
    "body": "The wedding night must have been very awkward.",
    "ups": null,
@@ -3301,6 +3241,11 @@
    "body": "Doing the lords work. I love Costco but can’t stand the crowds.",
    "ups": null,
    "at": "2026-12-06T00:40:23Z"
+  },
+  "1yd6o0k": {
+   "body": "She is another one of the Potter Alumni that seem to have it together. Chris seems like he really fostered something there. I know Daniel had some issues, but he grew and moved past them too. Good on them all, this could not have been an easy thing for such young people. Good luck to PTNG too - Potter The Next Generation,",
+   "ups": null,
+   "at": "2026-12-30T12:40:21Z"
   },
   "1ydggdc": {
    "body": "This initiative was amplified by Little Mix's Jesy Neslon, whose twins were diagnosed with this. The earlier a baby is diagnosed and treated the better their prognosis, but because testing isn't done as standard it adds delays which can affect the babies quality of life. Thanks to her efforts in promoting this to get it rolled out, this testing takes place early on and has now given early…",
@@ -3456,11 +3401,6 @@
    "body": "This isn’t a guide. Just a list",
    "ups": null,
    "at": "2026-12-30T00:40:05Z"
-  },
-  "1yf1mvw": {
-   "body": "Did you think it would get cheaper? Edit: A Stamp is a voucher redeemable for a service. The increased cost of the stamp represents the increased cost of the service. Comparing it to something manufactured makes ZERO sense. It's not like stamps would get cheaper if they just produced more, or made them cheaper to produce.",
-   "ups": null,
-   "at": "2026-12-08T00:41:57Z"
   },
   "1yf3szk": {
    "body": "There is a hill in Minnesota where rain water can flow to 3 different watersheds. Aptly named The Hill of Three Waters.",
@@ -3626,6 +3566,11 @@
    "body": "Never, ever, ever use a \"fintech\" company as your bank.",
    "ups": null,
    "at": "2026-12-18T12:40:26Z"
+  },
+  "1yghvp2": {
+   "body": "Not surprised. Every time I’ve gone to libraries in states other than Ohio I’m disappointed. All the libraries back home are huge, they all have a ton of comfy seating and are well staffed. Definitely one of the best things about Ohio. They all smell the same too. I can recall the smell just thinking about them.",
+   "ups": null,
+   "at": "2026-12-30T12:40:13Z"
   },
   "1yghx0d": {
    "body": "Short answer - preservatives. The chemicals that make the meat last longer in the package and keep their flavor and texture don't always do nice things when you eat them.",
@@ -4112,6 +4057,11 @@
    "ups": null,
    "at": "2026-12-29T12:41:30Z"
   },
+  "1ykcnk8": {
+   "body": "Was just on a run with my dad that neither of us wanted to do tonight. We did it anyway. Like others commenting already, Jim Rohn’s quote always sits with me. \"We must all suffer from one of two pains: the pain of discipline or the pain of regret…”",
+   "ups": null,
+   "at": "2026-12-30T12:40:26Z"
+  },
   "1ykcsat": {
    "body": "Did I read you’re trying to become a firefighter? That sort of financial irresponsibility can be a problem during a background check.",
    "ups": null,
@@ -4231,11 +4181,6 @@
    "ups": null,
    "at": "2026-12-16T12:43:16Z"
   },
-  "1ylbdk4": {
-   "body": "Be Robert Moses I guess",
-   "ups": null,
-   "at": "2026-12-22T12:42:52Z"
-  },
   "1yldkvg": {
    "body": "Hot take I guess, but the person of the year should be an actual person. Not a group, and certainly not an idea or an object",
    "ups": null,
@@ -4305,6 +4250,11 @@
    "body": "I just feel really happy for all these younger women that are no longer being pressured into motherhood that they don’t want. They get to have the lives they want. There’s nothing wrong with having children if that’s what you want, but historically women weren’t given a choice even when birth control became available. Edit: Not a bot. 43yo American woman with 4 children. Been married 25 years to…",
    "ups": null,
    "at": "2026-12-17T12:42:06Z"
+  },
+  "1ym6wol": {
+   "body": "the student debt one hurts to look at honestly",
+   "ups": null,
+   "at": "2026-12-30T12:39:54Z"
   },
   "1ym8i05": {
    "body": "Ask everyone to step up in specific areas of feedback. Ask the teacher for advice. Do not stop asking to see how it can be done better. Do not stop asking your team mates to do more.",
@@ -4455,6 +4405,11 @@
    "body": "Look at the prime directive in the subreddit. You are where you are. Dont second guess past decisions, but make the best of what you have. The saying is something like: the best time to invest was yesterday. The second best time is today. Start now! Hang in there!",
    "ups": null,
    "at": "2026-12-25T00:43:53Z"
+  },
+  "1ynh1k5": {
+   "body": "Public schools play a big role. There's a slow trickle of influenza throughout the year, but in September when kids are all forced back into close proximity, they slowly start spreading the flu among each other, and taking that home to their parents, who catch it, and spread it through their workplaces. Also influenza is less contagious during periods of high humidity which is most of the summer.…",
+   "ups": null,
+   "at": "2026-12-30T12:39:48Z"
   },
   "1ynhkdx": {
    "body": "Is it just me, or is this a word salad that's far too abstracted to be useful?",
@@ -4676,11 +4631,6 @@
    "ups": null,
    "at": "2026-12-25T00:43:47Z"
   },
-  "1ypt0kc": {
-   "body": "What other money do they have? Any jobs? You only mentioned 10k, but the entire financial picture is important to make a smart decision.",
-   "ups": null,
-   "at": "2026-12-29T00:40:30Z"
-  },
   "1ypuaky": {
    "body": "You'll be fine. What you're doing is completely within the realm of normal.",
    "ups": null,
@@ -4700,11 +4650,6 @@
    "body": "Don't try to become a completely different person overnight. That's a lot of pressure to put on yourself. Start with three small things: spend 20 minutes a day on a hobby without your phone, have one small social interaction, and keep one manageable promise to yourself every day. Confidence grows when you start trusting yourself. You don't need to feel confident before taking action. Start small…",
    "ups": null,
    "at": "2026-12-26T12:41:32Z"
-  },
-  "1yq8jdq": {
-   "body": "This is the kind of approach I'd like to see more often. Instead of choosing between agricultural land and renewable energy, they're finding a way to do both, and the shade could even help crops use less water during hot summers. Obviously the long term impact still needs to be studied, but this seems like a much smarter use of land than covering entire fields with solar panels and kicking…",
-   "ups": null,
-   "at": "2026-12-30T00:42:21Z"
   },
   "1yqb39s": {
    "body": "The part about remembering what makes someone smile is the bit that stays with me. A small gift chosen with real attention says more than an expensive one picked in a hurry. Hope the last bit of shopping goes smoothly and you get to enjoy the build up too.",
@@ -4785,6 +4730,11 @@
    "body": "First and foremost, have them serviced. If they go out and you don’t have a record of its last maintenance, they can deny you. This obviously has more to do with the AC unit than water heater, but I’d recommend having a plumber take a look just to be sure.",
    "ups": null,
    "at": "2026-12-24T12:42:35Z"
+  },
+  "1yqsdcx": {
+   "body": "If they ask, be polite and down to the facts, then spin it into a positive note and they should move on to the next thing. Like, \"Yes I worked there from this date to this date. I was let go due to layoffs, not performance. The things I learned there make me a great fit for your position because XYZ...\"",
+   "ups": null,
+   "at": "2026-12-30T12:40:17Z"
   },
   "1yqxium": {
    "body": "Damn website doesn't load. What about quality of life after losing half a brain?",
@@ -4981,6 +4931,11 @@
    "ups": null,
    "at": "2026-12-28T12:41:50Z"
   },
+  "1yrwhs4": {
+   "body": "Find the breaker for the room and shut it off?",
+   "ups": null,
+   "at": "2026-12-30T12:40:53Z"
+  },
   "1yrwqkk": {
    "body": "Buy a plastic bag of potatoes and leave them under the sink. They will learn what a real bad stink is in a couple of months.",
    "ups": null,
@@ -5141,6 +5096,11 @@
    "ups": null,
    "at": "2026-12-29T00:41:56Z"
   },
+  "1yt2cwm": {
+   "body": "This is unethical life pro tips, not I'm a lazy business owner that's too cheap to pay for marketing and didn't have a plan when I started my company life pro tips.",
+   "ups": null,
+   "at": "2026-12-30T12:41:20Z"
+  },
   "1yt3emt": {
    "body": "I wanted the bananas to be fresh, so I went to the grocery store the night before the run. Bananas don't need to be fresh. They need to be ripe. No way would a grocery store have 400 bananas that would be ready to eat the next day.",
    "ups": null,
@@ -5175,6 +5135,11 @@
    "body": "The type of shit hitler was doing instead of sending jackets to the eastern front",
    "ups": null,
    "at": "2026-12-27T00:41:05Z"
+  },
+  "1ytgj0b": {
+   "body": "Run a tap near the washer until it’s hot before starting a load. Little (little) squirt of dish soap on the door before you close it. Those 2 things made a world of difference for me in the past.",
+   "ups": null,
+   "at": "2026-12-30T12:41:29Z"
   },
   "1ytiv0t": {
    "body": "This ai-generated guide doesn’t explain anything. It’s a summary of events, not a guide.",
@@ -5225,15 +5190,15 @@
    "ups": null,
    "at": "2026-12-27T12:41:10Z"
   },
+  "1yu7mmg": {
+   "body": "Get in a habit of reviewing your task list and calendar several times. I link it with arriving to office, when i stand going to the bathroom, when i finish task, after a meeting. I automatically do it now once you link it with a certain acitvity.",
+   "ups": null,
+   "at": "2026-12-30T12:41:37Z"
+  },
   "1yu7vom": {
    "body": "This is super accurate congrats",
    "ups": null,
    "at": "2026-12-28T00:42:49Z"
-  },
-  "1yu81kk": {
-   "body": "I am sure you mean we all \"SHOULD\" have, according to some organisations cuz also \"human rights\" is made up and they get taken away all the time",
-   "ups": null,
-   "at": "2026-12-28T12:42:12Z"
   },
   "1yu8qug": {
    "body": "Picking one overarching aim also solves the prioritization problem. Most productivity issues aren't really about time management, they happen because people try to pursue five conflicting goals at the exact same time",
@@ -5295,11 +5260,6 @@
    "ups": null,
    "at": "2026-12-28T12:41:09Z"
   },
-  "1yutnde": {
-   "body": "I would record them when they are being loud and replay at top volume every time she comes over.",
-   "ups": null,
-   "at": "2026-12-29T00:41:26Z"
-  },
   "1yutra9": {
    "body": "Get 'sick', get paperwork. I'm sure someone has an idea for that around here.",
    "ups": null,
@@ -5319,6 +5279,11 @@
    "body": "Hey, there. I relate to this quite a bit myself; in fact, that’s why I’m on Reddit right now, although I’m just taking a short break while cleaning. My bed has had clean, but unfolded clothes on it for the past 3 days at least, in part because it’s been a long week, but I also really struggle with laundry in particular and how tedious it is. What helps motivate me is digesting the fact that we…",
    "ups": null,
    "at": "2026-12-29T12:41:23Z"
+  },
+  "1yuwr7r": {
+   "body": "The most shocking thing is the steady increase on this logarithmic scale since the late 60s. imagine where this exponential growth will lead us to",
+   "ups": null,
+   "at": "2026-12-30T12:41:25Z"
   },
   "1yuznu6": {
    "body": "There’s a reason that Lee Kuan Yew, the founding father of Singapore, credited the air conditioner for making economic development possible in the tropics.",
@@ -5440,6 +5405,11 @@
    "ups": null,
    "at": "2026-12-30T00:40:19Z"
   },
+  "1yvzzxh": {
+   "body": "oh this wouldn't work on me definitely. i won't want to work once i start the hobbies first. lol but really, depends on you if it works on you then go for it.",
+   "ups": null,
+   "at": "2026-12-30T12:40:57Z"
+  },
   "1yw0gbf": {
    "body": "You’re forcing yourself through app research and customer outreach after an eight-hour computer day, for a result that might not come. That can turn every evening into another job; is the extra income worth giving up that hour off, or do you want a different path to it?",
    "ups": null,
@@ -5474,6 +5444,36 @@
    "body": "Obviously this is a cutoff so you won't see any new videos That's quite a significant limitation.",
    "ups": null,
    "at": "2026-12-30T00:40:23Z"
+  },
+  "1ywf7yf": {
+   "body": "Finish maxing out the 401k to get that extra tax advantage. Then in your personal brokerage account find an index fund you prefer with low expenses, I use VT personally, and set up automatic investments into it. You can grow those until as much as you want. But also find the flow chart and follow it",
+   "ups": null,
+   "at": "2026-12-30T12:41:04Z"
+  },
+  "1ywklq4": {
+   "body": "This chart could be done much better",
+   "ups": null,
+   "at": "2026-12-30T12:41:15Z"
+  },
+  "1ywkv95": {
+   "body": "The instant flip from World Cup to spider-man is amazing.",
+   "ups": null,
+   "at": "2026-12-30T12:40:30Z"
+  },
+  "1ywlcib": {
+   "body": "Cincinnati area and the state of Hawaii I was NOT expecting that twist.",
+   "ups": null,
+   "at": "2026-12-30T12:40:45Z"
+  },
+  "1ywtlhp": {
+   "body": "Had to check the calendar. Took them until almost 2027?!?! The ACLU fought the proposal for years, arguing it infringed on the rights of young people. Someone check their hard drives",
+   "ups": null,
+   "at": "2026-12-30T12:40:38Z"
+  },
+  "1yx1vhd": {
+   "body": "Most standard TVs run at 60hz. This means the image on sceen is refreshed 60 times per second. If the frame rate of the game is not divisible by 60, you get uneven frame pacing. If a game is producing let's say 45 frames per second but the TV is showing 60 frames in that second, some frames are doubled and some are not. This creates a stuttering effect and an image that is not smooth and…",
+   "ups": null,
+   "at": "2026-12-30T12:41:08Z"
   }
  }
 }
