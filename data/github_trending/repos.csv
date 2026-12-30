@@ -1,12 +1,17 @@
 rank,repo,url,description,language,stars,forks,stars_today,scraped_at
-1,0x0funky/agent-sprite-forge,https://github.com/0x0funky/agent-sprite-forge,"Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",Python,13585,1107,2086,2026-12-30T06:00:33
-2,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,30797,5419,2508,2026-12-30T06:00:33
-3,Thysrael/Horizon,https://github.com/Thysrael/Horizon,"📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",Python,24071,3106,1197,2026-12-30T06:00:33
-4,thisnick/agent-wechat,https://github.com/thisnick/agent-wechat,"Open source WeChat client alternative for desktop, CLI, API & AI agents (OpenClaw) · 开源微信客户端",Rust,5415,2211,1877,2026-12-30T06:00:33
-5,shinyobjectz/raea,https://github.com/shinyobjectz/raea,"Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",TypeScript,8206,617,295,2026-12-30T06:00:33
-6,infiniflow/ragflow,https://github.com/infiniflow/ragflow,RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.,Go,96829,11874,280,2026-12-30T06:00:33
-7,Panniantong/Agent-Reach,https://github.com/Panniantong/Agent-Reach,"Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",Python,130628,11721,1676,2026-12-30T06:00:33
-8,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,361216,30563,1134,2026-12-30T06:00:33
-9,pbakaus/impeccable,https://github.com/pbakaus/impeccable,"The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",Rust,133245,8162,561,2026-12-30T06:00:33
-10,HeyPuter/everything,https://github.com/HeyPuter/everything,We're rebuilding and open-sourcing the world’s software from scratch.,JavaScript,17978,1717,692,2026-12-30T06:00:33
-11,NousResearch/hermes-agent,https://github.com/NousResearch/hermes-agent,The agent that grows with you,Python,277682,63859,390,2026-12-30T06:00:33
+1,cursor/plugins,https://github.com/cursor/plugins,Cursor plugin specification and official plugins,TypeScript,31591,3359,2631,2026-12-30T12:00:41
+2,0x0funky/agent-sprite-forge,https://github.com/0x0funky/agent-sprite-forge,"Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",Python,14255,1148,2086,2026-12-30T12:00:41
+3,mattpocock/skills,https://github.com/mattpocock/skills,Skills for Real Engineers. Straight from my .agents directory.,Shell,361688,30595,1134,2026-12-30T12:00:41
+4,OpenBMB/VoxCPM,https://github.com/OpenBMB/VoxCPM,"VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",Python,46341,5251,864,2026-12-30T12:00:41
+5,pbakaus/impeccable,https://github.com/pbakaus/impeccable,"The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",Rust,133516,8174,561,2026-12-30T12:00:41
+6,BitterSecurity/Decepticon,https://github.com/BitterSecurity/Decepticon,Autonomous Hacking Agent for Red Team,Python,31270,5489,2508,2026-12-30T12:00:41
+7,infiniflow/ragflow,https://github.com/infiniflow/ragflow,RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.,Go,96995,11889,280,2026-12-30T12:00:41
+8,thisnick/agent-wechat,https://github.com/thisnick/agent-wechat,Paused. Updates: thisnick.me/updates,HTML,5693,2286,1877,2026-12-30T12:00:41
+9,coreyhaines31/marketingskills,https://github.com/coreyhaines31/marketingskills,"Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",JavaScript,69588,10445,375,2026-12-30T12:00:41
+10,opendatalab/MinerU,https://github.com/opendatalab/MinerU,Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.,Python,89273,7207,1025,2026-12-30T12:00:41
+11,firecrawl/firecrawl,https://github.com/firecrawl/firecrawl,"Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",TypeScript,225775,11781,504,2026-12-30T12:00:41
+12,obra/superpowers,https://github.com/obra/superpowers,An agentic skills framework & software development methodology that works.,Shell,345818,30645,584,2026-12-30T12:00:41
+13,physicsdolphin/nv-uefi-unlocker,https://github.com/physicsdolphin/nv-uefi-unlocker,UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.,Rust,5101,411,541,2026-12-30T12:00:41
+14,yushui2022/Moltskin-Browser,https://github.com/yushui2022/Moltskin-Browser,"Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",Python,2524,401,480,2026-12-30T12:00:41
+15,NousResearch/hermes-agent,https://github.com/NousResearch/hermes-agent,The agent that grows with you,Python,277867,63887,390,2026-12-30T12:00:41
+16,togg53192-cmd/jailbreaks,https://github.com/togg53192-cmd/jailbreaks,LIST OF ALL MY JAILBREAKS,,32237,6689,1158,2026-12-30T12:00:41
